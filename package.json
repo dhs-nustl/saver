@@ -51,6 +51,6 @@
     "bootstrap": "^5.3.8",
     "csv-parse": "^5.6.0",
     "decap-cms": "^3.10.0",
-    "webpack": "^5.104.1"
+    "webpack": "^5.113.0"
   }
 }
