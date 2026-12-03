@@ -1,0 +1,10 @@
+{% comment %}
+Dark title band used at the top of interior pages.
+Pass `heading` and optionally `lead`, e.g. {% include "page-header.html" heading: title lead: description %}
+{% endcomment %}
+<div class="page-header text-white py-5">
+  <div class="container">
+    <h1 class="display-6 fw-bold mb-0">{{ heading }}</h1>
+    {% if lead %}<p class="lead text-white-50 mt-2 mb-0">{{ lead }}</p>{% endif %}
+  </div>
+</div>

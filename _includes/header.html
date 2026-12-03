@@ -1,67 +1,33 @@
 {% comment %}
-This appears at the top of the page letting the user know it's an
-official government website
+Skip link and the "official website of the United States government" banner.
 {% endcomment %}
 
-<div class="page-landing-page layout-demo ">
-  <a class="usa-skipnav" href="#main-content">Skip to main content</a>
-  <div class="usa-banner">
-    <div class="usa-accordion">
-      <section
-        id="gov-banner-header-section"
-        aria-label="USA Gov banner section header"
-        class="usa-banner__header"
-      >
-        <div class="usa-banner__inner">
-          <div class="grid-col-auto">
-            {% image_with_class "./node_modules/@uswds/uswds/dist/img/us_flag_small.png" "usa-banner__header-flag" "U.S. flag" %}
-          </div>
-          <div class="grid-col-fill tablet:grid-col-auto">
-            <p class="usa-banner__header-text">
-              An official website of the United States government
-            </p>
-            <p class="usa-banner__header-action" aria-hidden="true">
-              Here’s how you know
-            </p>
-          </div>
-          <button
-            class="usa-accordion__button usa-banner__button"
-            aria-expanded="false"
-            aria-controls="gov-banner"
-          >
-            <span class="usa-banner__button-text">Here's how you know</span>
-          </button>
+<a class="visually-hidden-focusable skip-link btn btn-light" href="#main-content">Skip to main content</a>
+
+<section class="gov-banner border-bottom" aria-label="Official website of the United States government">
+  <div class="container py-1">
+    <svg width="20" height="11" viewBox="0 0 20 11" aria-hidden="true" class="me-1 align-baseline">
+      <rect width="20" height="11" fill="#b22234"/>
+      <g fill="#fff"><rect y="1.7" width="20" height=".85"/><rect y="3.4" width="20" height=".85"/><rect y="5.1" width="20" height=".85"/><rect y="6.8" width="20" height=".85"/><rect y="8.5" width="20" height=".85"/></g>
+      <rect width="8" height="5.95" fill="#3c3b6e"/>
+    </svg>
+    An official website of the United States government
+    <button class="btn btn-link ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#gov-banner" aria-expanded="false" aria-controls="gov-banner">
+      Here’s how you know
+    </button>
+  </div>
+  <div class="collapse" id="gov-banner">
+    <div class="container pb-3">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <strong>Official websites use .gov</strong><br />
+          A <strong>.gov</strong> website belongs to an official government organization in the United States.
         </div>
-      </section>
-      <div class="usa-banner__content usa-accordion__content" id="gov-banner">
-        <div class="grid-row grid-gap-lg">
-          <div class="usa-banner__guidance tablet:grid-col-6">
-            {% comment %} {% image_with_class "./node_modules/@uswds/uswds/dist/img/icon-dot-gov.svg" "usa-banner__icon usa-media-block__img" "Dot gov" %} {% endcomment %}
-            <div class="usa-media-block__body">
-              <p>
-                <strong>The .gov means it’s official.</strong>
-                <br />
-                Federal government websites often end in .gov or .mil. Before
-                sharing sensitive information, make sure you’re on a federal
-                government site.
-              </p>
-            </div>
-          </div>
-          <div class="usa-banner__guidance tablet:grid-col-6">
-            {% comment %} {% image_with_class "./node_modules/@uswds/uswds/dist/img/icon-https.svg" "usa-banner__icon usa-media-block__img" "Https" %} {% endcomment %}
-            <div class="usa-media-block__body">
-              <p>
-                <strong>The site is secure.</strong>
-                <br />
-                The <strong>https://</strong> ensures that you are connecting to
-                the official website and that any information you provide is
-                encrypted and transmitted securely.
-              </p>
-            </div>
-          </div>
+        <div class="col-md-6">
+          <strong>Secure .gov websites use HTTPS</strong><br />
+          A <strong>lock</strong> or <strong>https://</strong> means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
         </div>
       </div>
     </div>
   </div>
-  <div class="usa-overlay"></div>
-</div>
+</section>

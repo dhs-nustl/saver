@@ -1,5 +1,6 @@
 ---
 title: Policies
+description: Website policies and notices.
 layout: layouts/page
 permalink: /policies/
 sidenav: true

@@ -1,75 +1,40 @@
-{% comment %} To modify the menu system, you are welcome to edit this HTML
-directly, or manage the navigation in the CMS under "Site settings" > "Navigation"
-(stored in _data/site.yaml) {% endcomment %}
+{% comment %} To modify the menu, edit this HTML directly, or manage the navigation
+in the CMS under "Site settings" > "Navigation" (stored in _data/site.yaml).
+An item with `children` becomes a dropdown. {% endcomment %}
 
-<header class="usa-header usa-header--extended" role="banner">
-  <div class="usa-navbar">
-    {% include "logo.html" %}
-    <button class="usa-menu-btn">Menu</button>
-  </div>
-  <nav
-    id="staff-menu-navigation"
-    aria-label="Staff Menu navigation"
-    role="navigation"
-    class="usa-nav"
-  >
-    <div class="usa-nav__inner">
-      <button class="usa-nav__close">
-        {% image "./node_modules/@uswds/uswds/dist/img/usa-icons/close.svg" "close" %}
+{% assign basedir = page.url | remove_first: '/' | split: '/' | first | lstrip %}
+
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary" aria-label="Main navigation">
+    <div class="container">
+      {% include "logo.html" %}
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
       </button>
-      <ul class="usa-nav__primary usa-accordion">
-        {% for nav_item in primary_navigation %}
-          {% unless nav_item.children or nav_item.children_collection %}
-        {% assign basedir = page.url | remove_first: '/' | split: '/' | first |
-        lstrip %} {% assign linkdir = nav_item.url | replace: "/", "" | lstrip
-        %}
-        <li class="usa-nav__primary-item">
-          <a
-            class="usa-nav__link{% if basedir == linkdir %} usa-current{% endif %}"
-            href="{{ nav_item.url }}"
-            ><span>{{ nav_item.name | escape }}</span></a
-          >
-        </li>
-        {% else %} {% assign nav_id = 'primary-nav-' | append: forloop.index %}
-        <li class="usa-nav__primary-item">
-          <button
-            class="usa-accordion__button usa-nav__link"
-            aria-expanded="false"
-            aria-controls="{{ nav_id }}"
-          >
-            <span>{{ nav_item.name | escape }}</span>
-          </button>
-          <ul id="{{ nav_id }}" class="usa-nav__submenu">
-            {% unless nav_item.children_collection %}
-              {% for subnav_item in nav_item.children %}
-              <li class="usa-nav__submenu-item">
-                <a href="{{ subnav_item.url  }}"
-                  >{{ subnav_item.name | escape }}</a
-                >
+      <div class="collapse navbar-collapse" id="site-nav">
+        <ul class="navbar-nav ms-auto">
+          {% for nav_item in primary_navigation %}
+            {% unless nav_item.children %}
+              {% assign linkdir = nav_item.url | replace: "/", "" | lstrip %}
+              <li class="nav-item">
+                <a class="nav-link{% if basedir == linkdir %} active{% endif %}"{% if basedir == linkdir %} aria-current="page"{% endif %} href="{{ nav_item.url }}">{{ nav_item.name | escape }}</a>
               </li>
-              {% endfor %}
             {% else %}
-              {% assign subnav_collection = collections[nav_item.children_collection] %}
-              {% for subnav_item in subnav_collection %}
-                <li class="usa-nav__submenu-item">
-                  <a href="/departments/{{ subnav_item.name | slug }}/index.html"
-                    >{{ subnav_item.name | escape }}</a
-                  >
-                </li>
-              {% endfor %}
-            {% endunless %} 
-          </ul>
-        </li>
-        {% endunless %} {% endfor %}
-      </ul>
-      <div class="usa-nav__secondary">
-        <ul class="usa-nav__secondary-links">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ nav_item.name | escape }}</a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  {% for subnav_item in nav_item.children %}
+                    <li><a class="dropdown-item" href="{{ subnav_item.url }}">{{ subnav_item.name | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              </li>
+            {% endunless %}
+          {% endfor %}
           {% for nav_item in secondary_navigation %}
-          <li class="usa-nav__secondary-item">
-            <a href="{{ nav_item.url  }}"
-              >{{ nav_item.name | escape }}</a
-            >
-          </li>
+            {% assign linkdir = nav_item.url | replace: "/", "" | lstrip %}
+            <li class="nav-item">
+              <a class="nav-link{% if basedir == linkdir %} active{% endif %}" href="{{ nav_item.url }}">{{ nav_item.name | escape }}</a>
+            </li>
           {% endfor %}
         </ul>
         {% include "searchgov/form.html" searchgov: site.searchgov %}

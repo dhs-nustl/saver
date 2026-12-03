@@ -1,0 +1,30 @@
+---
+layout: layouts/default
+---
+
+{% comment %}
+A single SAVER report. Reports live in reports/ (edited in the CMS under "Reports");
+the listing page is pages/reports.html.
+{% endcomment %}
+
+<div class="page-header text-white py-5">
+  <div class="container">
+    <a class="link-light small" href="/reports/">&larr; All reports</a>
+    {% if report_type %}<p class="mt-3 mb-1"><span class="badge text-bg-warning">{{ report_type }}</span></p>{% endif %}
+    <h1 class="display-6 fw-bold mt-2 mb-2">{{ title }}</h1>
+    <p class="text-white-50 mb-0">
+      {% if author %}By <span class="fw-semibold text-white">{{ author }}</span> · {% endif %}
+      <time datetime="{{ date | htmlDateString }}">{{ date | longDate }}</time>
+    </p>
+  </div>
+</div>
+
+<article class="container py-5">
+  <div class="prose">
+    {% if description %}<p class="lead">{{ description }}</p>{% endif %}
+    {% if file %}
+      <p><a class="btn btn-primary" href="{{ file | url }}" download>Download the report (PDF)</a></p>
+    {% endif %}
+    {{ content }}
+  </div>
+</article>

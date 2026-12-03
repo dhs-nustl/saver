@@ -1,8 +1,10 @@
-# 11ty-uswds-template
+# NUSTL SAVER website
 
 ## Why this project
 
-This is an [11ty](https://www.11ty.dev/) static site generator (SSG) template using [U.S. Web Design System v 3.0 (USWDS)](https://designsystem.digital.gov/) and is focused on providing developers a starter template and reference implementation for Federalist/Cloud.gov Pages websites.
+The website for the System Assessment and Validation for Emergency Responders (SAVER) program at DHS S&T's National Urban Security Technology Laboratory (NUSTL). It is an [11ty](https://www.11ty.dev/) static site styled with [Bootstrap 5](https://getbootstrap.com/), edited through [Decap CMS](https://decapcms.org/) at `/admin/`, and published on Cloud.gov Pages.
+
+To re-theme the site, change the Bootstrap variables at the top of `styles/styles.scss`.
 
 This project strives to be compliant with requirements set by [21st Century IDEA Act](https://www.meritalk.com/articles/senate-passes-idea-act/). The standards require that a website or digital service:
 
@@ -18,11 +20,11 @@ This project strives to be compliant with requirements set by [21st Century IDEA
 ## Key Functionality
 This repository contains the following examples and functionality:
 
-✅  Publish blog posts, press releases, announcements, etc. To modify this code, check out `blog/index.html`, which manages how the posts are listed. You should then check out `_includes/layouts/post.html` to see how individual posts are structured.
+✅  Publish SAVER reports. Each report is a Markdown file in `reports/` (edited in the CMS under "Reports"). `pages/reports.html` lists them, newest first, `_includes/layouts/report.html` renders each one, and the home page shows the newest few via `_includes/latest-reports.html`.
 
 ✅ Publish single one-off pages. Instead of creating lots of folders throughout the root directory, you should put single pages in `pages` folder and change the `permalink` at the top of each page. Use sub-folders only when you really need to.
 
-✅  There are two different kinds of `pages`, one does not have a side bar navigation, and the other uses `_includes/sidenav.html`. You can enable this option by adding `sidenav: true` to your page front matter.
+✅  Pages can show an in-page side menu: add `sidenav: true` and a list of `sidenav_items` to the page front matter (see `pages/policies.md`).
 
 ```
 ---
@@ -33,7 +35,7 @@ permalink: /document-with-sidenav
 ---
 ```
 
-✅ [Search.gov](https://search.gov) integration - Once you have registered and configured Search.gov for your site by following [these instructions](https://federalist.18f.gov/documentation/search/), add your "affiliate" and "access key" to `_data/site.yml`. Ex.
+✅ [Search.gov](https://search.gov) integration - Once you have registered and configured Search.gov for your site by following [these instructions](https://federalist.18f.gov/documentation/search/), add your "affiliate" and "access key" to `_data/site.yaml`. Ex.
 
 ```
 searchgov:
@@ -42,7 +44,7 @@ searchgov:
   endpoint: https://search.usa.gov
 
   # replace this with your search.gov account
-  affiliate: federalist-uswds-example
+  affiliate: your-search-gov-site-handle
 
   # replace with your access key
   access_key: xX1gtb2RcnLbIYkHAcB6IaTRr4ZfN-p16ofcyUebeko=
@@ -56,9 +58,9 @@ The logic for using Search.gov can be found in `_includes/searchgov/form.html` a
 searchgov:
   inline: false
 ```
-in `_data/site.yml`.
+in `_data/site.yaml`.
 
-✅ [Digital Analytics Program (DAP)](https://digital.gov/services/dap/) integration - Once you have registered your site with DAP add your "agency" and optionally, `subagency` to `_data/site.yml` and uncomment the appropriate lines. Ex.
+✅ [Digital Analytics Program (DAP)](https://digital.gov/services/dap/) integration - Once you have registered your site with DAP add your "agency" and optionally, `subagency` to `_data/site.yaml` and uncomment the appropriate lines. Ex.
 
 ```
 dap:
@@ -68,7 +70,7 @@ dap:
   # subagency: your-subagency
 ```
 
-✅ [Google Analytics](https://analytics.google.com/analytics/web/) integration - If you have a Google Analytics account to use, add your "ua" to `_data/site.yml` and uncomment the appropriate lines. Ex.
+✅ [Google Analytics](https://analytics.google.com/analytics/web/) integration - If you have a Google Analytics account to use, add your "ua" to `_data/site.yaml` and uncomment the appropriate lines. Ex.
 
 ```
 ga:
@@ -98,14 +100,13 @@ go live when published.
 
 | CMS section | What it edits | File(s) |
 | --- | --- | --- |
-| Blog posts | Posts listed on `/blog/` | `posts/*.md` |
-| Pages | Stand-alone pages (policies, reports, …), URL, layout, side navigation | `pages/*.md` |
-| Home & About | Home page hero, tagline and highlights; the About page | `_data/home.yaml`, `about/index.md` |
-| Staff directory | People shown on `/staff-directory/`, `/departments/`, `/members/` | `_data/staff.yaml` |
-| Link lists | Lists shown by pages using the "Link list" layout | `_data/lists/*.yaml` |
-| Site settings | Title, contact, primary/secondary/footer navigation, DAP, GA, Search.gov | `_data/site.yaml` |
+| Reports | SAVER reports listed on `/reports/` and on the home page | `reports/*.md` |
+| About page | The About SAVER page | `about/index.md` |
+| Home page | Hero, tagline, highlights and how many latest reports to show | `_data/home.yaml` |
+| Other pages | Stand-alone pages (policies, …), URL, layout, side navigation | `pages/*.md` |
+| Site settings | Title, contact, main and footer navigation, DAP, GA, Search.gov | `_data/site.yaml` |
 
-Images uploaded in the CMS are stored in `_img/uploads/` and served from `/uploads/`.
+Images and PDFs uploaded in the CMS are stored in `_img/uploads/` and served from `/uploads/`.
 
 ### Config
 
@@ -171,17 +172,9 @@ For referencing an image with a style class, you will pass the template shortcod
 {% image_with_class "_img/my-image.png" "img-class another-class" "My PNG Image Alternative Name" %}
 ```
 
-### Referencing USWDS Sprite Icons
-
-USWDS has sprite icons available for use. Here is the [list of icons](https://designsystem.digital.gov/components/icon/) available when using the sprite shortcode `uswds_icon` in the template. The following example is how you can reference the icon in a template.
-
-```
-{% uswds_icon "<USWDS sprite name>" %}
-```
-
 ### Expanding SCSS Styles
 
-CSS and SASS can be added or imported into the `styles/styles.scss`. You can also use [USWDS Design Tokens](https://designsystem.digital.gov/design-tokens/) in the `styles/themes` files to update colors, fonts, and layout to fit your site's branding. This template uses [esbuild](https://esbuild.github.io/)and [autoprefixer](https://github.com/postcss/autoprefixer) to bundle your SASS/CSS and fingerprint the files in the site build.
+CSS and SASS can be added or imported into `styles/styles.scss`. Override [Bootstrap's Sass variables](https://getbootstrap.com/docs/5.3/customize/sass/) at the top of that file to change colors, fonts and spacing site-wide. This template uses [esbuild](https://esbuild.github.io/)and [autoprefixer](https://github.com/postcss/autoprefixer) to bundle your SASS/CSS and fingerprint the files in the site build.
 
 ### Adding custom Javascript
 

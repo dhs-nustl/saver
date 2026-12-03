@@ -63,7 +63,6 @@ esbuild
       "styles/styles.scss",
       "js/app.js",
       "js/admin.js",
-      "js/uswds-init.js",
     ],
     entryNames: "[dir]/[name]-[hash]",
     outdir: "_site/assets",
@@ -83,10 +82,9 @@ esbuild
     target: ["chrome58", "firefox57", "safari11", "edge18"],
     plugins: [
       sassPlugin({
-        loadPaths: [
-          "./node_modules/@uswds",
-          "./node_modules/@uswds/uswds/packages",
-        ],
+        loadPaths: ["./node_modules"],
+        // Keep Bootstrap's own Sass deprecation warnings out of the build log
+        quietDeps: true,
       }),
     ],
     bundle: true,

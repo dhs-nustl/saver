@@ -1,0 +1,19 @@
+{% comment %}
+The most recent reports, shown on the home page. Change `home.latest_reports.count` in _data/home.yaml.
+{% endcomment %}
+
+{% assign latest = collections.reports | reverse %}
+{% assign count = home.latest_reports.count | default: 3 %}
+{% if latest.size > 0 %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-baseline mb-4">
+    <h2 class="fw-bold mb-0">{{ home.latest_reports.heading | default: "Latest reports" }}</h2>
+    <a href="/reports/">All reports &rarr;</a>
+  </div>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for report in latest limit: count %}
+      <div class="col">{% include "report-card.html" report: report %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

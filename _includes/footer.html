@@ -1,42 +1,28 @@
-<footer class="usa-footer site-footer" role="contentinfo">
-  <div class="usa-identifier site-identifier">
-    <section class="usa-identifier__section usa-identifier__section--masthead" aria-label="Agency identifier">
-        <div class="usa-identifier__container">
-            <div class="usa-identifier__logos">
-                <a href="https://www.gsa.gov">
-                    {% image_with_class "_img/gsa-logo.svg" "usa-identifier__logo" "GSA logo identifier" %}
-                </a>
-            </div>
-            <div class="usa-identifier__identity" aria-label="Agency description">
-                <p class="usa-identifier__identity-domain">cloud.gov</p>
-                <p class="usa-identifier__identity-disclaimer">
-                    An official website of the <a class="external_link" href="https://gsa.gov">General Services Administration</a>
-                </p>
-            </div>
-        </div>
-    </section>
-    <nav class="usa-identifier__section usa-identifier__section--required-links" aria-label="Important links">
-        <div class="usa-identifier__container">
-            <ul class="usa-identifier__required-links-list">
-                     {% for nav_item in site.footer_navigation %}
-                            <li class="usa-identifier__required-links-item">
-                        <a class="usa-identifier__required-link usa-link" href={{nav_item.url }}
-                          >{{nav_item.name}}</a
-                        >
-                </li>
-                      {% endfor %}
-
-
-
-
-            </ul>
-        </div>
-    </nav>
-    <section class="usa-identifier__section usa-identifier__section--usagov" aria-label="Government information and services">
-        <div class="usa-identifier__container">
-            <div class="usa-identifier__usagov-description">Looking for U.S. government information and services?</div>
-            <a href="https://www.usa.gov/" class="external_link">Visit USA.gov</a>
-        </div>
-    </section>
+<footer class="site-footer bg-dark text-light mt-5">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <p class="h5 fw-bold mb-1">{{ site.title }}</p>
+        <p class="small text-white-50 mb-3">{{ site.subtitle }}</p>
+        <p class="small mb-0">
+          {{ site.organization }}<br />
+          {{ site.parent_organization }}
+        </p>
+        {% if site.email %}<p class="small mt-2 mb-0"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+      </div>
+      <div class="col-lg-7">
+        <p class="text-uppercase small fw-semibold text-white-50 mb-2">Important links</p>
+        <ul class="list-unstyled row row-cols-1 row-cols-sm-2 small mb-0">
+          {% for nav_item in site.footer_navigation %}
+            <li class="col mb-2"><a href="{{ nav_item.url }}">{{ nav_item.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary my-4" />
+    <p class="small text-white-50 mb-0">
+      {{ site.disclaimer }}
+      Looking for U.S. government information and services? <a href="https://www.usa.gov/">Visit USA.gov</a>
+    </p>
   </div>
 </footer>

@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/report",
+  "tags": ["reports"],
+  "permalink": "/reports/{{ page.fileSlug }}/"
+}

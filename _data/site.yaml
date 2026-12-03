@@ -1,8 +1,16 @@
-title: Agency Name
+title: SAVER
+subtitle: System Assessment and Validation for Emergency Responders
+organization: National Urban Security Technology Laboratory (NUSTL)
+parent_organization: U.S. Department of Homeland Security, Science and Technology Directorate
+# TODO: replace with the program's real contact address
 email: contact@example.gov
 description: >- # this means to ignore newlines
-  Agency Name (EAC) Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  Aenean et sapien a leo auctor scelerisque quis nec magna. Sed dictum ante a risus vehicula facilisis.
+  The SAVER program at DHS S&T's National Urban Security Technology Laboratory conducts
+  objective assessments of commercially available equipment and publishes reports that
+  help emergency responders make informed procurement decisions.
+disclaimer: >-
+  Reference to any specific commercial product, process or service does not constitute
+  an endorsement by the U.S. Government.
 
 # Twitter handle. Only the handle, not the URL.
 # twitter: agency_name
@@ -57,48 +65,30 @@ ga:
 primary_navigation:
   - name: Home
     url: /
-  - name: Blog
-    url: /blog/
-  - name: Document
-    url: /document/
-  - name: Document with sidenav
-    url: /document-with-sidenav/
-  - name: Document submenu
-    children:
-      - name: Navigation link
-        url: "#main-content"
-      - name: Navigation link
-        url: "#main-content"
-      - name: Navigation link
-        url: "#main-content"
-  - name: Departments
-    # Builds the submenu from the staff directory's departments instead of a fixed list
-    children_collection: staffByDept
+  - name: About
+    url: /about/
+  - name: Reports
+    url: /reports/
 
-
-secondary_navigation:
-  - name: Staff Directory
-    url: "/staff-directory/"
-  - name: Another secondary link
-    url: "#main-content"
+secondary_navigation: []
 
 footer_navigation:
+  - name: About SAVER
+    url: /about/
+  - name: SAVER reports
+    url: /reports/
   - name: Accessibility statement
     url: "/policies/#accessibility-statement"
-  - name: Freedom of Information Act (FOIA)
-    url: "/policies/#freedom-of-information-act-foia"
-  - name: Equal employment
-    url: "/policies/#equal-employment"
-  - name: External links
-    url: "/policies/#external-links"
   - name: Privacy policy
     url: "/policies/#privacy-policy"
+  - name: Freedom of Information Act (FOIA)
+    url: "/policies/#freedom-of-information-act-foia"
   - name: Vulnerability disclosure policy
     url: "/policies/#vulnerability-disclosure-policy"
-  - name: Budget and performance reports
-    url: "/reports/"
-  - name: Have a question about government services? Contact USA.gov.
-    url: https://usa.gov/
+  - name: DHS Science and Technology Directorate
+    url: https://www.dhs.gov/science-and-technology
+  - name: USA.gov
+    url: https://www.usa.gov/
 
 # Search.gov configuration
 #
@@ -110,14 +100,14 @@ searchgov:
   # Only change this if you're using a CNAME. Learn more here: https://search.gov/manual/cname.html
   endpoint: https://search.usa.gov
 
-  # Replace this with your search.gov account.
-  affiliate: federalist-uswds-example
+  # Your Search.gov site handle. The search box in the header appears once this is set.
+  affiliate:
 
-  # Replace this with your access key.
-  access_key: xX1gtb2RcnLbIYkHAcB6IaTRr4ZfN-p16ofcyUebeko=
+  # Your Search.gov access key.
+  access_key:
 
-  # This renders the results within the page instead of sending to user to search.gov.
-  inline: true
+  # Results open on search.usa.gov.
+  inline: false
 
   # This allows Search.gov to present relevant type-ahead search suggestions in your website's search box.
   # If you do not want to present search suggestions, set this value to false.

@@ -1,8 +1,6 @@
 ---
-layout: layouts/post
-tags:
-  - posts
 title: SAVER CUAS
+report_type: Market survey
 author: Daniel Kadyrov
 date: 2026-11-27
 description: Hopefully this works

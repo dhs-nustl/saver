@@ -1,39 +1,30 @@
 ---
-layout: layouts/base
+layout: layouts/default
 ---
 
 {% comment %}
-This template is for a single page that does not have a date associated with it. For example, an about page.
+A standard content page (no date), e.g. About or Policies.
+Add `sidenav: true` and `sidenav_items` in the front matter to show an in-page menu.
 {% endcomment %}
 
-<div id="main-content" class="usa-layout-docs usa-section">
-  <div class="grid-container">
-    <div class="grid-row grid-gap">
-            {% if sidenav == true %}
-      <aside class="usa-layout-docs-sidenav desktop:grid-col-3 padding-bottom-4">
-        <nav>
-          <ul  class="usa-sidenav">
-            <li class="usa-sidenav__item">
-              <a href={{page.url}} class="usa-current">{{title}}</a>
-              <ul class="usa-sidenav__sublist">
-                {% for item in sidenav_items %}
-                <li class="usa-sidenav__item">
-                  <a href={{item.url}}>
-                    {{item.name}}
-                  </a>
-                </li>
-              {% endfor %}
-              </ul>
-            </li>
-          </ul>
-        </nav>
-      </aside>
-      {% endif %}
-      <main>
-        <div class="usa-layout-docs__main desktop:grid-col-9 usa-prose">
-            {{ content }}
-        </div>
-      </main>
+{% include "page-header.html" heading: title lead: description %}
+
+<div class="container py-5">
+  <div class="row g-5">
+    {% if sidenav == true %}
+    <aside class="col-lg-3">
+      <nav class="sidenav list-group sticky-lg-top" style="top: 1rem;" aria-label="On this page">
+        <a href="{{ page.url }}" class="list-group-item list-group-item-action active" aria-current="page">{{ title }}</a>
+        {% for item in sidenav_items %}
+          <a href="{{ item.url }}" class="list-group-item list-group-item-action">{{ item.name }}</a>
+        {% endfor %}
+      </nav>
+    </aside>
+    {% endif %}
+    <div class="{% if sidenav == true %}col-lg-9{% else %}col-lg-10{% endif %}">
+      <div class="prose">
+        {{ content }}
+      </div>
     </div>
   </div>
 </div>

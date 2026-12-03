@@ -1,24 +1,25 @@
 {% comment %}
-Use this section to highlight key elements of your site. Some
-sites will only have two while others may have six to eight.
-The content comes from _data/home.yaml and can be edited in the CMS under "Home page".
+Card grid on the home page (SAVER knowledge products). Content comes from _data/home.yaml.
 {% endcomment %}
 
 {% if home.highlights.size > 0 %}
-<section class="usa-graphic-list usa-section usa-section--dark">
-  <div class="grid-container">
-    <div class="usa-graphic-list__row grid-row grid-gap">
+<section class="bg-body-tertiary py-5">
+  <div class="container">
+    {% if home.highlights_heading != blank %}<h2 class="fw-bold mb-4">{{ home.highlights_heading | escape }}</h2>{% endif %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-{% if home.highlights.size >= 4 %}4{% else %}{{ home.highlights.size }}{% endif %} g-4">
       {% for item in home.highlights %}
-      <div class="usa-media-block tablet:grid-col-6">
-        {% if item.image != blank %}
-          {% assign imagepath = "./_img/" | append: item.image %}
-          {% image_with_class imagepath "usa-media-block__img" item.image_alt_text %}
-        {% else %}
-          {% image_with_class "./node_modules/@uswds/uswds/dist/img/circle-124.png" "usa-media-block__img" "" %}
-        {% endif %}
-        <div class="usa-media-block__body">
-          <h3 class="usa-graphic-list__heading">{{ item.heading | escape }}</h3>
-          <p>{{ item.text | escape }}</p>
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm card-accent">
+          <div class="card-body">
+            {% if item.image != blank %}
+              {% assign imagepath = "./_img/" | append: item.image %}
+              {% image_with_class imagepath "mb-3" item.image_alt_text %}
+            {% else %}
+              <span class="icon-badge mb-3" aria-hidden="true">{{ forloop.index }}</span>
+            {% endif %}
+            <h3 class="h5 card-title">{{ item.heading | escape }}</h3>
+            <p class="card-text text-body-secondary">{{ item.text | escape }}</p>
+          </div>
         </div>
       </div>
       {% endfor %}

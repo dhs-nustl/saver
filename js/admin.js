@@ -3,7 +3,7 @@ require("decap-cms");
 
 const CMS = window.CMS;
 
-// Style the editor preview pane with the site's own USWDS stylesheet.
+// Style the editor preview pane with the site's own Bootstrap stylesheet.
 // The fingerprinted path is written into admin/index.html at build time.
 const previewStyle = document.querySelector('meta[name="cms-preview-style"]');
 if (CMS && previewStyle) {

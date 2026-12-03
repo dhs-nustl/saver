@@ -1,0 +1,15 @@
+{% comment %} One report as a card. Pass `report` (a collection item). {% endcomment %}
+<div class="card h-100 shadow-sm">
+  {% if report.data.image %}
+    {% assign imagepath = "./_img/" | append: report.data.image %}
+    {% image_with_class imagepath "card-img-top object-fit-cover" report.data.image_alt_text %}
+  {% endif %}
+  <div class="card-body">
+    <p class="small text-body-secondary mb-2">
+      {% if report.data.report_type %}<span class="badge text-bg-primary me-1">{{ report.data.report_type }}</span>{% endif %}
+      <time datetime="{{ report.date | htmlDateString }}">{{ report.date | longDate }}</time>
+    </p>
+    <h3 class="h5 card-title"><a class="stretched-link" href="{{ report.url }}">{{ report.data.title }}</a></h3>
+    <p class="card-text text-body-secondary">{{ report.data.excerpt | default: report.data.description | default: report.templateContent | strip_html | truncatewords: 30 }}</p>
+  </div>
+</div>

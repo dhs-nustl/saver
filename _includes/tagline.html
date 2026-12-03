@@ -1,14 +1,13 @@
 {% comment %}
-This tagline will appear in your homepage.
-The content comes from _data/home.yaml and can be edited in the CMS under "Home page".
+Short "about the program" section on the home page. Content comes from _data/home.yaml.
 {% endcomment %}
 
-<section class="grid-container usa-section usa-prose">
-  <div class="grid-row grid-gap">
-    <div class="tablet:grid-col-4">
-      <h2 class="font-heading-xl margin-top-0 tablet:margin-bottom-0">{{ home.tagline.heading | escape }}</h2>
+<section class="container py-5">
+  <div class="row g-4 align-items-start">
+    <div class="col-lg-4">
+      <h2 class="fw-bold">{{ home.tagline.heading | escape }}</h2>
     </div>
-    <div class="tablet:grid-col-8 usa-prose">
+    <div class="col-lg-8 fs-5 text-body-secondary">
       {{ home.tagline.body | markdown }}
     </div>
   </div>

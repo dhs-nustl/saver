@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 {% comment %}
-This is used for just about every page. It provides the border around the content.
-The home page uses wide.html layout, since it extends full width of page
+The outer shell of every page: head, government banner, navigation, footer and scripts.
 {% endcomment %}
 
 <html lang="en">
@@ -16,12 +15,6 @@ The home page uses wide.html layout, since it extends full width of page
   {{ content }}
 
   {% include "footer.html" %}
-
-  {% comment %} Hide SVG Sprites {% endcomment %}
-  <div style="display: none;">
-    {% usa_icons_sprite %}
-    {% uswds_icons_sprite %}
-  </div>
 
   {% include "scripts.html" %}
 </body>

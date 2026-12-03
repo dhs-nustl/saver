@@ -1,0 +1,30 @@
+---
+layout: layouts/wide
+title: Reports
+description: SAVER knowledge products for the emergency response community.
+permalink: "/reports/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber | plus: 1 }}/{% endif %}"
+pagination:
+  data: collections.reports
+  size: 9
+  alias: reports
+  reverse: true
+---
+
+{% comment %}
+Paginated list of SAVER reports, newest first. Reports are edited in the CMS under "Reports".
+{% endcomment %}
+
+{% include "page-header.html" heading: title lead: description %}
+
+<div class="container py-5">
+  {% if reports.size > 0 %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for report in reports %}
+        <div class="col">{% include "report-card.html" report: report %}</div>
+      {% endfor %}
+    </div>
+    {% include "pagination-links.html" %}
+  {% else %}
+    <p class="text-body-secondary">No reports have been published yet.</p>
+  {% endif %}
+</div>

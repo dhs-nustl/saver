@@ -1,4 +1,4 @@
-<!-- Pull in USWDS and custom js -->
+<!-- Bootstrap and custom js -->
 <script async src="{{ assetPaths['app.js'] }}"></script>
 
 <!-- Digital Analytics Program roll-up, see https://analytics.usa.gov for data -->
@@ -26,7 +26,7 @@
 </script>
 {% endif %}
 
-{% if site.searchgov %}
+{% if site.searchgov and site.searchgov.affiliate != blank %}
   {% if site.searchgov.suggestions == true %}
     <script>
           var usasearch_config = { siteHandle: "{{ site.searchgov.affiliate }}" };

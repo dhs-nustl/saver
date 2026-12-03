@@ -7,7 +7,6 @@ const markdownIt = require("markdown-it");
 const { parse } = require("csv-parse/sync");
 const markdownItNamedHeadings = require("markdown-it-named-headings");
 const yaml = require("js-yaml");
-const svgSprite = require("eleventy-plugin-svg-sprite");
 const { imageShortcode, imageWithClassShortcode } = require("./config");
 const { EleventyHtmlBasePlugin } = require("@11ty/eleventy");
 
@@ -26,20 +25,6 @@ module.exports = function (config) {
   config.addPlugin(pluginNavigation);
   config.addPlugin(EleventyHtmlBasePlugin);
 
-  //// SVG Sprite Plugin for USWDS USWDS icons
-  config.addPlugin(svgSprite, {
-    path: "./node_modules/@uswds/uswds/dist/img/uswds-icons",
-    svgSpriteShortcode: "uswds_icons_sprite",
-    svgShortcode: "uswds_icons"
-  });
-
-  //// SVG Sprite Plugin for USWDS USA icons
-  config.addPlugin(svgSprite, {
-    path: "./node_modules/@uswds/uswds/dist/img/usa-icons",
-    svgSpriteShortcode: "usa_icons_sprite",
-    svgShortcode: "usa_icons"
-  });
-
   // Allow yaml and CSV to be used in the _data dir
   config.addDataExtension("yaml", contents => yaml.load(contents));
 
@@ -55,27 +40,15 @@ module.exports = function (config) {
     return records;
   });
 
-  config.addCollection("staffByDept", (collection) => {
-    const staff = collection.getAll()[0].data.staff.members || [];
-    const grouped = {};
-
-    for (const member of staff) {
-      if (!member.department) continue;
-      if (!grouped[member.department]) grouped[member.department] = [];
-      grouped[member.department].push(member);
-    }
-
-    // Sort staff within each department by last name
-    for (const dept in grouped) {
-      grouped[dept].sort((a, b) => a.last_name.localeCompare(b.last_name));
-    }
-    return Object.entries(grouped).map(([name, staff]) => ({ name, staff }));
-  });
-
   config.addFilter("readableDate", (dateObj) => {
     return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat(
       "dd LLL yyyy"
     );
+  });
+
+  // e.g. "November 27, 2026". UTC so front-matter dates don't shift a day in US time zones.
+  config.addFilter("longDate", (dateObj) => {
+    return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLLL d, yyyy");
   });
 
   // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
@@ -102,7 +75,7 @@ module.exports = function (config) {
 
   function filterTagList(tags) {
     return (tags || []).filter(
-      (tag) => ["all", "nav", "post", "posts"].indexOf(tag) === -1
+      (tag) => ["all", "nav", "post", "posts", "reports"].indexOf(tag) === -1
     );
   }
 
@@ -150,12 +123,6 @@ module.exports = function (config) {
   // Set image shortcodes
   config.addLiquidShortcode("image", imageShortcode);
   config.addLiquidShortcode("image_with_class", imageWithClassShortcode);
-  config.addLiquidShortcode("uswds_icon", function (name) {
-    return `
-    <svg class="usa-icon" aria-hidden="true" role="img">
-      <use xlink:href="#svg-${name}"></use>
-    </svg>`;
-  });
 
   // If BASEURL env variable exists, update pathPrefix to the BASEURL
   if (process.env.BASEURL) {
