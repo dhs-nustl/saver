@@ -184,6 +184,10 @@ collections:
           - {label: Or link, name: url, widget: string, required: false}
           - {label: Note, name: note, widget: string, required: false, hint: "e.g. PDF, July 2026"}
 
+      # Before you buy
+      - {label: Buyer's guide tab title, name: buying_guide_title, widget: string, required: false, default: Before you buy}
+      - {label: Buyer's guide, name: buying_guide, widget: markdown, required: false, hint: "Optional tab with advice for agencies: types of product, what to look for, funding rules, questions to ask vendors."}
+
       # Other products
       - label: Market table (CSV)
         name: market_csv
@@ -193,6 +197,7 @@ collections:
         media_folder: /_img/uploads
         public_folder: /uploads
         choose_url: false
+      - {label: Market table intro, name: market_intro, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: []}
       - {label: Market table filter column, name: market_filter_column, widget: string, required: false, hint: "Optional. A column name from the CSV, e.g. Drive, to add filter buttons."}
       - {label: Market table heading, name: market_heading, widget: string, required: false, default: Other products on the market}
       - {label: Market table warning, name: market_note, widget: text, required: false, hint: "Defaults to a note that the figures are vendor-claimed and untested."}

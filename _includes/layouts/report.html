@@ -27,6 +27,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
   {%- if has_products -%}products,{%- endif -%}
   {%- if has_products or card -%}scores,{%- endif -%}
   {%- if methodology or documents.size > 0 -%}method,{%- endif -%}
+  {%- if buying_guide -%}guide,{%- endif -%}
   {%- if market -%}market,{%- endif -%}
 {%- endcapture -%}
 {%- assign tabs = tab_list | split: "," -%}
@@ -104,6 +105,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
             {% when "products" %}{% assign label = "What we tested" %}
             {% when "scores" %}{% assign label = "Assessment scores" %}
             {% when "method" %}{% assign label = "How we tested" %}
+            {% when "guide" %}{% assign label = buying_guide_title | default: "Before you buy" %}
             {% when "market" %}{% assign label = "Other products" %}
           {% endcase %}
           <li class="nav-item" role="presentation">
@@ -362,10 +364,19 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
       </section>
     {% endif %}
 
+    {%- comment -%} --------------------------------------------- Before you buy {%- endcomment -%}
+    {% if buying_guide %}
+      <section class="tab-pane fade{% if tabs.first == 'guide' %} show active{% endif %}" id="guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0">
+        <h2 class="h3 fw-bold">{{ buying_guide_title | default: "Before you buy" }}</h2>
+        <div class="prose report-method">{{ buying_guide | markdown }}</div>
+      </section>
+    {% endif %}
+
     {%- comment -%} --------------------------------------------- Other products {%- endcomment -%}
     {% if market %}
       <section class="tab-pane fade{% if tabs.first == 'market' %} show active{% endif %}" id="market" role="tabpanel" aria-labelledby="tab-market" tabindex="0">
         <h2 class="h3 fw-bold">{{ market_heading | default: "Other products on the market" }}</h2>
+        {% if market_intro %}<div class="report-lede">{{ market_intro | markdown }}</div>{% endif %}
         <div class="report-warn" role="note">
           {{ ev_claimed }}
           <div>

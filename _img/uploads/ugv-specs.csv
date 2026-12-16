@@ -1,25 +1,55 @@
 Product,Specification,Value,Evidence
-PackBot 525,Weight as tested,75 lb,Claimed
+PackBot 525,Weight as tested,About 75 lb,Claimed
+PackBot 525,Size,35 x 20 x 7 in,Claimed
 PackBot 525,Battery life,Up to 8 hr with four batteries,Claimed
-PackBot 525,Arm lift,44 lb,Claimed
+PackBot 525,Battery charge time,3 hr,Claimed
+PackBot 525,Payload capacity,44 lb,Claimed
+PackBot 525,Tow capacity,60 lb,Claimed
+PackBot 525,Top speed,About 8 mph,Claimed
 PackBot 525,Radio range,"About 0.6 mile (1 km), line of sight",Claimed
 PackBot 525,Radio,Persistent Systems MPU5,Claimed
+PackBot 525,Control unit,Ruggedized touch-screen tablet with optional hand controllers,Claimed
+PackBot 525,CBRN sensors,"MultiRAE PID, Smiths IMS chemical detector, RadEye radioisotope identifier, Ultra Radiac",Claimed
 PackBot 525,Autonomy,Preset and configurable poses,Claimed
+PackBot 525,Tetherable,Yes (fiber-optic spool),Claimed
+PackBot 525,IP rating,IP67,Claimed
+PackBot 525,Operating temperature,-4 °F to 122 °F,Claimed
+PackBot 525,Security,FIPS 140-2 certified data encryption,Claimed
+PackBot 525,Warranty,"1 year, extendable",Claimed
 PackBot 525,Setup time,A little over 2 minutes,Tested
 PackBot 525,Price,"$183,500 base, $296,400 as tested",Claimed
-Spot,Weight as tested,100 lb,Claimed
+Spot,Weight as tested,About 100 lb,Claimed
+Spot,Size,43.3 x 19.7 x 24.3 in,Claimed
 Spot,Battery life,Up to 90 minutes per charge,Claimed
-Spot,Arm lift,15 lb,Claimed
+Spot,Battery charge time,60 minutes,Claimed
+Spot,Payload capacity,30 lb,Claimed
+Spot,Tow capacity,50 lb,Claimed
+Spot,Top speed,About 3 mph,Claimed
 Spot,Radio range,"About 0.9 mile (1.5 km), line of sight",Claimed
 Spot,Radio,Persistent Systems MPU5 or Wi-Fi,Claimed
+Spot,Control unit,Web interface or Android app on any compatible tablet or controller,Claimed
 Spot,Autonomy,Preset and configurable functions,Claimed
+Spot,Tetherable,No,Claimed
+Spot,IP rating,IP54,Claimed
+Spot,API,Yes,Claimed
+Spot,Warranty,"1 year, more years available",Claimed
+Spot,Control and video link,Held up to about 500 ft,Tested
 Spot,Battery runtime in use,Often fell short of 90 minutes,Tested
 Spot,Price,"$135,000 base, $325,000 as tested",Claimed
-Vision 60,Weight as tested,130 lb,Claimed
-Vision 60,Battery life,"About 3 hours, hot-swappable",Claimed
-Vision 60,Arm lift,10 lb,Claimed
+Vision 60,Weight as tested,About 130 lb,Claimed
+Vision 60,Size,33 x 21 x 15 in,Claimed
+Vision 60,Battery life,"3.2 hr, hot-swappable",Claimed
+Vision 60,Battery charge time,3 hr,Claimed
+Vision 60,Payload capacity,22 lb,Claimed
+Vision 60,Top speed,Up to 7 mph without payload,Claimed
 Vision 60,Radio range,"About 0.6 mile (1 km), line of sight",Claimed
-Vision 60,Radio,Silvus StreamCaster 4200,Claimed
-Vision 60,Autonomy,Patrol,Claimed
+Vision 60,Radio,"Silvus StreamCaster 4200; Wi-Fi, 4G LTE or 5G",Claimed
+Vision 60,Control unit,Web-based software with a proprietary handheld controller,Claimed
+Vision 60,Autonomy,"Patrol, sentry mode",Claimed
+Vision 60,Tetherable,Yes,Claimed
+Vision 60,IP rating,IP67,Claimed
+Vision 60,Operating temperature,-40 °F to 131 °F,Claimed
+Vision 60,API,Yes,Claimed
+Vision 60,Warranty,2 years,Claimed
 Vision 60,Radio interference near other robots,None observed,Tested
 Vision 60,Price,"$150,000 base, $293,000 to $306,000 as tested",Claimed

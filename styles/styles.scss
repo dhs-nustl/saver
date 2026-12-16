@@ -434,6 +434,43 @@ button.ev-tested { cursor: pointer; }
   li { margin-bottom: .375rem; }
 }
 
+.report-findings figure,
+.report-method figure {
+  margin: 1rem 0 1.25rem;
+
+  max-width: 28rem;
+
+  img { max-width: 100%; height: auto; border-radius: .5rem; }
+  figcaption { font-size: .8125rem; color: $secondary; margin-top: .375rem; }
+}
+
+// Tab panels take focus for keyboard users; don't outline them after a link jump (#overview)
+.report-tabbar ~ article .tab-pane:focus:not(:focus-visible),
+.report-tabbar ~ article .tab-pane:target {
+  outline: none;
+}
+
+// Photo rows inside markdown, e.g. the three test sites
+.report-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+
+  figure { margin: 0; max-width: none; }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+}
+
+.report-callout {
+  border-left: 4px solid $primary;
+  background: rgba($primary, .05);
+  border-radius: 0 .5rem .5rem 0;
+  padding: .875rem 1rem;
+  margin: 1rem 0 1.5rem;
+
+  p:last-child, ul:last-child { margin-bottom: 0; }
+}
+
 .report-chip {
   font-size: .8125rem;
   background: rgba($primary, .08);
