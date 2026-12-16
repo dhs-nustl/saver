@@ -1,36 +1,73 @@
 # Home page content. Edit in the CMS under "Home page", or by hand.
-# Rendered by _includes/hero.html, tagline.html, highlights.html and latest-reports.html.
+# Rendered by the includes in _includes/home/ (see index.html for the order).
 
+# Featured report at the top of the page. `report` is the report's file name in reports/
+# without .md. The other fields override what comes from the report; leave them empty to use it.
 hero:
-  eyebrow: DHS S&T · National Urban Security Technology Laboratory
-  heading: Objective equipment information for emergency responders
-  text: The System Assessment and Validation for Emergency Responders (SAVER) program assesses commercially available equipment and shares what it finds, so responders can make informed purchasing decisions.
-  button_text: Browse SAVER reports
-  button_url: /reports/
-  secondary_button_text: About the program
-  secondary_button_url: /about/
-  # Optional background image, e.g. uploads/my-hero.jpg. Leave empty for the plain navy hero.
+  report: unmanned-ground-vehicles
+  eyebrow: ""
+  heading: ""
+  text: ""
+  button_text: Read the report
+  # Optional photo beside the text. Falls back to the report's card image.
   image: ""
+  image_alt: ""
 
-tagline:
-  heading: Assessments by responders, for responders
+about:
+  heading: What is SAVER?
   body: |-
-    SAVER is managed by the National Urban Security Technology Laboratory (NUSTL), part of the Department of Homeland Security Science and Technology Directorate.
+    The System Assessment and Validation for Emergency Responders (SAVER) program conducts objective, practitioner-driven assessments and validations of commercial off-the-shelf emergency responder equipment. By providing unbiased, hands-on evaluation data, SAVER helps federal, state, local, tribal and territorial response agencies select the safest and most effective tools for their missions.
+  button_text: Learn more
+  button_url: /about/
+  image: /uploads/home-field-assessment.jpg
+  image_alt: Responders kneel on a city street to test equipment while an evaluator takes notes
 
-    Working with emergency responders as evaluators, SAVER examines equipment in operationally relevant settings and publishes its findings in reports that are free to the response community.
+support:
+  heading: Who do we support?
+  body: |-
+    SAVER supports the nation's entire first responder community, including law enforcement, fire service, emergency medical services (EMS), emergency management and hazardous materials (HazMat) teams. By putting the evaluations directly in the hands of active responders, we make sure our findings address real-world, operational needs.
+  button_text: Our partners
+  button_url: /about/
+  # Shown in a ring around the SAVER mark. Add a logo to show it instead of the name.
+  groups:
+    - name: Law enforcement
+    - name: Fire service
+    - name: EMS
+    - name: Emergency management
+    - name: HazMat
+    - name: Search and rescue
+    - name: Bomb squads
 
-highlights_heading: SAVER knowledge products
-highlights:
-  - heading: Market surveys
-    text: Overviews of commercially available products in an equipment category, with specifications and vendor information side by side.
-  - heading: Focus groups
-    text: Practitioners identify the evaluation criteria and scenarios that matter most for a type of equipment before it is assessed.
-  - heading: Assessment reports
-    text: Results of hands-on, scenario-based assessments in which responders evaluate products against those criteria.
-  - heading: TechNotes
-    text: Short, plain-language summaries of a technology, how it works and what to consider before buying it.
+what_we_do:
+  heading: What we do
+  body: |-
+    We facilitate rigorous, unbiased testing and evaluation of emergency equipment, translating complex technical data into clear, actionable resources. Through market surveys, focus group reports, TechNotes and assessment reports, we give first responders the information they need to compare products and make informed purchasing decisions.
+  button_text: How we test
+  button_url: /about/
+  image: /uploads/home-evaluator.jpg
+  image_alt: An evaluator with a clipboard interviews a firefighter during a field assessment
+
+cta:
+  heading: Unbiased, responder-driven data
+  text: Every public SAVER market survey, TechNote and assessment report in one library, on any device, so your team has procurement insights in the office or on the scene.
+  button_text: Open the SAVER Library
+  button_url: /reports/
 
 latest_reports:
   heading: Latest reports
   # How many of the newest reports to show on the home page
   count: 3
+
+testimonials:
+  heading: What responders say
+  # Placeholders: replace with real, approved quotes before launch, or delete them all to hide the section.
+  items:
+    - quote: "Placeholder: a responder describes how a SAVER market survey saved their department weeks of research."
+      name: Name and title
+      role: Agency
+    - quote: "Placeholder: a procurement officer explains why objective, hands-on assessments mattered for a purchase."
+      name: Name and title
+      role: Agency
+    - quote: "Placeholder: an emergency manager on stretching a budget with practitioner-led evaluation reports."
+      name: Name and title
+      role: Agency

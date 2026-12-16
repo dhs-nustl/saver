@@ -1,6 +1,10 @@
 ---
 title: Unmanned ground vehicles for emergency response
 report_type: Assessment report
+categories:
+  - Unmanned Ground Vehicles
+  - Police
+  - Fire
 date: 2026-07-15
 description: Seven responders drove three robots through a victim search, a hazmat spill and a rubble pile. Here is how each one performed, and where each one fell short.
 excerpt: Responders scored three medium-sized ground robots on 20 criteria across a victim search, a hazmat spill and a building collapse.

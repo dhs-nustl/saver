@@ -57,6 +57,17 @@ collections:
         widget: select
         required: false
         options: [Market survey, Focus group, Assessment report, TechNote, Other]
+      - label: Categories
+        name: categories
+        widget: relation
+        collection: library
+        file: library
+        value_field: "categories.*.name"
+        search_fields: ["categories.*.name"]
+        display_fields: ["categories.*.name"]
+        multiple: true
+        required: false
+        hint: Where the report appears in the SAVER Library sidebar. Manage the list under SAVER Library.
       - label: Publish date
         name: date
         widget: datetime
@@ -201,10 +212,58 @@ collections:
           - {label: Subtitle, name: description, widget: string, required: false}
           - {label: Body, name: body, widget: markdown}
 
+  # ------------------------------------------------------------ SAVER Library
+  - label: SAVER Library
+    name: library
+    description: The report dashboard at /reports/ — sidebar categories, stat cards, featured reports.
+    editor:
+      preview: false
+    files:
+      - label: SAVER Library
+        name: library
+        file: _data/library.yaml
+        fields:
+          - {label: Sidebar heading, name: heading, widget: string}
+          - {label: Intro, name: intro, widget: text, required: false}
+          - label: Categories
+            name: categories
+            widget: list
+            summary: "{{fields.parent}} › {{fields.name}}"
+            hint: The sidebar tree. Give a category a parent to nest it; a parent's count includes its children. Renaming a category does not update reports that already use it.
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Parent category, name: parent, widget: string, required: false, hint: "Exact name of another category, or empty for a top-level one."}
+          - label: Stat cards
+            name: stats
+            widget: list
+            summary: "{{fields.label}}"
+            hint: Cards across the top. Three look best.
+            fields:
+              - {label: Label, name: label, widget: string}
+              - {label: Category, name: category, widget: string, required: false, hint: "A category name to count, or empty to count every report."}
+          - label: Featured reports
+            name: featured
+            widget: relation
+            collection: reports
+            value_field: "{{slug}}"
+            search_fields: [title]
+            display_fields: [title]
+            multiple: true
+            required: false
+            hint: Shown in the carousel. Leave empty to show the three newest.
+          - {label: Recent activity entries, name: recent_count, widget: number, value_type: int, min: 1, max: 12, default: 5}
+          - label: About panel
+            name: about
+            widget: object
+            fields:
+              - {label: Heading, name: heading, widget: string, required: false}
+              - {label: Body, name: body, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: []}
+          - {label: Contact link, name: contact_url, widget: string, required: false, default: /about/}
+
   # ----------------------------------------------------------------- Home page
   - label: Home page
     name: home
-    description: Sections of the home page.
+    description: Sections of the home page, top to bottom. A section with an empty heading is hidden.
     editor:
       preview: false
     files:
@@ -212,48 +271,90 @@ collections:
         name: home
         file: _data/home.yaml
         fields:
-          - label: Hero
+          - label: Featured report
             name: hero
             widget: object
+            hint: The big navy banner at the top. Pick a report; the fields below override its type, title, summary and card image.
             fields:
-              - {label: Small heading, name: eyebrow, widget: string, required: false}
-              - {label: Heading, name: heading, widget: string}
+              - {label: Report, name: report, widget: relation, collection: reports, value_field: "{{slug}}", search_fields: [title], display_fields: [title]}
+              - {label: Small heading, name: eyebrow, widget: string, required: false, hint: "Defaults to the report type."}
+              - {label: Heading, name: heading, widget: string, required: false, hint: "Defaults to the report title."}
+              - {label: Text, name: text, widget: text, required: false, hint: "Defaults to the report summary."}
+              - {label: Button text, name: button_text, widget: string, required: false, default: Read the report}
+              - {label: Photo, name: image, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false, hint: "Defaults to the report's card image."}
+              - {label: Photo alt text, name: image_alt, widget: string, required: false}
+          - label: What is SAVER?
+            name: about
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Heading, name: heading, widget: string, required: false}
+              - {label: Body, name: body, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: []}
+              - {label: Button text, name: button_text, widget: string, required: false}
+              - {label: Button link, name: button_url, widget: string, required: false}
+              - {label: Photo, name: image, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false}
+              - {label: Photo alt text, name: image_alt, widget: string, required: false}
+          - label: Who do we support?
+            name: support
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Heading, name: heading, widget: string, required: false}
+              - {label: Body, name: body, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: []}
+              - {label: Button text, name: button_text, widget: string, required: false}
+              - {label: Button link, name: button_url, widget: string, required: false}
+              - label: Groups or partners
+                name: groups
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                hint: Shown in a ring around the SAVER mark. Five to eight look best. Only add an agency logo with that agency's permission.
+                fields:
+                  - {label: Name, name: name, widget: string, hint: "Also used as the logo's alt text."}
+                  - {label: Logo, name: image, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false}
+          - label: What we do
+            name: what_we_do
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Heading, name: heading, widget: string, required: false}
+              - {label: Body, name: body, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: []}
+              - {label: Button text, name: button_text, widget: string, required: false}
+              - {label: Button link, name: button_url, widget: string, required: false}
+              - {label: Photo, name: image, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false}
+              - {label: Photo alt text, name: image_alt, widget: string, required: false}
+          - label: Library banner
+            name: cta
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Heading, name: heading, widget: string, required: false}
               - {label: Text, name: text, widget: text, required: false}
               - {label: Button text, name: button_text, widget: string, required: false}
               - {label: Button link, name: button_url, widget: string, required: false}
-              - {label: Second button text, name: secondary_button_text, widget: string, required: false}
-              - {label: Second button link, name: secondary_button_url, widget: string, required: false}
-              - label: Background image
-                name: image
-                widget: image
-                required: false
-                hint: Optional. Shown under a navy tint; leave empty for a plain navy hero.
-                media_folder: /_img/uploads
-                public_folder: uploads
-                choose_url: false
-          - label: Tagline
-            name: tagline
-            widget: object
-            fields:
-              - {label: Heading, name: heading, widget: string}
-              - {label: Body, name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: []}
-          - {label: Highlights heading, name: highlights_heading, widget: string, required: false}
-          - label: Highlights
-            name: highlights
-            widget: list
-            summary: "{{fields.heading}}"
-            hint: Shown as a row of cards. Two, three or four work best.
-            fields:
-              - {label: Heading, name: heading, widget: string}
-              - {label: Text, name: text, widget: text}
-              - {label: Icon image, name: image, widget: image, required: false, media_folder: /_img/uploads, public_folder: uploads, choose_url: false}
-              - {label: Icon alt text, name: image_alt_text, widget: string, required: false}
           - label: Latest reports
             name: latest_reports
             widget: object
+            collapsed: true
             fields:
               - {label: Heading, name: heading, widget: string, default: Latest reports}
-              - {label: Number of reports to show, name: count, widget: number, value_type: int, min: 1, max: 12, default: 3}
+              - {label: Number of reports to show, name: count, widget: number, value_type: int, min: 0, max: 12, default: 3, hint: "0 hides the section."}
+          - label: Quotes
+            name: testimonials
+            widget: object
+            collapsed: true
+            fields:
+              - {label: Heading, name: heading, widget: string, required: false}
+              - label: Quotes
+                name: items
+                widget: list
+                required: false
+                summary: "{{fields.name}}, {{fields.role}}"
+                hint: Use real quotes only, with the person's approval. Remove all quotes to hide the section.
+                fields:
+                  - {label: Quote, name: quote, widget: text}
+                  - {label: Name and title, name: name, widget: string}
+                  - {label: Agency, name: role, widget: string, required: false}
 
   # --------------------------------------------------------------------- Pages
   - label: Other pages

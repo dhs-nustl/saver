@@ -6,9 +6,13 @@ title: Home
 
 {% comment %}
 Home page. Section content lives in _data/home.yaml (editable in the CMS under "Home page").
+A section with no heading is skipped.
 {% endcomment %}
 
-{% include "hero.html" %}
-{% include "tagline.html" %}
-{% include "highlights.html" %}
-{% include "latest-reports.html" %}
+{% include "home/hero.html" %}
+{% include "home/split.html" section: home.about, image_side: "end" %}
+{% include "home/support.html" %}
+{% include "home/split.html" section: home.what_we_do, image_side: "start", band: "bg-body-secondary" %}
+{% include "home/cta.html" %}
+{% include "home/latest-reports.html" %}
+{% include "home/testimonials.html" %}

@@ -1,0 +1,37 @@
+{% comment %}
+Featured report at the top of the home page. `home.hero.report` names a file in reports/;
+the hero's own fields override the report's title, summary and image.
+{% endcomment %}
+
+{% assign hero = home.hero %}
+{% assign featured = nil %}
+{% for r in collections.reports %}{% if r.page.fileSlug == hero.report %}{% assign featured = r %}{% endif %}{% endfor %}
+
+{% assign hero_eyebrow = hero.eyebrow | default: featured.data.report_type %}
+{% assign hero_heading = hero.heading | default: featured.data.title %}
+{% assign hero_text = hero.text | default: featured.data.description %}
+{% assign hero_image = hero.image | default: featured.data.image %}
+{% assign hero_alt = hero.image_alt | default: featured.data.image_alt_text %}
+{% assign hero_url = hero.button_url | default: featured.url %}
+
+<section class="home-hero text-white">
+  <div class="container py-5">
+    <div class="row g-4 g-lg-5 align-items-center py-lg-4">
+      <div class="{% if hero_image != blank %}col-lg-6{% else %}col-lg-8{% endif %}">
+        {% if hero_eyebrow != blank %}<p class="hero-eyebrow text-uppercase fw-semibold small mb-2">{{ hero_eyebrow | escape }}</p>{% endif %}
+        <h1 class="display-5 fw-bold mb-3">{{ hero_heading | escape }}</h1>
+        {% if hero_text != blank %}<p class="lead mb-4">{{ hero_text | escape }}</p>{% endif %}
+        {% if hero_url != blank %}
+          <a class="btn btn-accent" href="{{ hero_url | url }}">{{ hero.button_text | default: "Read the report" | escape }} <span aria-hidden="true">&rarr;</span></a>
+        {% endif %}
+      </div>
+      {% if hero_image != blank %}
+        {%- comment -%} Report card images are stored as "uploads/x.jpg", hero images as "/uploads/x.jpg" {%- endcomment -%}
+        {%- assign hero_src = hero_image | prepend: "/" | replace: "//", "/" -%}
+        <div class="col-lg-6">
+          <img class="home-photo" src="{{ hero_src | url }}" alt="{{ hero_alt | escape }}">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

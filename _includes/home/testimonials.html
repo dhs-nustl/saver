@@ -1,0 +1,27 @@
+{% comment %}
+Responder quotes, in a row that scrolls sideways when there are more than fit.
+Content comes from home.testimonials in _data/home.yaml; with no items the section is hidden.
+{% endcomment %}
+
+{% assign t = home.testimonials %}
+{% if t.items.size > 0 %}
+<section class="py-5">
+  <div class="container py-lg-4">
+    <h2 class="home-heading text-center mb-4">{{ t.heading | default: "What responders say" | escape }}</h2>
+    <ul class="home-quotes list-unstyled" tabindex="0" aria-label="Quotes from responders">
+      {% for q in t.items %}
+        <li>
+          <figure class="home-quote h-100 mb-0">
+            <span class="home-quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote class="mb-4"><p>{{ q.quote | escape }}</p></blockquote>
+            <figcaption>
+              <b class="d-block">{{ q.name | escape }}</b>
+              {% if q.role != blank %}<span class="small">{{ q.role | escape }}</span>{% endif %}
+            </figcaption>
+          </figure>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

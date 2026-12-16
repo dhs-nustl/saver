@@ -1,6 +1,8 @@
 ---
 title: SAVER CUAS
 report_type: Market survey
+categories:
+  - Unmanned Aircraft Systems
 author: Daniel Kadyrov
 date: 2026-11-27
 description: Hopefully this works

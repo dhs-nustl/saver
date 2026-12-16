@@ -1,0 +1,47 @@
+# SAVER Library dashboard (/reports/). Edit in the CMS under "SAVER Library", or by hand.
+# Rendered by pages/reports.html; counts come from config/libraryData.js.
+
+heading: SAVER Report Library
+intro: Every public SAVER market survey, focus group report, assessment report and TechNote, free to the emergency response community.
+
+# The sidebar tree. A category with a `parent` is nested under it, and the parent's count
+# includes its children's reports. Reports choose categories under "Categories" in the CMS.
+categories:
+  - name: Fire
+  - name: Thermal Imagers
+    parent: Fire
+  - name: Police
+  - name: PPE
+    parent: Police
+  - name: Radar Systems
+    parent: Police
+  - name: Unmanned Systems
+  - name: Unmanned Aircraft Systems
+    parent: Unmanned Systems
+  - name: Unmanned Underwater Systems
+    parent: Unmanned Systems
+  - name: Unmanned Ground Vehicles
+    parent: Unmanned Systems
+
+# Cards across the top. Leave `category` empty to count every report.
+stats:
+  - label: Total reports
+    category: ""
+  - label: Unmanned systems
+    category: Unmanned Systems
+  - label: Fire-related reports
+    category: Fire
+
+# Reports in the carousel, by file name in reports/ (without .md). Empty = the newest three.
+featured:
+  - unmanned-ground-vehicles
+
+# How many entries to show under "Recent activity"
+recent_count: 5
+
+about:
+  heading: About SAVER
+  body: |-
+    The U.S. Department of Homeland Security (DHS) Science and Technology Directorate (S&T) National Urban Security Technology Laboratory (NUSTL) manages the SAVER Program to assist emergency responders in making procurement decisions. Since its inception in 2004, the SAVER Program has produced more than 1,100 publications. These publications, which include focus group, market survey and assessment reports as well as TechNotes, application notes, handbooks and guides, provide valuable information to help responders and purchasers with procurement decisions.
+
+contact_url: /about/

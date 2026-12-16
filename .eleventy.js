@@ -9,6 +9,7 @@ const markdownItNamedHeadings = require("markdown-it-named-headings");
 const yaml = require("js-yaml");
 const { imageShortcode, imageWithClassShortcode } = require("./config");
 const reportData = require("./config/reportData");
+const libraryData = require("./config/libraryData");
 const { EleventyHtmlBasePlugin } = require("@11ty/eleventy");
 
 module.exports = function (config) {
@@ -49,6 +50,20 @@ module.exports = function (config) {
   config.addFilter("scoreLevel", reportData.scoreLevel);
   config.addFilter("formatScore", reportData.formatScore);
   config.addFilter("percentOf5", (v) => Math.max(0, Math.min(100, (parseFloat(v) || 0) * 20)));
+  // SAVER Library dashboard (see config/libraryData.js)
+  config.addFilter("libraryTree", libraryData.libraryTree);
+  config.addFilter("libraryStat", libraryData.libraryStat);
+  config.addFilter("categoryKeys", libraryData.categoryKeys);
+
+  // Home page "Who do we support?" ring: n evenly spaced points (percent of the box), starting at the top
+  config.addFilter("orbit", (n) => {
+    const count = parseInt(n, 10) || 0;
+    return Array.from({ length: count }, (_, i) => {
+      const a = (i / count) * 2 * Math.PI - Math.PI / 2;
+      return { x: +(50 + 42 * Math.cos(a)).toFixed(2), y: +(50 + 42 * Math.sin(a)).toFixed(2) };
+    });
+  });
+
   // Rebuild when an uploaded CSV changes during `npm run dev`
   config.addWatchTarget("./_img/uploads/");
 

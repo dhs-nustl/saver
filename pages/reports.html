@@ -1,30 +1,199 @@
 ---
 layout: layouts/wide
-title: Reports
-description: SAVER knowledge products for the emergency response community.
-permalink: "/reports/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber | plus: 1 }}/{% endif %}"
-pagination:
-  data: collections.reports
-  size: 9
-  alias: reports
-  reverse: true
+title: SAVER Library
+description: Every public SAVER market survey, focus group report, assessment report and TechNote, free to the emergency response community.
+permalink: /reports/
 ---
 
 {% comment %}
-Paginated list of SAVER reports, newest first. Reports are edited in the CMS under "Reports".
+The SAVER Library dashboard: category sidebar, stat cards, featured carousel, recent activity
+and every report with search and filters (filtering lives in js/app.js).
+Content comes from _data/library.yaml ("SAVER Library" in the CMS); counts from config/libraryData.js.
 {% endcomment %}
 
-{% include "page-header.html" heading: title lead: description %}
+{% assign all_reports = collections.reports | reverse %}
+{% assign tree = library.categories | libraryTree: collections.reports %}
+{% capture type_list %}{% for r in all_reports %}{% if r.data.report_type %}{{ r.data.report_type }}|{% endif %}{% endfor %}{% endcapture %}
+{% assign types = type_list | split: "|" | uniq | sort %}
 
-<div class="container py-5">
-  {% if reports.size > 0 %}
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-      {% for report in reports %}
-        <div class="col">{% include "report-card.html" report: report %}</div>
-      {% endfor %}
+<div class="library" data-library>
+
+  {%- comment -%} ------------------------------------------------ Sidebar {%- endcomment -%}
+  <aside class="library-sidebar offcanvas-lg offcanvas-start" id="library-nav" tabindex="-1" aria-labelledby="library-nav-title">
+    <div class="offcanvas-header border-bottom">
+      <p class="offcanvas-title h6 fw-bold mb-0" id="library-nav-title">Browse the library</p>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#library-nav" aria-label="Close"></button>
     </div>
-    {% include "pagination-links.html" %}
-  {% else %}
-    <p class="text-body-secondary">No reports have been published yet.</p>
-  {% endif %}
+    <nav class="offcanvas-body flex-column" aria-label="Library categories">
+      <p class="library-brand d-none d-lg-flex"><span class="library-brand-mark" aria-hidden="true">S</span>{{ library.heading | default: "SAVER Report Library" }}</p>
+      <ul class="library-nav list-unstyled">
+        <li><button type="button" class="library-link is-active" data-library-reset><span class="library-icon" aria-hidden="true">▦</span>Dashboard</button></li>
+        <li><a class="library-link fw-semibold" href="/about/">SAVER Overview</a></li>
+      </ul>
+
+      <ul class="library-nav list-unstyled">
+        {% for cat in tree %}
+          <li>
+            <div class="library-row">
+              <button type="button" class="library-link fw-semibold" data-library-cat="{{ cat.keys | escape }}" data-library-label="{{ cat.name | escape }}">
+                {{ cat.name }}<span class="library-count">{{ cat.count }}</span>
+              </button>
+              {% if cat.children.size > 0 %}
+                {%- assign cid = cat.name | reportSlug -%}
+                <button type="button" class="library-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#cat-{{ cid }}" aria-expanded="false" aria-controls="cat-{{ cid }}" aria-label="Show {{ cat.name | escape }} topics"></button>
+              {% endif %}
+            </div>
+            {% if cat.children.size > 0 %}
+              <ul class="list-unstyled collapse library-sub" id="cat-{{ cat.name | reportSlug }}">
+                {% for child in cat.children %}
+                  <li>
+                    <button type="button" class="library-link" data-library-cat="{{ child.keys | escape }}" data-library-label="{{ child.name | escape }}">
+                      {{ child.name }}<span class="library-count">{{ child.count }}</span>
+                    </button>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+
+      {% if types.size > 0 %}
+        <p class="library-group"><span class="library-icon" aria-hidden="true">▤</span>Report types</p>
+        <ul class="list-unstyled library-sub show">
+          {% for t in types %}
+            {% assign n = 0 %}{% for r in all_reports %}{% if r.data.report_type == t %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+            <li>
+              <button type="button" class="library-link" data-library-type="{{ t | escape }}" data-library-label="{{ t | escape }}">{{ t }}<span class="library-count">{{ n }}</span></button>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <ul class="library-nav list-unstyled">
+        <li><a class="library-link fw-semibold" href="{{ library.contact_url | default: '/about/' }}">Contact</a></li>
+      </ul>
+
+      <button type="button" class="library-collapse d-none d-lg-flex" data-library-collapse aria-controls="library-nav" aria-expanded="true">
+        <span aria-hidden="true">☰</span> Collapse
+      </button>
+    </nav>
+  </aside>
+
+  {%- comment -%} --------------------------------------------------- Main {%- endcomment -%}
+  <div class="library-main">
+    <div class="library-topbar">
+      <button type="button" class="btn btn-outline-primary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#library-nav" aria-controls="library-nav">Browse</button>
+      <button type="button" class="btn btn-outline-primary d-none" data-library-expand aria-controls="library-nav">☰ Menu</button>
+      <h1 class="h4 fw-bold mb-0 me-auto">{{ title }}</h1>
+      <form class="library-search" role="search" onsubmit="return false">
+        <label class="visually-hidden" for="library-q">Search reports</label>
+        <input class="form-control" id="library-q" type="search" placeholder="Search reports, e.g. thermal imaging" autocomplete="off" data-library-search>
+      </form>
+    </div>
+
+    {%- comment -%} Stat cards {%- endcomment -%}
+    {% if library.stats.size > 0 %}
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-{{ library.stats.size | at_most: 4 }} g-3 mb-3">
+        {% for s in library.stats %}
+          {% assign stat = collections.reports | libraryStat: s.category, library.categories %}
+          <div class="col">
+            <button type="button" class="library-card library-stat"{% if stat.keys != "" %} data-library-cat="{{ stat.keys | escape }}" data-library-label="{{ s.category | escape }}"{% else %} data-library-reset{% endif %}>
+              <span class="library-stat-label">{{ s.label }}</span>
+              <span class="library-stat-value">{{ stat.count }}</span>
+              <span class="library-stat-trend">
+                {% if s.category == blank %}
+                  {% if stat.yearPercent %}<b>+{{ stat.yearPercent }}%</b> in the last year{% else %}<b>+{{ stat.lastYear }}</b> in the last year{% endif %}
+                {% else %}
+                  <b>+{{ stat.lastMonth }}</b> in the last 30 days
+                {% endif %}
+              </span>
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {%- comment -%} Featured carousel and recent activity {%- endcomment -%}
+    <div class="row g-3 mb-3">
+      <div class="col-xl-8">
+        <div id="library-featured" class="carousel slide library-featured h-100" aria-label="Featured reports">
+          <div class="carousel-inner h-100">
+            {% assign slide = 0 %}
+            {% if library.featured.size > 0 %}
+              {% for slug in library.featured %}{% for r in collections.reports %}{% if r.page.fileSlug == slug %}
+                {% include "library-slide.html" report: r, active: slide %}
+                {% assign slide = slide | plus: 1 %}
+              {% endif %}{% endfor %}{% endfor %}
+            {% else %}
+              {% for r in all_reports limit: 3 %}
+                {% include "library-slide.html" report: r, active: slide %}
+                {% assign slide = slide | plus: 1 %}
+              {% endfor %}
+            {% endif %}
+          </div>
+          {% if slide > 1 %}
+            <div class="carousel-indicators">
+              {% for i in (1..slide) %}
+                <button type="button" data-bs-target="#library-featured" data-bs-slide-to="{{ forloop.index0 }}"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="Featured report {{ i }}"></button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-xl-4">
+        <section class="library-card h-100" aria-labelledby="recent-title">
+          <h2 class="h6 fw-bold mb-0" id="recent-title">Recent activity</h2>
+          <p class="small text-body-secondary">Latest publications</p>
+          <ul class="list-unstyled library-recent mb-0">
+            {% assign recent_count = library.recent_count | default: 5 %}
+            {% for r in all_reports limit: recent_count %}
+              <li>
+                <span class="library-recent-icon" aria-hidden="true">✓</span>
+                <div>
+                  <a href="{{ r.url }}">{{ r.data.title }}</a>
+                  <span class="d-block small text-body-secondary">
+                    {% if r.data.report_type %}{{ r.data.report_type }} · {% endif %}<time datetime="{{ r.date | htmlDateString }}" data-relative>{{ r.date | longDate }}</time>
+                  </span>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    {%- comment -%} Every report {%- endcomment -%}
+    <section class="library-card mb-3" id="library-reports" aria-labelledby="library-reports-title">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <h2 class="h6 fw-bold mb-0" id="library-reports-title">All reports</h2>
+        <span class="library-active" hidden data-library-active>
+          <span data-library-active-label></span>
+          <button type="button" class="btn-close btn-close-white" data-library-reset aria-label="Clear filter"></button>
+        </span>
+        <p class="ms-auto small text-body-secondary mb-0" aria-live="polite" data-library-status>{{ all_reports.size }} report{% if all_reports.size != 1 %}s{% endif %}</p>
+      </div>
+      {% if all_reports.size > 0 %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xxl-3 g-3">
+          {% for report in all_reports %}
+            {%- assign cats = report | categoryKeys -%}
+            {%- capture search_text -%}{{ report.data.title }} {{ report.data.description }} {{ report.data.excerpt }} {{ report.data.report_type }} {{ cats | replace: "|", " " }}{%- endcapture -%}
+            <div class="col" data-library-item data-type="{{ report.data.report_type | escape }}" data-cats="{{ cats | escape }}" data-text="{{ search_text | downcase | strip_newlines | escape }}">
+              {% include "report-card.html" report: report %}
+            </div>
+          {% endfor %}
+        </div>
+        <p class="text-body-secondary mt-3 mb-0" hidden data-library-empty>No reports match. Try another word or clear the filter.</p>
+      {% else %}
+        <p class="text-body-secondary mb-0">No reports have been published yet.</p>
+      {% endif %}
+    </section>
+
+    {% if library.about.heading != blank %}
+      <section class="library-card" aria-labelledby="library-about">
+        <h2 class="h6 fw-bold" id="library-about">{{ library.about.heading }}</h2>
+        <div class="text-body-secondary library-about">{{ library.about.body | markdown }}</div>
+      </section>
+    {% endif %}
+  </div>
 </div>

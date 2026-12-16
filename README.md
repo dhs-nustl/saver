@@ -20,7 +20,7 @@ This project strives to be compliant with requirements set by [21st Century IDEA
 ## Key Functionality
 This repository contains the following examples and functionality:
 
-✅  Publish SAVER reports. Each report is a Markdown file in `reports/` (edited in the CMS under "Reports"). `pages/reports.html` lists them, newest first, `_includes/layouts/report.html` renders each one, and the home page shows the newest few via `_includes/latest-reports.html`.
+✅  Publish SAVER reports. Each report is a Markdown file in `reports/` (edited in the CMS under "Reports"). `pages/reports.html` lists them, newest first, `_includes/layouts/report.html` renders each one, and the home page shows the newest few via `_includes/home/latest-reports.html`.
 
 ✅ Publish single one-off pages. Instead of creating lots of folders throughout the root directory, you should put single pages in `pages` folder and change the `permalink` at the top of each page. Use sub-folders only when you really need to.
 
@@ -90,6 +90,10 @@ The tables come from CSV files uploaded in the CMS. Export them from Excel as "C
 | Market table (CSV) | Any columns | `Product` and `Manufacturer` are combined into the first column. A `Tested` column (`Yes`, or the tested product's name) highlights the row and links to the write-up. Yes/No cells are styled. Set "Market table filter column" to a column name (e.g. `Drive`) to add filter buttons. |
 
 Uploads go to `_img/uploads/` and are served from `/uploads/`, so each table also offers a "Download (CSV)" link. If a CSV is missing or lacks a required column, the build fails and the error names the file. That way a broken upload shows up in the CMS preview instead of being published as an empty table. The parsing code is in `config/reportData.js`.
+
+## SAVER Library dashboard
+
+`/reports/` (`pages/reports.html`) is a dashboard: a category sidebar, stat cards, a featured-report carousel, recent activity and every report with search and filters. Its settings are in `_data/library.yaml` (CMS: "SAVER Library"). Categories form a tree through `parent`, and each report picks its categories in the CMS. Counts and "in the last 30 days" trends are worked out at build time (`config/libraryData.js`), so they refresh each time the site is published.
 
 ## Getting Started
 

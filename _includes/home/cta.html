@@ -1,0 +1,14 @@
+{% comment %} Navy call-to-action band. Content comes from home.cta in _data/home.yaml. {% endcomment %}
+
+{% assign cta = home.cta %}
+{% if cta.heading != blank %}
+<section class="home-cta text-white text-center py-5">
+  <div class="container py-lg-4">
+    <h2 class="display-6 fw-bold mb-3">{{ cta.heading | escape }}</h2>
+    {% if cta.text != blank %}<p class="mx-auto mb-4 home-cta-text">{{ cta.text | escape }}</p>{% endif %}
+    {% if cta.button_text != blank %}
+      <a class="btn btn-light fw-semibold px-4" href="{{ cta.button_url | url }}">{{ cta.button_text | escape }}</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

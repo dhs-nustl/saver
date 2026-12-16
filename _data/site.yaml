@@ -67,7 +67,7 @@ primary_navigation:
     url: /
   - name: About
     url: /about/
-  - name: Reports
+  - name: SAVER Library
     url: /reports/
 
 secondary_navigation: []
@@ -75,7 +75,7 @@ secondary_navigation: []
 footer_navigation:
   - name: About SAVER
     url: /about/
-  - name: SAVER reports
+  - name: SAVER Library
     url: /reports/
   - name: Accessibility statement
     url: "/policies/#accessibility-statement"

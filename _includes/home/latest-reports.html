@@ -4,7 +4,7 @@ The most recent reports, shown on the home page. Change `home.latest_reports.cou
 
 {% assign latest = collections.reports | reverse %}
 {% assign count = home.latest_reports.count | default: 3 %}
-{% if latest.size > 0 %}
+{% if latest.size > 0 and count > 0 %}
 <section class="container py-5">
   <div class="d-flex justify-content-between align-items-baseline mb-4">
     <h2 class="fw-bold mb-0">{{ home.latest_reports.heading | default: "Latest reports" }}</h2>

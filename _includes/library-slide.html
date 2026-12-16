@@ -1,0 +1,13 @@
+{% comment %}
+One slide of the featured-reports carousel on the SAVER Library page.
+Pass `report` (a collection item) and `active` (0 for the first slide).
+{% endcomment %}
+{%- assign img = report.data.image -%}
+<div class="carousel-item h-100{% if active == 0 %} active{% endif %}">
+  <div class="library-slide h-100"{% if img != blank %} style="background-image: linear-gradient(90deg, rgba(10,20,35,.92) 0%, rgba(10,20,35,.6) 100%), url('{{ img | prepend: '/' | replace: '//', '/' | url }}');"{% endif %}>
+    {% if report.data.report_type %}<span class="badge text-bg-warning mb-2">{{ report.data.report_type }}</span>{% endif %}
+    <h2 class="h3 fw-bold mb-2"><a class="stretched-link text-white text-decoration-none" href="{{ report.url }}">{{ report.data.title }}</a></h2>
+    {% assign blurb = report.data.description | default: report.data.excerpt %}
+    {% if blurb %}<p class="mb-0 library-slide-text">{{ blurb }}</p>{% endif %}
+  </div>
+</div>

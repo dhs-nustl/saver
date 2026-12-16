@@ -1,0 +1,25 @@
+{% comment %}
+Text beside a photo. Pass `section` (heading, body, button_text, button_url, image, image_alt),
+`image_side` ("start" or "end") and optionally `band` (a background class).
+{% endcomment %}
+
+{% if section.heading != blank %}
+<section class="home-split py-5{% if band %} {{ band }}{% endif %}">
+  <div class="container py-lg-4">
+    <div class="row g-4 g-lg-5 align-items-center">
+      {% if section.image != blank %}
+        <div class="col-lg-6{% if image_side == 'end' %} order-lg-2{% endif %}">
+          <img class="home-photo" src="{{ section.image | url }}" alt="{{ section.image_alt | escape }}" loading="lazy">
+        </div>
+      {% endif %}
+      <div class="col-lg-6">
+        <h2 class="home-heading">{{ section.heading | escape }}</h2>
+        <div class="text-body-secondary">{{ section.body | markdown }}</div>
+        {% if section.button_text != blank %}
+          <a class="btn btn-accent mt-2" href="{{ section.button_url | url }}">{{ section.button_text | escape }} <span aria-hidden="true">&rarr;</span></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

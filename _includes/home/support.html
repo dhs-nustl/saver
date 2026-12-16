@@ -1,0 +1,37 @@
+{% comment %}
+"Who do we support?": responder groups (or partner logos) in a ring around the SAVER mark.
+Content comes from home.support in _data/home.yaml.
+{% endcomment %}
+
+{% assign support = home.support %}
+{% if support.heading != blank %}
+<section class="py-5">
+  <div class="container py-lg-4">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        {% assign spots = support.groups.size | orbit %}
+        <ul class="home-orbit list-unstyled mx-auto" aria-label="Who SAVER supports">
+          <li class="home-orbit-center" aria-hidden="true"><span>SAVER</span></li>
+          {% for g in support.groups %}
+            {% assign spot = spots[forloop.index0] %}
+            <li class="home-orbit-item{% if g.image != blank %} has-logo{% endif %}" style="left: {{ spot.x }}%; top: {{ spot.y }}%;">
+              {% if g.image != blank %}
+                <img src="{{ g.image | url }}" alt="{{ g.name | escape }}" loading="lazy">
+              {% else %}
+                <span>{{ g.name | escape }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <h2 class="home-heading">{{ support.heading | escape }}</h2>
+        <div class="text-body-secondary">{{ support.body | markdown }}</div>
+        {% if support.button_text != blank %}
+          <a class="btn btn-accent mt-2" href="{{ support.button_url | url }}">{{ support.button_text | escape }} <span aria-hidden="true">&rarr;</span></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

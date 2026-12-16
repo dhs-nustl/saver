@@ -6,6 +6,7 @@ $secondary: #5b6b7b;
 $info:      #1d7fb8;
 $warning:   #f2a900;
 $dark:      #0a1f33;
+$accent:    #2563eb; // bright blue buttons from the home page design (white text passes WCAG AA)
 
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $headings-font-weight: 700;
@@ -64,14 +65,6 @@ main {
   }
 }
 
-// Home page hero; an optional CMS image sits under the gradient
-.hero {
-  background-color: $primary;
-  background-image: linear-gradient(120deg, rgba($dark, .95) 0%, rgba($primary, .85) 60%, rgba($info, .7) 100%);
-  background-size: cover;
-  background-position: center;
-}
-
 .hero-eyebrow {
   color: $warning;
   letter-spacing: .08em;
@@ -79,22 +72,6 @@ main {
 
 .page-header {
   background: linear-gradient(120deg, $dark 0%, $primary 100%);
-}
-
-.card-accent {
-  border-top: 4px solid $primary;
-}
-
-.icon-badge {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba($primary, .1);
-  color: $primary;
-  font-weight: 700;
 }
 
 // Markdown output: give tables and images Bootstrap styling
@@ -564,3 +541,421 @@ button.ev-tested { cursor: pointer; }
   .report-cat { grid-template-columns: 6.5rem 1fr 4.25rem; }
   .report-quick-btn .q-score { font-size: 1.35rem; }
 }
+
+// ------------------------------------------------------------------ Home page
+// Sections are in _includes/home/; content in _data/home.yaml.
+
+.btn-accent {
+  @include button-variant($accent, $accent, $white, darken($accent, 8%), darken($accent, 8%), $white);
+  font-weight: 600;
+  padding: .55rem 1.25rem;
+}
+
+.home-hero {
+  background: $primary;
+}
+
+.home-heading {
+  font-size: calc(1.6rem + 1.2vw);
+  font-weight: 800;
+  letter-spacing: -.01em;
+  margin-bottom: 1rem;
+
+  @include media-breakpoint-up(xl) { font-size: 2.75rem; }
+}
+
+.home-photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: .5rem;
+  box-shadow: 0 .75rem 2rem rgba($dark, .18);
+}
+
+// "Who do we support?" ring
+.home-orbit {
+  position: relative;
+  width: min(100%, 30rem);
+  aspect-ratio: 1;
+  margin: 0;
+
+  // Two dashed rings behind the items
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border: 2px dashed rgba($accent, .45);
+    border-radius: 50%;
+  }
+
+  &::before { inset: 8%; }
+  &::after { inset: 27%; }
+}
+
+.home-orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+
+  span {
+    display: block;
+    padding: .4rem 1rem;
+    border: 3px solid $primary;
+    outline: 2px solid $primary;
+    outline-offset: 3px;
+    background: $primary;
+    color: $white;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: .08em;
+  }
+}
+
+.home-orbit-item {
+  position: absolute;
+  z-index: 1;
+  width: 22%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border-radius: 50%;
+  background: $white;
+  border: 2px solid rgba($primary, .15);
+  box-shadow: 0 .25rem .75rem rgba($dark, .1);
+  color: $primary;
+  font-weight: 700;
+  font-size: clamp(.6rem, 1.6vw, .8rem);
+  line-height: 1.15;
+  padding: .35rem;
+
+  &.has-logo { padding: .5rem; }
+  img { max-width: 100%; max-height: 100%; object-fit: contain; }
+}
+
+.home-cta {
+  background: linear-gradient(120deg, $primary 0%, shade-color($primary, 25%) 100%);
+}
+
+.home-cta-text {
+  max-width: 44rem;
+  opacity: .9;
+}
+
+// Quotes: three across, scrolling sideways when there are more
+.home-quotes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: .5rem .25rem 1.5rem;
+  margin: 0;
+
+  > li { scroll-snap-align: start; }
+
+  @include media-breakpoint-up(md) { grid-auto-columns: calc((100% - 3rem) / 3); }
+}
+
+.home-quote {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-radius: .5rem;
+  background: $accent;
+  color: $white;
+  box-shadow: 0 .5rem 1.5rem rgba($dark, .12);
+
+  blockquote p { margin: 0; }
+
+  figcaption {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba($white, .5);
+  }
+}
+
+li:first-child > .home-quote {
+  background: $white;
+  color: $body-color;
+
+  .home-quote-mark { color: $primary; }
+  figcaption { border-top-color: $border-color; }
+}
+
+.home-quote-mark {
+  font-size: 4.5rem;
+  line-height: .8;
+  font-weight: 800;
+  font-family: Georgia, serif;
+  height: 2.5rem;
+  margin-bottom: .75rem;
+}
+
+// ---------------------------------------------------------------- SAVER Library
+// Dashboard layout for pages/reports.html: sidebar + cards.
+
+$library-sidebar: 15.5rem;
+
+.library {
+  display: flex;
+  align-items: stretch;
+  background: $gray-100;
+  min-height: 70vh;
+}
+
+.library-sidebar {
+  @include media-breakpoint-up(lg) {
+    flex: 0 0 $library-sidebar;
+    width: $library-sidebar;
+    background: $white;
+    border-right: 1px solid $border-color;
+
+    .offcanvas-body {
+      position: sticky;
+      top: 0;
+      max-height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      padding: 1rem .75rem;
+    }
+  }
+}
+
+.library-collapsed .library-sidebar {
+  @include media-breakpoint-up(lg) { display: none; }
+}
+
+.library-brand {
+  align-items: center;
+  gap: .6rem;
+  font-weight: 700;
+  padding: 0 .25rem .9rem;
+  margin: 0 -.75rem .75rem;
+  padding-left: 1rem;
+  border-bottom: 1px solid $border-color;
+}
+
+.library-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .5rem;
+  background: $dark;
+  color: $white;
+  font-weight: 800;
+}
+
+.library-nav { margin-bottom: .75rem; }
+
+.library-row {
+  display: flex;
+  align-items: center;
+}
+
+.library-link {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .45rem .75rem;
+  border-radius: .5rem;
+  font-size: .9rem;
+  color: $body-color;
+
+  &:hover { background: $gray-100; color: $body-color; text-decoration: none; }
+  &:focus-visible { outline: 3px solid $warning; outline-offset: 1px; }
+  &.is-active { background: $gray-200; font-weight: 600; }
+}
+
+.library-icon {
+  width: 1rem;
+  text-align: center;
+  opacity: .75;
+}
+
+.library-count {
+  margin-left: auto;
+  font-size: .75rem;
+  font-weight: 600;
+  color: $secondary;
+}
+
+.library-toggle {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  background: none;
+  border-radius: .375rem;
+  color: $secondary;
+
+  &::after { content: "\2039"; display: inline-block; font-size: 1.25rem; line-height: 1; transform: rotate(-90deg); transition: transform .15s; }
+  &.collapsed::after { transform: rotate(0deg); }
+  &:hover { background: $gray-100; }
+}
+
+.library-sub {
+  padding-left: .9rem;
+  margin-bottom: .25rem;
+
+  .library-link { font-size: .85rem; }
+}
+
+.library-group {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  font-weight: 700;
+  font-size: .9rem;
+  padding: .45rem .75rem;
+  margin: 0;
+}
+
+.library-collapse {
+  align-items: center;
+  gap: .6rem;
+  margin-top: auto;
+  border: 0;
+  border-top: 1px solid $border-color;
+  background: none;
+  padding: .9rem .75rem .25rem;
+  font-size: .9rem;
+  color: $body-color;
+}
+
+.library-main {
+  flex: 1;
+  min-width: 0;
+  padding: 1.25rem;
+
+  @include media-breakpoint-up(lg) { padding: 1.5rem 2rem; }
+}
+
+.library-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+
+.library-search {
+  flex: 1 1 18rem;
+  max-width: 28rem;
+}
+
+.library-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: .875rem;
+  padding: 1.1rem 1.25rem;
+}
+
+button.library-card {
+  transition: border-color .15s, box-shadow .15s;
+
+  &:hover { border-color: $primary; box-shadow: 0 .25rem .75rem rgba($dark, .08); }
+  &:focus-visible { outline: 3px solid $warning; outline-offset: 2px; }
+}
+
+.library-stat {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.library-stat-label { font-size: .9rem; font-weight: 500; }
+.library-stat-value { font-size: 1.75rem; font-weight: 700; margin-top: .75rem; line-height: 1.2; }
+.library-stat-trend { font-size: .8rem; color: $secondary; }
+.library-stat-trend b { color: #13795b; font-weight: 600; }
+
+.library-featured {
+  min-height: 20rem;
+  border-radius: .875rem;
+  overflow: hidden;
+  background: #1f2633;
+
+  .carousel-indicators [data-bs-target] {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 999px;
+    border: 0;
+    transition: width .2s;
+  }
+
+  .carousel-indicators .active { width: 1.25rem; }
+}
+
+.library-slide {
+  min-height: 20rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 2rem 3rem;
+  color: $white;
+  background-size: cover;
+  background-position: center;
+}
+
+.library-slide-text {
+  max-width: 40rem;
+  font-size: .9rem;
+  color: rgba($white, .8);
+}
+
+.library-recent {
+  li {
+    display: flex;
+    gap: .75rem;
+    padding: .6rem 0;
+    font-size: .9rem;
+  }
+
+  li + li { border-top: 1px solid $gray-200; }
+  a { color: $body-color; font-weight: 500; }
+}
+
+.library-recent-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: .1rem;
+  border-radius: 50%;
+  border: 1.5px solid #13795b;
+  color: #13795b;
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.library-active {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: $primary;
+  color: $white;
+  font-size: .8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: .2rem .4rem .2rem .75rem;
+
+  &[hidden] { display: none; }
+  .btn-close { width: .5rem; height: .5rem; background-size: .5rem; }
+}
+
+.library-about p:last-child { margin-bottom: 0; }
