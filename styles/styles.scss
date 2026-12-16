@@ -133,3 +133,434 @@ main {
     color: $white;
   }
 }
+
+// ---------------------------------------------------------------- Report pages
+// Used by _includes/layouts/report.html. Score shades run light (1) to dark (5).
+
+$score-1: tint-color($primary, 88%);
+$score-2: tint-color($primary, 72%);
+$score-3: tint-color($primary, 45%);
+$score-4: tint-color($primary, 18%);
+$score-5: $primary;
+$evidence-corroborated: #0f6e6e;
+$evidence-claimed: #6b7280;
+
+.report-hero .lead {
+  max-width: 36em;
+}
+
+.report-facts li {
+  font-size: .8125rem;
+  border: 1px solid rgba($white, .3);
+  border-radius: 999px;
+  padding: .2rem .75rem;
+  color: rgba($white, .9);
+}
+
+.report-quick-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: .125rem;
+  padding: .625rem .75rem;
+  border: 1px solid rgba($white, .25);
+  border-radius: $border-radius;
+  background: rgba($white, .08);
+  transition: background-color .15s, border-color .15s;
+
+  &:hover { background: rgba($white, .16); border-color: rgba($white, .6); }
+  &:focus-visible { outline: 3px solid $warning; outline-offset: 2px; }
+
+  .q-name { font-size: .8125rem; line-height: 1.25; opacity: .85; }
+  .q-score { margin-top: auto; font-size: 1.6rem; font-weight: 800; }
+  .q-score small { font-size: .8125rem; font-weight: 600; opacity: .7; }
+}
+
+.report-tabbar {
+  z-index: 1010;
+
+  .nav-link {
+    padding: .9rem .25rem .75rem;
+    margin-right: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: $secondary;
+
+    &.active, &:hover { color: $primary; }
+  }
+}
+
+.report-count {
+  font-size: .75rem;
+  font-weight: 700;
+  background: $gray-200;
+  border-radius: 999px;
+  padding: .05rem .45rem;
+  margin-left: .375rem;
+}
+
+.report-lede {
+  max-width: 48em;
+  color: $gray-700;
+  margin-bottom: 1.25rem;
+}
+
+.report-eyebrow {
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $primary;
+}
+
+// Evidence labels: Tested / Corroborated / Claimed
+.ev {
+  display: inline-flex;
+  align-items: center;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: .1rem .45rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid transparent;
+}
+.ev-tested { background: $primary; color: $white; }
+button.ev-tested { cursor: pointer; }
+.ev-corroborated { background: $white; color: $evidence-corroborated; border-color: $evidence-corroborated; }
+.ev-claimed { background: $white; color: $evidence-claimed; border-color: $gray-400; }
+
+.report-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  padding: .75rem 1rem;
+  background: $gray-100;
+  border-radius: $border-radius;
+  font-size: .875rem;
+  margin-bottom: 1.5rem;
+
+  > div { display: flex; gap: .5rem; align-items: center; }
+}
+
+.lvl-1 { background: $score-1; color: $dark; }
+.lvl-2 { background: $score-2; color: $dark; }
+.lvl-3 { background: $score-3; color: $dark; }
+.lvl-4 { background: $score-4; color: $white; }
+.lvl-5 { background: $score-5; color: $white; }
+
+.report-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-bottom: 1.25rem;
+
+  > div {
+    flex: 1;
+    min-width: 7rem;
+    font-size: .8125rem;
+    line-height: 1.3;
+    padding: .375rem .5rem;
+    border-radius: .375rem;
+  }
+
+  b { display: block; font-size: 1rem; }
+}
+
+// Overall score ring
+.report-overall {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+}
+
+.report-ring {
+  --v: 0;
+  flex: none;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  background: conic-gradient($primary calc(var(--v) * 1%), $gray-200 0);
+  display: grid;
+  place-items: center;
+
+  span {
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background: $white;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: $primary;
+  }
+}
+
+// Category score bars
+.report-cat {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr 4.75rem;
+  gap: .625rem;
+  align-items: center;
+  font-size: .875rem;
+
+  .num { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+  &.ns .report-bar { background: repeating-linear-gradient(-45deg, $gray-200 0 6px, $gray-100 6px 12px); }
+  &.ns .num { font-weight: 600; color: $gray-500; font-size: .75rem; }
+}
+
+.report-bar {
+  display: block;
+  height: .625rem;
+  border-radius: 999px;
+  background: $gray-200;
+  overflow: hidden;
+
+  i { display: block; height: 100%; background: $primary; border-radius: 999px; }
+}
+
+.report-card {
+  border-radius: .875rem;
+}
+
+.report-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: .625rem;
+  background: $gray-100;
+}
+
+.report-tw {
+  h4 {
+    font-size: .8125rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $secondary;
+    margin-bottom: .375rem;
+  }
+
+  ul { padding-left: 1.125rem; font-size: .9375rem; }
+}
+
+// Criteria grid
+.report-scorecard {
+  border: 1px solid $border-color;
+  border-radius: .875rem;
+
+  summary {
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &::-webkit-details-marker { display: none; }
+    &::after { content: "+"; font-size: 1.4rem; color: $primary; }
+  }
+
+  &[open] summary::after { content: "\2212"; }
+}
+
+.report-scorecard-body {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.report-grid {
+  font-size: .875rem;
+
+  thead th {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: $secondary;
+  }
+
+  tr.grp th {
+    background: $gray-100;
+    font-size: .8125rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $primary;
+  }
+
+  td.sv {
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 6rem;
+    border: 2px solid $white;
+    // Bootstrap tables paint cells through a CSS variable; let the score shade win
+    --bs-table-bg-type: transparent;
+    --bs-table-bg: transparent;
+  }
+
+  .wt { white-space: nowrap; color: $gray-300; letter-spacing: 1px; }
+  .wt .on { color: $primary; }
+}
+
+// Product write-ups
+.report-pick .nav-link {
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  font-weight: 600;
+  color: $gray-700;
+
+  &.active { border-color: $primary; }
+}
+
+.report-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: .75rem;
+}
+
+.report-hl > div > div {
+  background: $gray-100;
+  border-radius: .5rem;
+  padding: .625rem .75rem;
+  font-size: .875rem;
+  height: 100%;
+
+  b {
+    display: block;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: $secondary;
+  }
+}
+
+.report-findings {
+  h4 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: $primary;
+    margin: 1.25rem 0 .5rem;
+  }
+
+  h4:first-child { margin-top: 0; }
+  ul { padding-left: 1.125rem; }
+  li { margin-bottom: .375rem; }
+}
+
+.report-chip {
+  font-size: .8125rem;
+  background: rgba($primary, .08);
+  border-radius: .375rem;
+  padding: .05rem .5rem;
+}
+
+.report-quote {
+  border-left: 4px solid $warning;
+  background: rgba($warning, .08);
+  border-radius: 0 .625rem .625rem 0;
+  padding: .875rem 1rem;
+  margin-top: 1.25rem;
+
+  p { margin: 0; font-size: 1.0625rem; }
+}
+
+.report-spec td {
+  font-size: .875rem;
+  padding: .5rem .875rem;
+}
+.report-spec td:first-child { color: $secondary; width: 42%; }
+.report-spec tr:last-child td { border-bottom: 0; }
+
+.report-rung {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .625rem;
+  align-items: start;
+  font-size: .875rem;
+  margin-bottom: .5rem;
+}
+
+.report-method {
+  max-width: 52rem;
+}
+
+.report-doc {
+  display: block;
+  height: 100%;
+  border: 1px solid $border-color;
+  border-radius: .625rem;
+  padding: .75rem .875rem;
+  color: $body-color;
+
+  &:hover { border-color: $primary; text-decoration: none; }
+  small { display: block; color: $secondary; }
+}
+
+// Market table
+.report-warn {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  background: #fff7e6;
+  border: 1px solid #e8c77a;
+  color: #6b4a00;
+  border-radius: .75rem;
+  padding: .875rem 1rem;
+  margin-bottom: 1.125rem;
+
+  .ev { margin-top: .15rem; }
+  b { display: block; }
+}
+
+.report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .75rem;
+
+  > span { font-size: .875rem; color: $secondary; margin-right: .25rem; }
+
+  button {
+    appearance: none;
+    border: 1px solid $border-color;
+    background: $white;
+    border-radius: 999px;
+    padding: .3rem .875rem;
+    font-size: .875rem;
+    font-weight: 600;
+    color: $gray-700;
+
+    &[aria-pressed="true"] { background: $dark; border-color: $dark; color: $white; }
+  }
+}
+
+.report-market {
+  border: 1px solid $border-color;
+  border-radius: .75rem;
+
+  table { min-width: 48rem; font-size: .875rem; }
+  thead th { background: $gray-100; white-space: nowrap; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.no { color: $gray-500; }
+  .prod { font-weight: normal; }
+  .prod b { font-weight: 600; }
+  .prod small { display: block; color: $secondary; }
+  tr.tested > * { --bs-table-bg: #{rgba($primary, .06)}; }
+  tr:last-child > * { border-bottom: 0; }
+}
+
+@include media-breakpoint-down(sm) {
+  .report-cat { grid-template-columns: 6.5rem 1fr 4.25rem; }
+  .report-quick-btn .q-score { font-size: 1.35rem; }
+}

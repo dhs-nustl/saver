@@ -1,0 +1,25 @@
+Product,Specification,Value,Evidence
+PackBot 525,Weight as tested,75 lb,Claimed
+PackBot 525,Battery life,Up to 8 hr with four batteries,Claimed
+PackBot 525,Arm lift,44 lb,Claimed
+PackBot 525,Radio range,"About 0.6 mile (1 km), line of sight",Claimed
+PackBot 525,Radio,Persistent Systems MPU5,Claimed
+PackBot 525,Autonomy,Preset and configurable poses,Claimed
+PackBot 525,Setup time,A little over 2 minutes,Tested
+PackBot 525,Price,"$183,500 base, $296,400 as tested",Claimed
+Spot,Weight as tested,100 lb,Claimed
+Spot,Battery life,Up to 90 minutes per charge,Claimed
+Spot,Arm lift,15 lb,Claimed
+Spot,Radio range,"About 0.9 mile (1.5 km), line of sight",Claimed
+Spot,Radio,Persistent Systems MPU5 or Wi-Fi,Claimed
+Spot,Autonomy,Preset and configurable functions,Claimed
+Spot,Battery runtime in use,Often fell short of 90 minutes,Tested
+Spot,Price,"$135,000 base, $325,000 as tested",Claimed
+Vision 60,Weight as tested,130 lb,Claimed
+Vision 60,Battery life,"About 3 hours, hot-swappable",Claimed
+Vision 60,Arm lift,10 lb,Claimed
+Vision 60,Radio range,"About 0.6 mile (1 km), line of sight",Claimed
+Vision 60,Radio,Silvus StreamCaster 4200,Claimed
+Vision 60,Autonomy,Patrol,Claimed
+Vision 60,Radio interference near other robots,None observed,Tested
+Vision 60,Price,"$150,000 base, $293,000 to $306,000 as tested",Claimed

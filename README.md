@@ -77,6 +77,20 @@ ga:
   # ua: your-ua
 ```
 
+## Report pages
+
+Every section of a report is optional. A report with only a body is a plain article. Once it has products, CSVs or a "How we tested" section, it gets tabs: **Overview**, **What we tested**, **Assessment scores**, **How we tested** and **Other products**. `reports/unmanned-ground-vehicles.md` is a full example.
+
+The tables come from CSV files uploaded in the CMS. Export them from Excel as "CSV UTF-8". Column names are not case-sensitive.
+
+| CMS field | Columns | Notes |
+| --- | --- | --- |
+| Criteria scores (CSV) | `Category`, `Criterion`, `Weight`, then one column per product | Weight is 1 to 5. You can fill in Category on every row or only on the first row of each group. Product columns appear in the order given. |
+| Product specifications (CSV) | `Product`, `Specification`, `Value`, `Evidence` | `Product` must match a product's name in the CMS. `Evidence` is `Tested`, `Corroborated` or `Claimed` and shows as a label. |
+| Market table (CSV) | Any columns | `Product` and `Manufacturer` are combined into the first column. A `Tested` column (`Yes`, or the tested product's name) highlights the row and links to the write-up. Yes/No cells are styled. Set "Market table filter column" to a column name (e.g. `Drive`) to add filter buttons. |
+
+Uploads go to `_img/uploads/` and are served from `/uploads/`, so each table also offers a "Download (CSV)" link. If a CSV is missing or lacks a required column, the build fails and the error names the file. That way a broken upload shows up in the CMS preview instead of being published as an empty table. The parsing code is in `config/reportData.js`.
+
 ## Getting Started
 
 ### Installing Dependencies

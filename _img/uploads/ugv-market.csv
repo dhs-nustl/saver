@@ -1,0 +1,23 @@
+Manufacturer,Product,Drive,Weight (lb),Battery (hr),Arm or payload handling,Hazmat sensors,Autonomy,List price,Tested
+Dr Robot,Jaguar V4 with Arm,Tracked,90,3,Yes,No,Yes,"$29,750",
+ICOR Technology,CALIBER T5,Tracked,150,2 to 4,Yes,Yes,No,"$125,000",
+ICOR Technology,Mini-CALIBER,Tracked,150,3 to 5,Yes,Yes,No,"$50,000",
+The Machine Lab,MMP-15 Tactical,Tracked,15,2,Yes,No,No,"$2,950",
+Peraton Remotec,Andros SR1,Tracked,64,3 to 4,Yes,No,No,"$79,000 to $125,000",
+QinetiQ,Dragon Runner 20,Tracked,20 to 25,3 to 4,Yes,Yes,No,"$125,000",
+QinetiQ,SPUR,Tracked,26.4,3,Yes,Yes,No,"$140,000 to $170,000",
+RC Rover,REV9-18 UGV,Tracked,52,2 to 4,Yes,Yes,Yes,"$6,900",
+Roboteam,MTGR,Tracked,16 to 19,2 to 4,Yes,Yes,No,"$150,000",
+SuperDroid Robots,"LT2/LT2-F ""Bloodhound""",Tracked,45,8,No,Yes,No,"$40,800",
+SuperDroid Robots,"LT2-F ""Bulldog""",Tracked,85,8,Yes,Yes,No,"$58,600",
+SuperDroid Robots,"HD2-S ""Doberman""",Tracked,100,8,No,Yes,No,"$43,000",
+SuperDroid Robots,"HD2-S ""Mastiff""",Tracked,110 to 150,8,Yes,Yes,No,"$63,900",
+Teledyne FLIR,PackBot 525,Tracked,58,4 to 8,Yes,Yes,No,"$200,000",Yes
+Teledyne FLIR,SUGV 325,Tracked,17.9,4 to 8,Yes,Yes,No,"$80,000 to $140,000",
+Transcend Robotics,Vantage MIL UGV,Tracked,40,3,No,Yes,No,"$120,000",
+Dr Robot,Jaguar 4x4 Wheel with Arm,Wheeled,73,3,Yes,No,No,"$18,750",
+Inert Products,R-Bot,Wheeled,143,2.5,Yes,Unknown,No,"$45,000",
+Boston Dynamics,Spot,Legged,87.5,1.5,Yes,Yes,Yes,"$250,000",Yes
+Ghost Robotics,Vision 60,Legged,112,3,Yes,Yes,Yes,"$150,000",Yes
+ReconRobotics,Throwbot 2,Throwable,1.3,Under 2,No,No,No,"$15,901",
+Teledyne FLIR,FirstLook,Throwable,6.6,6 to 8,Yes,Yes,No,"$62,000 to $120,000",

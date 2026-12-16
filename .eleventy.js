@@ -8,6 +8,7 @@ const { parse } = require("csv-parse/sync");
 const markdownItNamedHeadings = require("markdown-it-named-headings");
 const yaml = require("js-yaml");
 const { imageShortcode, imageWithClassShortcode } = require("./config");
+const reportData = require("./config/reportData");
 const { EleventyHtmlBasePlugin } = require("@11ty/eleventy");
 
 module.exports = function (config) {
@@ -39,6 +40,17 @@ module.exports = function (config) {
     const records = parse(contents, csvConfig);
     return records;
   });
+
+  // Report pages: tables built from CSVs uploaded in the CMS (see config/reportData.js)
+  config.addFilter("reportSlug", reportData.reportSlug);
+  config.addFilter("scorecard", reportData.scorecard);
+  config.addFilter("specsFor", reportData.specsFor);
+  config.addFilter("marketTable", reportData.marketTable);
+  config.addFilter("scoreLevel", reportData.scoreLevel);
+  config.addFilter("formatScore", reportData.formatScore);
+  config.addFilter("percentOf5", (v) => Math.max(0, Math.min(100, (parseFloat(v) || 0) * 20)));
+  // Rebuild when an uploaded CSV changes during `npm run dev`
+  config.addWatchTarget("./_img/uploads/");
 
   config.addFilter("readableDate", (dateObj) => {
     return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat(

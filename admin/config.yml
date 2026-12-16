@@ -82,7 +82,110 @@ collections:
         public_folder: uploads
         choose_url: false
       - {label: Image alt text, name: image_alt_text, widget: string, required: false, hint: "Describe the image for people using screen readers."}
-      - {label: Body, name: body, widget: markdown}
+
+      # Top of the report page
+      - {label: Small heading, name: eyebrow, widget: string, required: false, hint: "Shown above the title, e.g. Hands-on assessment."}
+      - label: Key facts
+        name: facts
+        widget: list
+        required: false
+        hint: "Short facts shown as pills under the summary, e.g. Tested August 18 to 21, 2025 · Edison, New Jersey."
+        field: {label: Fact, name: fact, widget: string}
+      - {label: Video link, name: video_url, widget: string, required: false, hint: "Optional. A direct .mp4 link plays in the page; any other link (e.g. a YouTube embed link) is shown in a frame."}
+      - {label: Video poster image, name: video_poster, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false}
+      - {label: Video caption, name: video_caption, widget: string, required: false}
+
+      - {label: Overview, name: body, widget: markdown, required: false, hint: "The Overview tab. Leave empty to start on the products."}
+
+      # What we tested / Assessment scores
+      - {label: Products intro, name: products_intro, widget: text, required: false, hint: "One sentence at the top of the What we tested tab."}
+      - label: Products tested
+        name: products
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.maker}} {{fields.name}} — {{fields.overall}}"
+        hint: "Each product gets a write-up and a score card. Use the same product name as the column headings in the scores CSV and the Product column of the specs CSV."
+        fields:
+          - {label: Name, name: name, widget: string, hint: "e.g. PackBot 525"}
+          - {label: Manufacturer, name: maker, widget: string, required: false}
+          - {label: Short description, name: kind, widget: string, required: false, hint: "e.g. Tracked robot, about 75 lb"}
+          - {label: Photo, name: image, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false}
+          - {label: Photo alt text, name: image_alt, widget: string, required: false}
+          - {label: Overall score, name: overall, widget: number, value_type: float, min: 0, max: 5, step: 0.1, required: false}
+          - label: Category scores
+            name: scores
+            widget: list
+            required: false
+            summary: "{{fields.category}}: {{fields.score}}"
+            hint: "Leave a score empty to show the category as Not scored."
+            fields:
+              - {label: Category, name: category, widget: select, options: [Capability, Usability, Deployability, Affordability, Maintainability]}
+              - {label: Score, name: score, widget: number, value_type: float, min: 0, max: 5, step: 0.1, required: false}
+          - {label: Price as tested, name: price, widget: string, required: false}
+          - {label: Summary, name: summary, widget: text, required: false}
+          - {label: Strengths, name: strengths, widget: list, required: false, field: {label: Strength, name: strength, widget: string}}
+          - {label: Tradeoffs, name: tradeoffs, widget: list, required: false, field: {label: Tradeoff, name: tradeoff, widget: string}}
+          - {label: Highest rated, name: highest_rated, widget: string, required: false}
+          - {label: Lowest rated, name: lowest_rated, widget: string, required: false}
+          - label: Findings
+            name: findings
+            widget: list
+            required: false
+            summary: "{{fields.heading}}"
+            fields:
+              - {label: Heading, name: heading, widget: string, hint: "Usually a category, e.g. Capability"}
+              - {label: Score, name: score, widget: number, value_type: float, min: 0, max: 5, step: 0.1, required: false}
+              - {label: Findings, name: body, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: []}
+          - {label: Evaluator quote, name: quote, widget: text, required: false}
+          - {label: Quote attribution, name: quote_by, widget: string, required: false, hint: "e.g. Fire service evaluator, Washington"}
+          - {label: "Claimed vs tested: topic", name: claimed_topic, widget: string, required: false, hint: "e.g. battery"}
+          - {label: "Claimed vs tested: what the vendor claims", name: claimed, widget: text, required: false}
+          - {label: "Claimed vs tested: what evaluators found", name: tested, widget: text, required: false}
+      - label: Product specifications (CSV)
+        name: specs_csv
+        widget: file
+        required: false
+        hint: "Columns: Product, Specification, Value, Evidence (Tested, Corroborated or Claimed). One row per specification."
+        media_folder: /_img/uploads
+        public_folder: /uploads
+        choose_url: false
+      - {label: Scores intro, name: scores_intro, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: []}
+      - label: Criteria scores (CSV)
+        name: scores_csv
+        widget: file
+        required: false
+        hint: "Columns: Category, Criterion, Weight (1 to 5), then one column per product with its score. Shown as the side-by-side criteria grid."
+        media_folder: /_img/uploads
+        public_folder: /uploads
+        choose_url: false
+
+      # How we tested
+      - {label: How we tested, name: methodology, widget: markdown, required: false}
+      - label: Original reports
+        name: documents
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: Title, name: title, widget: string, hint: "e.g. Assessment Report"}
+          - {label: File, name: file, widget: file, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false}
+          - {label: Or link, name: url, widget: string, required: false}
+          - {label: Note, name: note, widget: string, required: false, hint: "e.g. PDF, July 2026"}
+
+      # Other products
+      - label: Market table (CSV)
+        name: market_csv
+        widget: file
+        required: false
+        hint: "Any columns. Product and Manufacturer are combined into the first column. Add a Tested column (Yes, or the tested product's name) to highlight assessed products. Yes/No cells are styled."
+        media_folder: /_img/uploads
+        public_folder: /uploads
+        choose_url: false
+      - {label: Market table filter column, name: market_filter_column, widget: string, required: false, hint: "Optional. A column name from the CSV, e.g. Drive, to add filter buttons."}
+      - {label: Market table heading, name: market_heading, widget: string, required: false, default: Other products on the market}
+      - {label: Market table warning, name: market_note, widget: text, required: false, hint: "Defaults to a note that the figures are vendor-claimed and untested."}
+      - {label: Market table footnote, name: market_footnote, widget: text, required: false}
 
   # ---------------------------------------------------------------- About page
   - label: About page
