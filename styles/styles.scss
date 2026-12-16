@@ -471,6 +471,51 @@ button.ev-tested { cursor: pointer; }
   p:last-child, ul:last-child { margin-bottom: 0; }
 }
 
+// Overview side menu
+.report-subnav {
+  @include media-breakpoint-up(lg) {
+    position: sticky;
+    top: 4.5rem; // below the sticky tab bar
+  }
+
+  .nav-link {
+    text-align: left;
+    color: $gray-700;
+    font-weight: 600;
+    font-size: .9375rem;
+    border-radius: .5rem;
+    padding: .5rem .75rem;
+
+    &.active { background: rgba($primary, .08); color: $primary; }
+    &:hover:not(.active) { background: $gray-100; }
+  }
+}
+
+.report-next {
+  display: inline-flex;
+  gap: .4rem;
+  margin-top: 1.5rem;
+  padding: .6rem 1rem;
+  border: 1px solid $border-color;
+  border-radius: .5rem;
+  font-weight: 600;
+
+  &:hover { border-color: $primary; text-decoration: none; }
+}
+
+.report-toc {
+  columns: 2;
+  column-gap: 2rem;
+  font-size: .9rem;
+  padding: .875rem 1rem .875rem 2rem;
+  background: $gray-100;
+  border-radius: .5rem;
+  margin-bottom: 1.5rem;
+
+  li { break-inside: avoid; }
+  @include media-breakpoint-down(md) { columns: 1; }
+}
+
 .report-chip {
   font-size: .8125rem;
   background: rgba($primary, .08);

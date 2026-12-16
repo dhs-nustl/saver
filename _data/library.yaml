@@ -5,7 +5,8 @@ heading: SAVER Report Library
 intro: Every public SAVER market survey, focus group report, assessment report and TechNote, free to the emergency response community.
 
 # The sidebar tree. A category with a `parent` is nested under it, and the parent's count
-# includes its children's reports. Reports choose categories under "Categories" in the CMS.
+# includes its children's reports. Give a category a `url` to make its sidebar entry a link
+# (e.g. to the main report on that topic) instead of a filter. Reports choose categories under "Categories" in the CMS.
 categories:
   - name: Fire
   - name: Thermal Imagers
@@ -22,6 +23,7 @@ categories:
     parent: Unmanned Systems
   - name: Unmanned Ground Vehicles
     parent: Unmanned Systems
+    url: /reports/unmanned-ground-vehicles/
 
 # Cards across the top. Leave `category` empty to count every report.
 stats:

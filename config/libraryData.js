@@ -30,6 +30,7 @@ function libraryTree(categories, reports) {
     const names = coveredNames(c.name, cats);
     return {
       name: c.name,
+      url: c.url || "",
       keys: names.join("|"),
       count: list.filter((r) => matches(r, names)).length,
       children: cats.filter((k) => k.parent === c.name).map(node),

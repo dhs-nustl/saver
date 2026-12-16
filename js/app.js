@@ -11,16 +11,32 @@ ready(() => {
   const tabBar = document.getElementById("report-tabs");
   if (!tabBar) return;
 
+  // Show a tab or sub-tab pane by id, opening any tab it sits inside first
   function showPane(id) {
+    const pane = document.getElementById(id);
     const trigger = document.querySelector(`[data-bs-target="#${CSS.escape(id)}"]`);
-    if (trigger) bootstrap.Tab.getOrCreateInstance(trigger).show();
-    return Boolean(trigger);
+    if (!pane || !trigger) return false;
+    const parent = pane.parentElement.closest(".tab-pane");
+    if (parent) showPane(parent.id);
+    bootstrap.Tab.getOrCreateInstance(trigger).show();
+    return true;
   }
 
   // Score buttons, "Read the full assessment results" and "Tested →" open a product write-up
   document.addEventListener("click", (e) => {
     const goto = e.target.closest("[data-report-goto]");
-    if (!goto) return;
+    if (!goto) {
+      // In-page links to a tab or sub-page, e.g. "Next: Introduction" or [see the scores](#scores)
+      const link = e.target.closest('a[href^="#"]');
+      const id = link && link.getAttribute("href").slice(1);
+      if (id && document.querySelector(`[data-bs-target="#${CSS.escape(id)}"]`)) {
+        e.preventDefault();
+        showPane(id);
+        history.replaceState(null, "", `#${id}`);
+        tabBar.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
     e.preventDefault();
     showPane("products");
     showPane(`product-${goto.dataset.reportGoto}`);
@@ -28,9 +44,10 @@ ready(() => {
   });
 
   // Keep the open section in the URL (#scores, #market, …) so it can be linked to
-  tabBar.addEventListener("shown.bs.tab", (e) => {
+  document.addEventListener("shown.bs.tab", (e) => {
     const id = e.target.getAttribute("data-bs-target");
-    history.replaceState(null, "", id);
+    // Top-level tabs and overview pages go in the URL; product pills do not
+    if (tabBar.contains(e.target) || e.target.closest(".report-subnav")) history.replaceState(null, "", id);
   });
   if (location.hash) showPane(location.hash.slice(1));
 

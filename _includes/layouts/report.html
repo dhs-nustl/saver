@@ -125,7 +125,49 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
     {%- comment -%} ---------------------------------------------------- Overview {%- endcomment -%}
     {% if overview_text != "" %}
       <section {% if use_tabs %}class="tab-pane fade{% if tabs.first == 'overview' %} show active{% endif %}" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"{% endif %}>
-        <div class="prose">{{ content }}</div>
+        {% if overview_pages.size > 0 %}
+          {%- comment -%} Overview split into pages: Summary (the body) plus `overview_pages` {%- endcomment -%}
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-3">
+              <nav class="report-subnav" aria-label="Overview pages">
+                <ul class="nav nav-pills flex-column" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="pick-overview-summary" data-bs-toggle="pill" data-bs-target="#overview-summary" type="button" role="tab" aria-controls="overview-summary" aria-selected="true">{{ overview_title | default: "Summary" }}</button>
+                  </li>
+                  {% for pg in overview_pages %}
+                    {%- assign pgid = pg.title | reportSlug -%}
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" id="pick-overview-{{ pgid }}" data-bs-toggle="pill" data-bs-target="#overview-{{ pgid }}" type="button" role="tab" aria-controls="overview-{{ pgid }}" aria-selected="false" tabindex="-1">{{ pg.nav_title | default: pg.title }}</button>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </nav>
+            </div>
+            <div class="col-lg-9 tab-content">
+              <div class="tab-pane fade show active" id="overview-summary" role="tabpanel" aria-labelledby="pick-overview-summary" tabindex="0">
+                <div class="prose">{{ content }}</div>
+                {%- assign next = overview_pages.first -%}
+                <a class="report-next" href="#overview-{{ next.title | reportSlug }}">Next: {{ next.title }} <span aria-hidden="true">&rarr;</span></a>
+              </div>
+              {% for pg in overview_pages %}
+                {%- assign pgid = pg.title | reportSlug -%}
+                <div class="tab-pane fade" id="overview-{{ pgid }}" role="tabpanel" aria-labelledby="pick-overview-{{ pgid }}" tabindex="0">
+                  <div class="prose">
+                    {% if pg.source %}<p class="report-eyebrow mb-1">{{ pg.source }}</p>{% endif %}
+                    <h2>{{ pg.title }}</h2>
+                    {{ pg.body | markdown }}
+                  </div>
+                  {% unless forloop.last %}
+                    {%- assign next = overview_pages[forloop.index] -%}
+                    <a class="report-next" href="#overview-{{ next.title | reportSlug }}">Next: {{ next.title }} <span aria-hidden="true">&rarr;</span></a>
+                  {% endunless %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% else %}
+          <div class="prose">{{ content }}</div>
+        {% endif %}
       </section>
     {% endif %}
 

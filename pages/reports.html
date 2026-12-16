@@ -35,9 +35,13 @@ Content comes from _data/library.yaml ("SAVER Library" in the CMS); counts from 
         {% for cat in tree %}
           <li>
             <div class="library-row">
-              <button type="button" class="library-link fw-semibold" data-library-cat="{{ cat.keys | escape }}" data-library-label="{{ cat.name | escape }}">
-                {{ cat.name }}<span class="library-count">{{ cat.count }}</span>
-              </button>
+              {% if cat.url != "" %}
+                <a class="library-link fw-semibold" href="{{ cat.url | url }}">{{ cat.name }}<span class="library-count">{{ cat.count }}</span></a>
+              {% else %}
+                <button type="button" class="library-link fw-semibold" data-library-cat="{{ cat.keys | escape }}" data-library-label="{{ cat.name | escape }}">
+                  {{ cat.name }}<span class="library-count">{{ cat.count }}</span>
+                </button>
+              {% endif %}
               {% if cat.children.size > 0 %}
                 {%- assign cid = cat.name | reportSlug -%}
                 <button type="button" class="library-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#cat-{{ cid }}" aria-expanded="false" aria-controls="cat-{{ cid }}" aria-label="Show {{ cat.name | escape }} topics"></button>
@@ -47,9 +51,13 @@ Content comes from _data/library.yaml ("SAVER Library" in the CMS); counts from 
               <ul class="list-unstyled collapse library-sub" id="cat-{{ cat.name | reportSlug }}">
                 {% for child in cat.children %}
                   <li>
-                    <button type="button" class="library-link" data-library-cat="{{ child.keys | escape }}" data-library-label="{{ child.name | escape }}">
-                      {{ child.name }}<span class="library-count">{{ child.count }}</span>
-                    </button>
+                    {% if child.url != "" %}
+                      <a class="library-link" href="{{ child.url | url }}">{{ child.name }}<span class="library-count">{{ child.count }}</span></a>
+                    {% else %}
+                      <button type="button" class="library-link" data-library-cat="{{ child.keys | escape }}" data-library-label="{{ child.name | escape }}">
+                        {{ child.name }}<span class="library-count">{{ child.count }}</span>
+                      </button>
+                    {% endif %}
                   </li>
                 {% endfor %}
               </ul>

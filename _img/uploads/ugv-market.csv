@@ -1,4 +1,4 @@
-Manufacturer,Product,Drive,Weight (lb),Size L x W x H (in),Battery (hr),Sensors,Payload (lb),Arm or payload handling,Hazmat sensors,Autonomy,List price,Tested
+Manufacturer,Product,Propulsion system,Weight (lb),Dimensions L x W x H (in),Battery life (hr),Sensors,Payload capacity (lb),Payload capability,Hazmat capability,Autonomous capability,MSRP,Tested
 Dr Robot,Jaguar V4 with Arm,Tracked,90,15.7 x 27.6 x 25.2,3,Camera,22,Yes,No,Yes,"$29,750",
 ICOR Technology,CALIBER T5,Tracked,150,36 x 17 x 22,2 to 4,"Cameras, hazmat",40,Yes,Yes,No,"$125,000",
 ICOR Technology,Mini-CALIBER,Tracked,150,36 x 17 x 22,3 to 5,"Cameras, thermal, CBRN/hazmat",15,Yes,Yes,No,"$50,000",

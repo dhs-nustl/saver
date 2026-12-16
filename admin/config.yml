@@ -107,6 +107,19 @@ collections:
       - {label: Video caption, name: video_caption, widget: string, required: false}
 
       - {label: Overview, name: body, widget: markdown, required: false, hint: "The Overview tab. Leave empty to start on the products."}
+      - {label: Overview first page title, name: overview_title, widget: string, required: false, default: Summary, hint: "Only used when the overview has extra pages."}
+      - label: Overview pages
+        name: overview_pages
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.title}}"
+        hint: "Optional extra pages in the Overview tab, listed in a side menu after the overview above, e.g. sections of the market survey."
+        fields:
+          - {label: Title, name: title, widget: string}
+          - {label: Short menu title, name: nav_title, widget: string, required: false}
+          - {label: Source label, name: source, widget: string, required: false, hint: "Small line above the title, e.g. From the market survey, section 2"}
+          - {label: Body, name: body, widget: markdown}
 
       # What we tested / Assessment scores
       - {label: Products intro, name: products_intro, widget: text, required: false, hint: "One sentence at the top of the What we tested tab."}
@@ -238,6 +251,7 @@ collections:
             fields:
               - {label: Name, name: name, widget: string}
               - {label: Parent category, name: parent, widget: string, required: false, hint: "Exact name of another category, or empty for a top-level one."}
+              - {label: Link, name: url, widget: string, required: false, hint: "Optional. Makes the sidebar entry open this page (e.g. /reports/unmanned-ground-vehicles/) instead of filtering the list."}
           - label: Stat cards
             name: stats
             widget: list

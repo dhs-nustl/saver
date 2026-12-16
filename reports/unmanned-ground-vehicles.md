@@ -43,12 +43,12 @@ products:
       - Long, hot-swappable battery life (4.3)
       - Ready to run in about two minutes
     tradeoffs:
-      - Few autonomous functions (2.9)
+      - Limited autonomous functionality (2.9)
       - Some control and video lag (3.1)
       - Two-way audio failed while moving
       - Battery swaps need a hand tool
     highest_rated: Arm articulation, camera visual acuity, speed
-    lowest_rated: Autonomous functions, latency
+    lowest_rated: Autonomous functionality, latency
     findings:
       - heading: Arm
         body: |-
@@ -114,7 +114,7 @@ products:
       - Wide camera view (4.1)
       - Quick setup and tool-free payload swaps
     tradeoffs:
-      - Weakest two-way audio (2.3)
+      - Weakest two-way communications (2.3)
       - Shortest runtime, not hot-swappable (battery 2.9)
       - Arm camera blocked when holding objects
       - Some controls buried in submenus
@@ -186,7 +186,7 @@ products:
     summary: A rugged four-legged robot with the cleanest radio performance and the clearest two-way audio of the three. It booted quickly and reached places tracked robots could not. Evaluators struggled with its software, arm control and autonomous modes.
     strengths:
       - Only robot with no radio interference near others (4.0)
-      - Good operating range (3.9)
+      - Good operational range (3.9)
       - Loud, clear two-way audio (3.9)
       - Fast, up to 7 mph, and quick to power up
     tradeoffs:
@@ -194,8 +194,8 @@ products:
       - Underdeveloped autonomy (1.5)
       - Arm blocked the camera view (field of view 2.4)
       - Noticeable lag (2.4)
-    highest_rated: Radio interoperability, operating range, two-way communications
-    lowest_rated: User interface, autonomous functions, camera field of view, latency
+    highest_rated: RF interoperability, operational range, two-way communications
+    lowest_rated: User interface, autonomous functionality, camera field of view, latency
     findings:
       - heading: Arm
         body: |-
@@ -320,53 +320,199 @@ methodology: |-
 
   Evaluators came from the Federal Bureau of Investigation, Fire Department of the City of New York, Las Vegas Metropolitan Police, Los Angeles Police Department, New Jersey National Guard Civil Support Team, Seattle Fire Department and U.S. Customs and Border Protection. Focus group members came from the Boulder County Sheriff's Office, City of Miami Fire Rescue, Harris County Sheriff's Office, Howard County Fire & Rescue, Lakewood Police Department, Las Vegas Metropolitan Police, Los Angeles Police Department, New York City Fire Department and Tulsa Fire Department. The U.S. EPA Region 2 hosted the assessment.
 documents:
+  - {title: Article on DHS.gov, url: "https://www.dhs.gov/science-and-technology/saver/multifunctional-unmanned-ground-vehicles-emergency-response", note: "Web page"}
   - {title: Assessment Report, file: /uploads/ugv_assessment.pdf, note: "PDF, 37 pages"}
   - {title: Focus Group Report, file: /uploads/ugv_assessment_focus_group.pdf, note: "PDF, May 2025, 18 pages"}
   - {title: Market Survey Report, file: /uploads/ugv_assessment_msr.pdf, note: "PDF, 52 pages"}
+overview_title: Summary
+overview_pages:
+  - title: Introduction
+    source: From the market survey, section 1
+    body: |-
+      Emergency responders, including fire departments, hazardous materials (hazmat) teams, law enforcement agencies and search and rescue teams, use robotic technology to extend what they can do in hazardous environments and to respond more efficiently. Unmanned ground vehicles (UGVs) play a crucial role in many emergency scenarios:
+
+      - Hazmat detection and handling
+      - Surveillance and reconnaissance
+      - Search and rescue operations
+      - Other uses, such as medical assistance, payload transportation and firefighting support
+
+      ### How the market survey was done
+
+      Between January and June 2024, the SAVER program surveyed the market for UGVs suited to first responders: hazmat teams, law enforcement agencies, and search and rescue teams. The survey drew on:
+
+      - Manufacturer and vendor websites
+      - Internet research and industry publications
+      - A government request for information posted on the System for Award Management (SAM.gov)
+      - Market research from the DHS Science and Technology Directorate's Technology Scouting Group
+
+      Due diligence was performed so the survey is representative of products in the marketplace. It found **22 products from 14 manufacturers**, listed on the **Market survey** tab.
+
+      ### What counted as a UGV for this survey
+
+      Every product in the survey meets all six of these criteria:
+
+      <div class="report-callout">
+
+      1. Available to U.S. emergency response organizations as a commercial off-the-shelf product
+      2. Can be controlled remotely, autonomously, or both
+      3. Weighs roughly 150 lb or less
+      4. Can be deployed quickly and efficiently in operational environments that may be rugged, hazardous or life-threatening
+      5. Provides real-time camera feeds and sensor data during operations, to improve responders' situational awareness and decision making
+      6. Can either transport and manipulate payloads, or detect and handle hazardous materials
+
+      </div>
+
+      The next page describes the features, capabilities and specifications that set these robots apart, to help agencies make informed procurement decisions.
+  - title: Unmanned ground vehicles overview
+    nav_title: UGV overview
+    source: From the market survey, section 2
+    body: |-
+      Multifunctional UGVs can give law enforcement, fire departments and hazmat teams critical support in challenging environments. They may make response operations more effective, and the responders conducting them safer, by using advanced technologies and autonomous functions.
+
+      A UGV system is typically a specialized platform equipped with sensors, cameras and a manipulator arm. UGVs can go where it is too dangerous to send responders. They can increase situational awareness (surveillance, reconnaissance, search and rescue), detect and handle hazards such as chemicals and fire, and support tactical entry, force protection and communications. In rescue operations, their cameras, thermal imagers and other sensors can locate survivors trapped under debris and guide rescue teams to them.
+
+      <nav aria-label="On this page">
+      <p class="report-eyebrow mb-2">On this page</p>
+      <ul class="report-toc">
+      <li><a href="#current-technologies">Current technologies</a></li>
+      <li><a href="#key-components">Key components</a></li>
+      <li><a href="#key-features-and-capabilities">Key features and capabilities</a></li>
+      <li><a href="#use-of-federal-grant-funds-section-889">Federal grant funds (Section 889)</a></li>
+      <li><a href="#cybersecurity-considerations">Cybersecurity considerations</a></li>
+      <li><a href="#additional-considerations">Additional considerations</a></li>
+      <li><a href="#emerging-technologies">Emerging technologies</a></li>
+      <li><a href="#applicable-standards">Applicable standards</a></li>
+      </ul>
+      </nav>
+
+      ### Current technologies
+
+      UGVs for public safety, law enforcement and emergency management come in many sizes, configurations and capabilities. They vary in size and weight, and move on tracks, wheels or legs.
+
+      How a UGV moves also depends on how much it is driven by an operator and how much it does on its own. **Typically, a UGV has some autonomy but relies largely on the operator to command its movements.** Responders can choose the sensors that suit their missions. Sensors can collect location (GPS), motion, temperature and images, and can sample and identify materials. A two-way communication link relays that information to the operator or incident command.
+
+      ### Key components
+
+      #### Methods of locomotion
+
+      A UGV's locomotion system is made up of motors, drivetrains and the mechanisms that move it. Mobility depends on the locomotion type, motor power, torque and ability to cross terrain. Each type is designed for stability and traction on uneven, confined or difficult surfaces, often with help from autonomous functions.
+
+      | Type | How it moves | Best suited to |
+      | --- | --- | --- |
+      | **Wheeled** | Durable tires give rapid mobility and agility while keeping stability and control | Flat or semi-rough terrain, urban environments and indoor spaces |
+      | **Tracked** | Tracks give exceptional stability and grip over obstacles and off-road. Stairs are harder for tracks than for legs | Rugged, uneven terrain and challenging environments |
+      | **Legged** | Mimics how animals walk. Four-legged robots are often called "quadrupeds" | Stairs, rubble piles, uneven terrain and obstacles |
+      | **Throwable** | Wheel- or track-based, with sensors and mechanisms that keep it balanced and working after it is thrown | Rapid deployment into a space |
+      | **Hybrid** | Combines methods, such as tracks and wheels, or wheels and legs | Switching to the mode that suits the terrain and mission |
+
+      #### Sensor suites
+
+      Sensors may be built into the platform or added for a mission. They give responders data about the robot's surroundings, to improve situational awareness and help assess hazards.
+
+      - **Electro-optical/infrared (EO/IR) cameras** capture high-resolution images and detect hazards even in low- or no-light conditions.
+      - **Thermal cameras** detect heat signatures in smoke and other low-visibility conditions, highlighting hotspots, chemical releases and overheated surfaces.
+      - **Lidar** uses laser beams to build accurate 2D or 3D maps. The maps help with navigation and obstacle avoidance, and can be used to plan future missions. Without lidar, some UGVs navigate and avoid obstacles using their standard cameras.
+      - **Chemical, biological, radiological, nuclear and explosive (CBRNE) sensors**, including gas detectors, give early warning of hazards. Gas detectors monitor air quality in real time and can detect a wide range of combustible gases.
+      - **Environmental sensors** measure temperature, humidity, pressure and air particulates. They help anticipate changes in a hazard, such as wildfire behavior, and support post-incident analysis.
+      - **Motion and positioning sensors**, such as inertial measurement units (IMUs) and GPS, report the robot's orientation, acceleration and location to the operator or incident command.
+
+      #### Communication interfaces
+
+      UGVs use wireless radios and data transmission systems to share information between operators, command centers and other responders.
+
+      - **Wireless radios** are the primary means of communication. They run on radio frequency (RF) bands set aside for public safety, such as VHF and UHF, so they work with existing infrastructure and other agencies. If an operation needs several wireless systems, plan for bandwidth limits.
+      - **Data transmission systems** send sensor data, telemetry and logs over Wi-Fi, Bluetooth or cellular networks. They allow remote monitoring and can bring UGVs into broader incident management systems.
+      - **Poor coverage, limited range and interference** are a significant challenge. Some UGVs use a **tether** for direct power and communications, a **mesh network** in which several robots relay data to each other, or **relays** to extend range in urban settings, tunnels and underground facilities. Advanced systems monitor signal strength and range continuously and report it to the operator.
+
+      #### Operator control unit
+
+      The operator control unit (OCU) needs an intuitive interface, robust communications, interoperability with other command systems, and tools for navigation and mission planning. The interface must clearly show sensor data, system health and mission details. Operator training is crucial for proficient, safe use. Common OCUs are:
+
+      - **Handheld controllers:** tactile feedback and familiar layouts make them easy to use under stress; compact and portable.
+      - **Tablets:** touch screens show detailed maps, live video and sensor data, with intuitive navigation controls; can work with other tools and apps.
+      - **Laptops and PCs:** larger screens and more processing power; ideal for mission planning and data analysis in command centers.
+
+      ### Key features and capabilities
+
+      Which features matter most will usually depend on an agency's missions, use cases, operations, protocols, environment and budget.
+
+      #### Modes of operation
+
+      UGVs may be operated remotely, autonomously or, most commonly, a combination of both. Fully autonomous systems navigate on their own with no manual direction; fully remote systems rely on the operator to navigate. Many systems with autonomous functions can switch between modes, and most often operate semi-autonomously.
+
+      Both modes let operators supervise the robot from a distance and limit their exposure to hazards. Autonomous functions such as obstacle detection and navigation let a robot work more independently in unstructured environments. **Switching modes remotely can greatly benefit an operation**; if the switch has to be made on the robot itself, it may not be possible in extreme environments.
+
+      Handheld remote operation has limits. The small screen gives a limited field of view, which can reduce situational awareness, and wireless control can suffer from interference or signal loss.
+
+      #### Operational environment
+
+      UGVs need to work across temperatures, humidity levels and terrain, and in wind, rain, fog, snow and ice, by day and night. Weatherproofing and temperature tolerance support reliable performance from urban to wilderness areas. Where available, an **ingress protection (IP) rating** under IEC 60529 is a helpful snapshot of how well a UGV keeps out dust and water.
+
+      #### Mobility and maneuverability
+
+      Maneuverability is a UGV's ability to reach confined areas, move through cluttered spaces, negotiate obstacles, and do tasks such as opening doors, moving debris or deploying markers. It depends on size, weight distribution and articulation.
+
+      #### Design and size
+
+      - **Weight.** UGVs for emergency response range from **1.3 lb throwables to about 200 lb**. Weight affects portability, deployment and efficiency. The most a responder can comfortably carry is typically **45 to 85 lb**. A 45 lb UGV can be carried and deployed by one responder for rapid assessment and reconnaissance; an 85 lb UGV balances portability with the sensors and equipment it carries.
+      - **Dimensions and form factor.** Compact systems are preferred for tight spaces such as collapsed buildings and cluttered urban areas. Modular or collapsible designs are easier to transport and deploy. Larger UGVs may carry more and run longer, but their size can limit access and mobility.
+      - **Manipulator arm.** An arm can greatly increase a UGV's effectiveness by moving and handling payloads from a safe distance. It also affects overall size, compactness, maneuverability, weight distribution, durability and obstacle avoidance.
+      - **Modularity and expandability.** Modular designs let responders add sensors, tools or accessories. Expandable parts, such as extendable arms or deployable sensor arrays, change the robot's configuration for a task.
+
+      #### Payload capacity
+
+      Payload capacity is the most weight of equipment, tools and accessories a UGV can carry. A higher capacity lets it transport larger items.
+
+      #### Integration with existing systems
+
+      To work alongside responders, a UGV should integrate with their other systems, including firefighting equipment, communication protocols, and the command and control systems used by other agencies.
+
+      ### Use of federal grant funds (Section 889)
+
+      <div class="report-callout">
+
+      Section 889 of the John S. McCain National Defense Authorization Act for Fiscal Year 2019 **prohibits using federal funds, including loan, grant and cooperative agreement funds**, to obtain certain telecommunications and video surveillance equipment or services. Since August 13, 2020, grant recipients and subrecipients may not use these funds for:
+
+      - Telecommunications equipment made by Huawei Technologies Company or ZTE Corporation
+      - For public safety, security of government facilities, physical security surveillance of critical infrastructure and other national security purposes, video surveillance and telecommunications equipment made by Hytera Communications Corporation, Hangzhou Hikvision Digital Technology Company or Dahua Technology Company
+      - Equipment from other entities identified by the Secretary of Defense
+
+      The restriction covers the subsidiaries and affiliates of these companies, and systems that use the covered equipment or services as a substantial or essential component. These costs are "unallowable," and grant recipients would have to refund them. See [2 C.F.R. § 200.216](https://www.ecfr.gov/current/title-2/section-200.216) and FEMA Policy #405-143-1.
+
+      </div>
+
+      ### Cybersecurity considerations
+
+      - **Data integrity and confidentiality.** Encrypt all communication between the UGV and its control station where possible. Use data authentication, such as digital signatures and cryptographic hashing, so no one can inject false data or alter what is sent. Sensors can miss things or malfunction, and data can be corrupted or blocked in transit, so practice **"trust but verify"** when acting on UGV sensor data.
+      - **Network security.** Use firewalls and intrusion detection systems to block malicious traffic, and secure protocols such as TLS to encrypt data between the UGV and its control station.
+      - **Software security.** Regularly update and patch the software and firmware on the robot and the control station. Run code reviews and penetration testing. Protect the laptops used to control the robot too, and use them for nothing else.
+
+      ### Additional considerations
+
+      Agencies increasingly need UGVs to work across departments and jurisdictions. Shared protocols, standardization and collaborative frameworks allow interoperability, resource sharing and coordinated response. Collaboration, cross-training and technology integration let departments draw on each other's expertise and resources.
+
+      ### Emerging technologies
+
+      Research is under way on advanced mobility, modular and customizable designs, and adaptive learning for human-portable responder UGVs:
+
+      - **Artificial intelligence at the edge**, processing sensor data close to where it is collected, to identify hazards, assess risk and navigate complex environments, reducing the operator's workload.
+      - **New materials** that are lightweight yet durable, with better heat, flame, impact and chemical resistance.
+      - **Better interfaces**, including gesture and speech recognition and augmented reality displays, for high-stress, low-visibility situations.
+      - **Better batteries and power management**, for longer operation on a single charge and less downtime.
+
+      ### Applicable standards
+
+      Standards give an accepted framework for describing what a system can do. Even where there is no certification program, manufacturers may cite conformance to standards in their specifications. Standards for data security and privacy (ISO/IEC), reliability and durability, electromagnetic interference (MIL-STD) and transportation (DOT) may also apply.
+
+      - **ASTM International.** Subcommittee E54.09 on response robots has **24 active standards and 35 proposed standards** for evaluating ground and aerial response robots, covering specific capabilities, mobility over obstacles and terrain, communications, remote operator proficiency and more.
+      - **ISO** has published three standards that apply to UGVs: ISO 13482:2014, safety requirements for personal care robots; ISO 18646-1:2018, safety requirements for mobile robots for professional use; and ISO/TS 15066:2016, collaborative robots that work alongside people.
+      - **ANSI/RIA** R15.08-1-2012, safety requirements for industrial mobile robots, published by the Robotic Industries Association.
 buying_guide: |-
-  Ground robots differ a lot in size, mobility and sensors. The right one depends on your agency's missions, operations, environment and budget. This guide draws on the SAVER market survey and the advice of the responder focus group.
-
-  ### Types of ground robot
-
-  | Type | Strengths | Watch for |
-  | --- | --- | --- |
-  | **Tracked** | Very stable with strong grip on rugged, uneven ground and over obstacles | Stairs are harder for tracks than for legs |
-  | **Wheeled** | Fast and agile on flat or semi-rough ground; good in cities and indoors | Less suited to rough terrain |
-  | **Legged** (often four-legged) | Agile on stairs, rubble and cluttered spaces | Balance and stability on uneven ground; heavier platforms |
-  | **Throwable** | Very light (from about 1.3 lb); can be thrown into a space and keep working | Small payloads and short runtimes |
-  | **Hybrid** | Combine tracks, wheels or legs to switch modes for the terrain | Added complexity |
-
-  ### What to look for
-
-  - **Weight you can carry.** Ground robots for responders run from about 1.3 lb to 200 lb. Most responders can comfortably carry 45 to 85 lb. A 45 lb robot can be carried and deployed by one person; around 85 lb balances portability and capability.
-  - **A manipulator arm**, if you need to open doors, move debris or handle objects at a distance. An arm changes the robot's size, balance and obstacle performance.
-  - **Sensors that match your missions:** electro-optical/infrared and thermal cameras, lidar for mapping and obstacle avoidance, CBRNE and gas detectors, environmental sensors, GPS and motion sensors. Check whether third-party sensors can be added.
-  - **The control unit.** Handheld controllers give familiar, tactile controls under stress. Tablets show maps, video and sensor data on a touch screen. Laptops suit mission planning and command posts.
-  - **Communications.** Check which radios and frequencies the robot supports and whether it works with your existing equipment. Tethers, mesh networks and relays help where signals are weak, such as tunnels and large buildings.
-  - **Remote versus autonomous control.** Most robots are driven by an operator with some autonomous help. Ask whether you can switch modes remotely, not just at the robot.
-  - **Weather and dust protection.** An ingress protection (IP) rating under IEC 60529 is a quick guide to how well the robot keeps out dust and water.
-  - **Batteries.** Runtime, charge time, whether batteries are hot-swappable, and whether a swap needs tools.
-
-  ### Federal grant funds and Section 889
-
-  <div class="report-callout">
-
-  Section 889 of the John S. McCain National Defense Authorization Act for FY2019 **bars using federal grant or loan funds** for certain telecommunications and video surveillance equipment. This includes equipment made by Huawei, ZTE, Hytera, Hikvision or Dahua, their subsidiaries and affiliates, and systems that use it as a substantial or essential component. Since August 13, 2020, these costs are unallowable, and grant recipients may have to repay them. See [2 C.F.R. § 200.216](https://www.ecfr.gov/current/title-2/section-200.216) and FEMA Policy #405-143-1.
-
-  </div>
-
-  ### Cybersecurity checklist
-
-  - Encrypt all communication between the robot and its control station where possible.
-  - Use data authentication, such as digital signatures, so no one can inject or alter data.
-  - Protect the network with firewalls and intrusion detection; use secure protocols such as TLS.
-  - Keep robot and control-station software and firmware patched.
-  - Keep the control laptop or tablet dedicated to the robot, and secure it too.
-  - **Trust but verify.** Sensors can miss things or malfunction, and data can be corrupted in transit.
+  The assessment and market survey can narrow the field, but the right robot depends on your agency's missions, operations, environment and budget. Use this page to plan a purchase. For background on robot types, sensors, communications and standards, see the [UGV overview](#overview-unmanned-ground-vehicles-overview).
 
   ### Questions to ask vendors
 
-  The focus group listed details they want for every robot. They aren't tested in the field, so ask for them:
+  The focus group listed details they want for every robot. These could not be tested in the field, so ask vendors for them:
 
   - Battery life and charge time (0 to 100%)
   - What happens if the robot loses communication: does it return home or backtrack?
@@ -377,28 +523,29 @@ buying_guide: |-
   - Software interfaces (APIs) for sharing data with other systems
   - Total cost: training, maintenance, warranty terms and length, sensor integration, customer support and loaner policy
 
-  ### Related standards
+  ### Planning checklist
 
-  - **ASTM International** Subcommittee E54.09 on response robots has 24 active standards and 35 proposed standards for testing ground and aerial response robots, covering mobility, communications, operator proficiency and more.
-  - **ISO** 13482:2014 (personal care robots), ISO 18646-1:2018 (mobile robots for professional use) and ISO/TS 15066:2016 (collaborative robots).
-  - **ANSI/RIA** R15.08-1, safety requirements for industrial mobile robots.
-
-  Also plan for how the robot will fit your power and IT systems, data management, concept of operations and maintenance.
+  - **Match the robot to your missions.** Compare the criteria that matter most to you on the **Assessment scores** tab, not just the overall score.
+  - **Check who will carry it.** Most responders can comfortably carry 45 to 85 lb. Check the weight as configured with the sensors you need.
+  - **Check grant rules.** If you plan to use federal grant funds, confirm the robot and its parts comply with [Section 889](#overview-unmanned-ground-vehicles-overview).
+  - **Plan for integration.** Consider how the robot will fit your power and IT infrastructure, data management, concept of operations and maintenance.
+  - **Plan for cybersecurity.** Encryption, patching and a dedicated control laptop or tablet. See [cybersecurity considerations](#overview-unmanned-ground-vehicles-overview).
+  - **Plan for training.** Evaluators learned some robots in a short lesson; others needed extensive practice to reach full proficiency.
 market_csv: /uploads/ugv-market.csv
 market_intro: |-
   Between January and June 2024, SAVER surveyed ground robots for responders that weigh roughly 150 lb or less, can be operated remotely or autonomously, stream live camera and sensor data, and can either handle payloads or detect hazardous materials. The survey found **22 products from 14 manufacturers**, priced from **$2,950 to $250,000**: 16 tracked, 2 wheeled, 2 legged and 2 throwable. **17 can carry CBRN or hazmat sensors.**
-market_filter_column: Drive
+market_filter_column: Propulsion system
 market_note: These figures come from manufacturers, vendor websites, industry publications and a government request for information, gathered for the market survey. SAVER has not verified them. Only the three rows marked Tested were assessed hands-on.
 market_footnote: List prices are base prices from the market survey. They differ from the as-tested prices under What we tested, which include the sensors used in the assessment. Weights and payloads can also differ by configuration.
 ---
 
 ## The short version
 
-Seven experienced responders put three ground robots through a victim search, a hazmat spill and a building collapse, then scored them on the 20 criteria responders said matter most.
+From August 18 to 21, 2025, SAVER asked seven experienced responders to put three commercially available UGVs through a victim search, a hazmat incident and a building collapse. They scored each robot on the 20 criteria that responders said matter most, from 1 (meets none of my expectations) to 5 (exceeds all my expectations).
 
-- **<a href="#products" data-report-goto="packbot-525">Teledyne FLIR PackBot 525</a> scored highest, 4.0 out of 5.** A tracked robot with an excellent arm and camera that evaluators found easy to learn and deploy. Its weak spots were autonomy and some lag.
-- **<a href="#products" data-report-goto="spot">Boston Dynamics Spot</a> scored 3.7.** The most agile on stairs and rubble, with a well-liked controller. Its battery runtime and two-way audio fell short.
-- **<a href="#products" data-report-goto="vision-60">Ghost Robotics Vision 60</a> scored 3.0.** The best radio performance and clearest audio, but evaluators struggled with its interface, arm and autonomous modes.
+- **<a href="#products" data-report-goto="packbot-525">Teledyne FLIR PackBot 525</a> scored highest, 4.0 out of 5.** Evaluators said it met most or all expectations in every area except autonomous functionality.
+- **<a href="#products" data-report-goto="spot">Boston Dynamics Spot</a> scored 3.7.** The most agile on stairs and rubble, with a highly rated controller. Its battery life and two-way communications fell short.
+- **<a href="#products" data-report-goto="vision-60">Ghost Robotics Vision 60</a> scored 3.0.** The best RF interoperability and clear two-way communications, but evaluators struggled with its user interface, arm and autonomous functionality.
 
 | Robot | Overall | Capability | Usability | Deployability | Price as tested |
 | --- | :---: | :---: | :---: | :---: | ---: |
@@ -406,24 +553,54 @@ Seven experienced responders put three ground robots through a victim search, a 
 | Boston Dynamics Spot | **3.7** | 3.7 | 3.6 | 3.8 | $325,000 |
 | Ghost Robotics Vision 60 | **3.0** | 3.0 | 2.4 | 3.5 | $293,000 to $306,000 |
 
-No robot is best at everything. Spot led on maneuverability and autonomy, and Vision 60 on working near other robots without interference. Compare the criteria that matter for your missions on the **Assessment scores** tab.
+<p class="small text-body-secondary">Prices are for the systems as assessed, including the platform and sensors.</p>
 
-## Why ground robots
+## Advantages and disadvantages
 
-Ground robots let responders see, sense and act in places too dangerous to send people: hazmat releases, collapsed structures, search and rescue, and tactical entry. Fitted with cameras, thermal imagers and chemical, radiological and gas sensors, they give incident commanders live information while responders stay at a safe distance. With a manipulator arm, they can open doors, move debris and carry equipment.
+What evaluators identified as each robot's main advantages and disadvantages.
 
-## What responders said matters
+| Robot | Advantages | Disadvantages |
+| --- | --- | --- |
+| **PackBot 525** | Very effective arm manipulation and articulation · Highly rated high-definition camera · Easy-to-use controller and interface · Top speed and speed control | Lack of autonomous functions · Some noticeable latency |
+| **Spot** | Camera field of view on the PTZ camera · Highly rated controller · Easy and intuitive to operate · High speed and speed control · Seamless stair climbing | Shortest battery life of the three (90 minutes) · Unreliable two-way communications · Poor situational awareness when using the gripper |
+| **Vision 60** | No RF interoperability issues · Good operational range · Loud, clear two-way communications · Easy to deploy, with quick power-up | Autonomous functionality needs improvement · Challenging user interface · Limited arm strength · Latency |
 
-Before testing, a focus group of nine responders who use these robots chose and weighted the criteria. They named seven as **must-haves**, meaning they would not buy a robot that falls short on any of them:
+## Who scored highest on each criterion
+
+No robot is best at everything. PackBot 525 had the top score on most criteria, but Spot and Vision 60 each led where it counts for some missions.
 
 <div class="report-callout">
 
-Arm reach · Arm strength · Autonomous functions · Command and control link · Latency (control and video lag) · Maneuverability · Operating range
+- **PackBot 525:** arm reach, arm strength, arm articulation, command and control communication, operational range, camera visual acuity, speed, two-way communications, battery, ease of use, user interface and deployability
+- **Spot:** autonomous functionality (3.9), maneuverability (4.0), camera field of view (4.1) and latency (3.4)
+- **Vision 60:** RF interoperability (4.0)
+- **Tied:** PackBot 525 and Spot on controller (4.4), modularity (4.0) and portability (3.7)
 
 </div>
 
-## Before you buy
+See every criterion on the **Assessment scores** tab.
 
-Weigh each robot's capabilities and limits against your agency's missions. Also plan for how it will fit your power and IT systems, data management, concept of operations and maintenance. If you plan to use federal grant funds, check the Section 889 restrictions. The **Before you buy** tab covers these in more detail.
+## What responders said matters
+
+Before testing, a focus group of nine responders who use UGVs chose and weighted the criteria. They named seven as **must-haves**, meaning they would never consider buying a robot that does not meet their expectations for them:
+
+<div class="report-callout">
+
+Arm reach · Arm strength · Autonomous functionality · Command and control communication · Latency · Maneuverability · Operational range
+
+</div>
+
+## How this report was built
+
+| When | Step | What happened |
+| --- | --- | --- |
+| January to June 2024 | Market survey | SAVER identified **22 UGVs from 14 manufacturers**. See the [introduction](#overview-introduction) and the **Market survey** tab. |
+| December 2024 | Focus group | Nine responders chose and weighted the evaluation criteria and recommended what to test. |
+| August 18 to 21, 2025 | Assessment | Seven responders tested three robots in three scenarios at the EPA Region 2 Laboratory in Edison, New Jersey. See **How we tested**. |
+
+## Next steps
+
+- New to ground robots? Read the [UGV overview](#overview-unmanned-ground-vehicles-overview) for robot types, sensors, communications, Section 889 and standards.
+- Weigh each robot's capabilities and limits against your agency's missions, and plan for how it will fit your power and IT infrastructure, data management, concept of operations and maintenance. The **Before you buy** tab has questions to ask vendors.
 
 <p class="small text-body-secondary">Reference to any specific commercial product does not imply endorsement or recommendation by the U.S. government.</p>
