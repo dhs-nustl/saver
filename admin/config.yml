@@ -106,20 +106,77 @@ collections:
       - {label: Video poster image, name: video_poster, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false}
       - {label: Video caption, name: video_caption, widget: string, required: false}
 
-      - {label: Overview, name: body, widget: markdown, required: false, hint: "The Overview tab. Leave empty to start on the products."}
-      - {label: Overview first page title, name: overview_title, widget: string, required: false, default: Summary, hint: "Only used when the overview has extra pages."}
-      - label: Overview pages
-        name: overview_pages
-        widget: list
+      # Overview tab: the standard buying-guide template. Every project page uses the same
+      # sections in the same order; leave a section empty to skip it. Counts, price ranges and
+      # the figures on each type card are worked out from the market CSV.
+      - label: Overview
+        name: overview
+        widget: object
         required: false
         collapsed: true
-        summary: "{{fields.title}}"
-        hint: "Optional extra pages in the Overview tab, listed in a side menu after the overview above, e.g. sections of the market survey."
+        hint: "Written like a consumer buying guide: short paragraphs, plain reasons and real numbers."
         fields:
-          - {label: Title, name: title, widget: string}
-          - {label: Short menu title, name: nav_title, widget: string, required: false}
-          - {label: Source label, name: source, widget: string, required: false, hint: "Small line above the title, e.g. From the market survey, section 2"}
-          - {label: Body, name: body, widget: markdown}
+          - {label: Lead paragraphs, name: lead, widget: list, required: false, field: {label: Paragraph, name: paragraph, widget: text}, hint: "Two short paragraphs: what the technology is and why responders use it."}
+          - {label: "Quick take: what to look for", name: look_for, widget: text, required: false}
+          - {label: "Quick take: what to watch for", name: watch_for, widget: text, required: false}
+          - {label: "Quick take: what you will pay", name: pay_note, widget: text, required: false, hint: "Follows the list-price range from the market CSV, e.g. what the tested products cost as configured."}
+          - {label: Who this is for, name: who, widget: text, required: false}
+          - {label: Uses intro, name: uses_intro, widget: string, required: false, default: "Teams most often use them to:"}
+          - label: Uses
+            name: uses
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - {label: Bold lead-in, name: label, widget: string, hint: "e.g. Check a hazmat scene."}
+              - {label: Text, name: text, widget: text}
+          - {label: Types heading, name: types_heading, widget: string, required: false, default: Types, hint: "e.g. Types of ground robots"}
+          - {label: Types intro, name: types_intro, widget: text, required: false}
+          - label: Types
+            name: types
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Market table value, name: market_value, widget: string, required: false, hint: "The matching value in the market CSV's filter column (e.g. Tracked). Leave empty if no product in the table is this type."}
+              - {label: Description, name: description, widget: text, required: false}
+              - {label: Best for, name: best_for, widget: string, required: false}
+              - {label: Tradeoff, name: tradeoff, widget: string, required: false}
+          - {label: What to look for intro, name: look_intro, widget: text, required: false}
+          - label: What to look for
+            name: look
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - {label: Choice, name: label, widget: string, hint: "e.g. Weight"}
+              - {label: Text, name: text, widget: text}
+          - {label: Grant rules heading, name: grant_heading, widget: string, required: false, default: "Buying with federal grant money?"}
+          - {label: Grant rules, name: grant_rules, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [], hint: "Shown in a 'Good to know' box, e.g. Section 889 restrictions."}
+          - {label: Security intro, name: secure_intro, widget: string, required: false}
+          - label: Keeping it secure
+            name: secure
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - {label: Bold lead-in, name: label, widget: string}
+              - {label: Text, name: text, widget: text}
+          - {label: Standards to ask about, name: standards, widget: text, required: false}
+          - {label: What to look forward to intro, name: coming_intro, widget: string, required: false}
+          - label: What to look forward to
+            name: coming
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - {label: Bold lead-in, name: label, widget: string}
+              - {label: Text, name: text, widget: text}
+          - {label: How we researched this, name: research, widget: text, required: false, hint: "When and how the market research was done. The product and manufacturer counts are added from the market CSV."}
+          - {label: Inclusion criteria, name: criteria, widget: text, required: false, hint: "What a product had to do to be included."}
+          - {label: Source note, name: source, widget: markdown, required: false, buttons: [link], editor_components: [], hint: "Optional, e.g. a link to an older market survey report this was condensed from."}
+      - {label: Extra overview text, name: body, widget: markdown, required: false, hint: "Optional. Shown below the overview above, or on its own for a simple report."}
 
       # What we tested / Assessment scores
       - {label: Products intro, name: products_intro, widget: text, required: false, hint: "One sentence at the top of the What we tested tab."}
@@ -211,7 +268,7 @@ collections:
         public_folder: /uploads
         choose_url: false
       - {label: Market table intro, name: market_intro, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: []}
-      - {label: Market table filter column, name: market_filter_column, widget: string, required: false, hint: "Optional. A column name from the CSV, e.g. Drive, to add filter buttons."}
+      - {label: Market table filter column, name: market_filter_column, widget: string, required: false, hint: "Optional. A column name from the CSV, e.g. Propulsion system, to add filter buttons. The Overview's type cards are grouped by this column."}
       - {label: Market table heading, name: market_heading, widget: string, required: false, default: Other products on the market}
       - {label: Market table warning, name: market_note, widget: text, required: false, hint: "Defaults to a note that the figures are vendor-claimed and untested."}
       - {label: Market table footnote, name: market_footnote, widget: text, required: false}

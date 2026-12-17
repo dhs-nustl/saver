@@ -9,7 +9,7 @@ the listing page is pages/reports.html.
 Every section is optional. A report with only a body renders as a plain article;
 add products, CSV uploads or a methodology and the page grows tabs:
 
-  Overview            the body
+  Overview            `overview` (the standard buying-guide template), then the body
   What we tested      `products` (one write-up per product, specs from `specs_csv`)
   Assessment scores   product scores, plus the criteria grid from `scores_csv`
   How we tested       `methodology` and `documents`
@@ -23,7 +23,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
 {%- assign card = scores_csv | scorecard -%}
 {%- assign market = market_csv | marketTable: market_filter_column, products -%}
 {%- capture tab_list -%}
-  {%- if overview_text != "" -%}overview,{%- endif -%}
+  {%- if overview_text != "" or overview -%}overview,{%- endif -%}
   {%- if has_products -%}products,{%- endif -%}
   {%- if has_products or card -%}scores,{%- endif -%}
   {%- if methodology or documents.size > 0 -%}method,{%- endif -%}
@@ -123,48 +123,150 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
   <div class="{% if use_tabs %}tab-content{% endif %}">
 
     {%- comment -%} ---------------------------------------------------- Overview {%- endcomment -%}
-    {% if overview_text != "" %}
+    {% if overview_text != "" or overview %}
       <section {% if use_tabs %}class="tab-pane fade{% if tabs.first == 'overview' %} show active{% endif %}" id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"{% endif %}>
-        {% if overview_pages.size > 0 %}
-          {%- comment -%} Overview split into pages: Summary (the body) plus `overview_pages` {%- endcomment -%}
-          <div class="row g-4 g-lg-5">
-            <div class="col-lg-3">
-              <nav class="report-subnav" aria-label="Overview pages">
-                <ul class="nav nav-pills flex-column" role="tablist">
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="pick-overview-summary" data-bs-toggle="pill" data-bs-target="#overview-summary" type="button" role="tab" aria-controls="overview-summary" aria-selected="true">{{ overview_title | default: "Summary" }}</button>
-                  </li>
-                  {% for pg in overview_pages %}
-                    {%- assign pgid = pg.title | reportSlug -%}
-                    <li class="nav-item" role="presentation">
-                      <button class="nav-link" id="pick-overview-{{ pgid }}" data-bs-toggle="pill" data-bs-target="#overview-{{ pgid }}" type="button" role="tab" aria-controls="overview-{{ pgid }}" aria-selected="false" tabindex="-1">{{ pg.nav_title | default: pg.title }}</button>
-                    </li>
-                  {% endfor %}
-                </ul>
-              </nav>
-            </div>
-            <div class="col-lg-9 tab-content">
-              <div class="tab-pane fade show active" id="overview-summary" role="tabpanel" aria-labelledby="pick-overview-summary" tabindex="0">
-                <div class="prose">{{ content }}</div>
-                {%- assign next = overview_pages.first -%}
-                <a class="report-next" href="#overview-{{ next.title | reportSlug }}">Next: {{ next.title }} <span aria-hidden="true">&rarr;</span></a>
+        {% if overview %}
+          {%- comment -%}
+          The standard overview: every project page uses the same sections in the same order.
+          Any section left empty in the CMS is skipped. Counts, ranges and prices come from `market_csv`.
+          {%- endcomment -%}
+          {%- assign o = overview -%}
+          {%- assign ms = market_csv | marketSummary: market_filter_column -%}
+          <h2 class="visually-hidden">Overview</h2>
+          <div class="report-ov">
+            <div class="report-ov-top">
+              <div class="prose-width">
+                {% for para in o.lead %}<p{% if forloop.first %} class="first"{% endif %}>{{ para }}</p>{% endfor %}
               </div>
-              {% for pg in overview_pages %}
-                {%- assign pgid = pg.title | reportSlug -%}
-                <div class="tab-pane fade" id="overview-{{ pgid }}" role="tabpanel" aria-labelledby="pick-overview-{{ pgid }}" tabindex="0">
-                  <div class="prose">
-                    {% if pg.source %}<p class="report-eyebrow mb-1">{{ pg.source }}</p>{% endif %}
-                    <h2>{{ pg.title }}</h2>
-                    {{ pg.body | markdown }}
-                  </div>
-                  {% unless forloop.last %}
-                    {%- assign next = overview_pages[forloop.index] -%}
-                    <a class="report-next" href="#overview-{{ next.title | reportSlug }}">Next: {{ next.title }} <span aria-hidden="true">&rarr;</span></a>
-                  {% endunless %}
+              {% if o.look_for or o.watch_for or o.pay_note or ms %}
+                <aside class="report-take" aria-label="Quick take">
+                  <h3>Quick take</h3>
+                  <dl>
+                    {% if o.look_for %}<dt>What to look for</dt><dd>{{ o.look_for }}</dd>{% endif %}
+                    {% if o.watch_for %}<dt>What to watch for</dt><dd>{{ o.watch_for }}</dd>{% endif %}
+                    {% if ms and ms.priceLow != "" or o.pay_note %}
+                      <dt>What you will pay</dt>
+                      <dd>
+                        {% if ms and ms.priceLow != "" %}List prices run from {{ ms.priceLow }} to {{ ms.priceHigh }} {{ ev_claimed }}.{% endif %}
+                        {% if o.pay_note %}{{ o.pay_note }}{% if has_products %} {{ ev_tested }}{% endif %}{% endif %}
+                      </dd>
+                    {% endif %}
+                  </dl>
+                </aside>
+              {% endif %}
+            </div>
+
+            {% if o.who or o.uses.size > 0 %}
+              <section class="report-ov-sec">
+                <h3>Who this is for</h3>
+                {% if o.who %}<p class="prose-width">{{ o.who }}</p>{% endif %}
+                {% if o.uses.size > 0 %}
+                  {% if o.uses_intro %}<p class="prose-width mb-0">{{ o.uses_intro }}</p>{% endif %}
+                  <ul class="report-uses">{% for u in o.uses %}<li><b>{{ u.label }}</b> {{ u.text }}</li>{% endfor %}</ul>
+                {% endif %}
+              </section>
+            {% endif %}
+
+            {% if o.types.size > 0 %}
+              <section class="report-ov-sec">
+                <h3>{{ o.types_heading | default: "Types" }}</h3>
+                {% if o.types_intro %}<p class="prose-width">{{ o.types_intro }}</p>{% endif %}
+                <div class="report-types">
+                  {% for t in o.types %}
+                    {%- assign key = t.market_value | default: t.name -%}
+                    {%- assign tm = ms.types[key] -%}
+                    <article class="report-type">
+                      <h4>{{ t.name }}</h4>
+                      {% if t.description %}<p>{{ t.description }}</p>{% endif %}
+                      {% if t.best_for %}<p><b>Best for:</b> {{ t.best_for }}</p>{% endif %}
+                      {% if t.tradeoff %}<p><b>Tradeoff:</b> {{ t.tradeoff }}</p>{% endif %}
+                      {% if tm %}
+                        <dl class="rev">
+                          {% if tm.weight != "" %}<div><dt>Weight</dt><dd>{{ tm.weight }}</dd></div>{% endif %}
+                          {% if tm.battery != "" %}<div><dt>Battery</dt><dd>{{ tm.battery }}</dd></div>{% endif %}
+                          {% if tm.price != "" %}<div><dt>List price</dt><dd>{{ tm.price }}</dd></div>{% endif %}
+                        </dl>
+                        <div class="report-revfoot">
+                          {{ ev_claimed }}
+                          <span>{{ tm.count }} product{% if tm.count != 1 %}s{% endif %} reviewed</span>
+                          <a class="btn btn-sm btn-outline-primary" href="#market" data-market-show="{{ key | escape }}">See all {{ tm.count }}</a>
+                        </div>
+                      {% elsif ms %}
+                        <div class="report-revfoot none"><span>None of the products we reviewed fall under this type.</span></div>
+                      {% endif %}
+                    </article>
+                  {% endfor %}
                 </div>
-              {% endfor %}
+              </section>
+            {% endif %}
+
+            {% if o.look.size > 0 %}
+              <section class="report-ov-sec">
+                <h3>What to look for</h3>
+                {% if o.look_intro %}<p class="prose-width">{{ o.look_intro }}</p>{% endif %}
+                <dl class="report-look">
+                  {% for w in o.look %}<div><dt>{{ w.label }}</dt><dd>{{ w.text }}</dd></div>{% endfor %}
+                </dl>
+              </section>
+            {% endif %}
+
+            {% if o.grant_rules %}
+              <section class="report-ov-sec">
+                <div class="report-fyi">
+                  <span class="tag">Good to know</span>
+                  <h3>{{ o.grant_heading | default: "Buying with federal grant money?" }}</h3>
+                  {{ o.grant_rules | markdown }}
+                </div>
+              </section>
+            {% endif %}
+
+            {% if o.secure.size > 0 %}
+              <section class="report-ov-sec">
+                <h3>Keeping it secure</h3>
+                {% if o.secure_intro %}<p class="prose-width mb-0">{{ o.secure_intro }}</p>{% endif %}
+                <ul class="report-uses">{% for u in o.secure %}<li><b>{{ u.label }}</b> {{ u.text }}</li>{% endfor %}</ul>
+              </section>
+            {% endif %}
+
+            {% if o.standards %}
+              <section class="report-ov-sec">
+                <h3>Standards to ask about</h3>
+                <p class="prose-width">{{ o.standards }}</p>
+              </section>
+            {% endif %}
+
+            {% if o.coming.size > 0 %}
+              <section class="report-ov-sec">
+                <h3>What to look forward to</h3>
+                {% if o.coming_intro %}<p class="prose-width mb-0">{{ o.coming_intro }}</p>{% endif %}
+                <ul class="report-uses">{% for u in o.coming %}<li><b>{{ u.label }}</b> {{ u.text }}</li>{% endfor %}</ul>
+              </section>
+            {% endif %}
+
+            {% if o.research or ms %}
+              <section class="report-ov-sec">
+                <h3>How we researched this</h3>
+                <p class="prose-width">
+                  {{ o.research }}
+                  {% if ms %}We found {{ ms.count }} products{% if ms.makers > 0 %} from {{ ms.makers }} manufacturers{% endif %}.{% endif %}
+                  {{ o.criteria }}
+                </p>
+                {% if ms %}
+                  <p class="prose-width">
+                    Figures that come from vendors are labeled {{ ev_claimed }} and have not been verified.
+                    {% if ms.tested > 0 %}{{ ms.tested }} of the {{ ms.count }} products went on to hands-on testing.{% endif %}
+                  </p>
+                  <p class="mb-0"><a class="btn btn-sm btn-outline-primary" href="#market" data-market-show="">See all {{ ms.count }} products</a></p>
+                {% endif %}
+              </section>
+            {% endif %}
+
+            <div class="report-ov-source">
+              {% if o.source %}{{ o.source | markdown }}{% endif %}
+              <p>This is background on the technology, not test results.</p>
             </div>
           </div>
+          {% if overview_text != "" %}<div class="prose mt-5">{{ content }}</div>{% endif %}
         {% else %}
           <div class="prose">{{ content }}</div>
         {% endif %}

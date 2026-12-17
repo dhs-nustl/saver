@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unmanned Ground Vehicles | SAVER sample project page</title>
+<meta name="description" content="Sample SAVER project page for unmanned ground vehicles, built from published SAVER reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#24407f; --navy-dark:#1a2f5e; --navy-ink:#13234a;
+  --ink:#1b1f27; --muted:#555d6b; --faint:#8a919c;
+  --line:#dfe3ea; --bg:#ffffff; --bg-soft:#f4f6f9; --bg-tint:#eef2f9;
+  --tested:#24407f; --corr:#0f6e6e; --claimed:#6b7280;
+  --warn-bg:#fff7e6; --warn-line:#e8c77a; --warn-ink:#6b4a00;
+  --note:#7a3fb0; --note-bg:#f5effb;
+  --s1:#e6ecf6; --s2:#c3d0e8; --s3:#8ea6d2; --s4:#4d6eb0; --s5:#24407f;
+  --r:10px;
+  --font:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+a:hover{color:var(--navy-dark)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{line-height:1.2;margin:0}
+p{margin:0 0 12px}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+
+/* sample banner */
+.sample{background:#fff3c4;border-bottom:1px solid #e8d48a;font-size:14px;color:#4a3b00}
+.sample .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.sample strong{font-weight:700}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;user-select:none;background:#fff;border:1px solid #d9c46e;border-radius:999px;padding:4px 12px 4px 6px;color:#4a3b00;font-size:14px}
+.switch .knob{width:30px;height:18px;border-radius:999px;background:#cfc39a;position:relative;transition:background .15s}
+.switch .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-pressed="true"] .knob{background:var(--note)}
+.switch[aria-pressed="true"] .knob::after{left:14px}
+
+/* site header */
+.site{background:var(--navy);color:#fff}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;color:#fff;text-decoration:none}
+.brand b{font-size:24px;font-weight:800;letter-spacing:.06em}
+.brand span{font-size:13px;opacity:.85;max-width:300px;line-height:1.3}
+.site nav{display:flex;gap:20px;font-size:15px}
+.site nav a{color:#fff;text-decoration:none;opacity:.9}
+.site nav a:hover{opacity:1;text-decoration:underline;color:#fff}
+.stripe{height:6px;background:repeating-linear-gradient(-45deg,var(--navy) 0 10px,#fff 10px 16px);border-bottom:1px solid var(--line)}
+
+/* hero */
+.crumbs{font-size:14px;color:var(--muted);padding:18px 0 6px}
+.crumbs a{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start;padding:8px 0 28px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.hero h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.01em;margin-bottom:14px;color:var(--navy-ink)}
+.dek{font-size:18px;color:#2f3642;margin-bottom:18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.facts li{font-size:13px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:#333b48}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.quick button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,box-shadow .15s}
+.quick button:hover{border-color:var(--navy);box-shadow:0 2px 8px rgba(36,64,127,.12)}
+.quick button:focus-visible{outline:3px solid #f2a900}
+.quick .q-name{font-size:13px;color:var(--muted);line-height:1.25}
+.quick .q-score{margin-top:auto;font-size:26px;font-weight:800;color:var(--navy)}
+.quick .q-score small{font-size:13px;font-weight:600;color:var(--faint)}
+.video{border-radius:var(--r);overflow:hidden;background:#0d1730;aspect-ratio:16/9;position:relative}
+.video video{width:100%;height:100%;display:block;object-fit:cover;background:#0d1730}
+.vcap{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* plan notes */
+.pnote{display:none;margin:8px 0 12px;background:var(--note-bg);border-left:4px solid var(--note);color:#3e1f5c;font-size:13.5px;padding:8px 12px;border-radius:0 8px 8px 0}
+.pnote b{color:var(--note)}
+body.notes .pnote{display:block}
+
+/* tabs */
+.tabbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:none;padding:14px 16px 12px;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+.tab .count{font-size:12px;font-weight:700;background:var(--bg-soft);border-radius:999px;padding:1px 7px;margin-left:6px;color:var(--muted)}
+.panel{padding:28px 0 56px}
+.panel[hidden]{display:none}
+.panel h2{font-size:26px;font-weight:800;color:var(--navy-ink);margin-bottom:8px}
+.lede{color:#333b48;max-width:48em;margin-bottom:18px}
+
+/* evidence key */
+.keyrow{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;padding:12px 16px;background:var(--bg-soft);border-radius:var(--r);font-size:14px;margin-bottom:22px;color:#333b48}
+.keyrow .k{display:flex;gap:8px;align-items:center}
+.ev{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:2px 7px;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.ev.t{background:var(--tested);color:#fff}
+.ev.c{background:#fff;color:var(--corr);border:1px solid var(--corr)}
+.ev.cl{background:#fff;color:var(--claimed);border:1px solid #b5bac3}
+.ev.ph{background:#fff;color:#8a5a00;border:1px dashed #c99a3a}
+
+/* scale */
+.scale{display:flex;gap:4px;margin:4px 0 22px;flex-wrap:wrap}
+.scale div{flex:1;min-width:110px;font-size:12.5px;padding:6px 8px;border-radius:6px;line-height:1.3}
+.scale b{display:block;font-size:15px}
+
+/* product rating cards */
+.cards{display:flex;flex-direction:column;gap:16px}
+.card{display:grid;grid-template-columns:150px 1fr 1.1fr;gap:24px;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.card img{width:150px;height:150px;object-fit:cover;border-radius:10px;background:var(--bg-soft)}
+.card h3{font-size:20px;font-weight:700;margin-bottom:2px}
+.card .maker{font-size:14px;color:var(--muted);margin-bottom:12px}
+.overall{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ring{--v:0;width:76px;height:76px;border-radius:50%;background:conic-gradient(var(--navy) calc(var(--v)*1%),#e3e8f1 0);display:grid;place-items:center;flex:none}
+.ring span{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--navy)}
+.overall .lbl{font-size:13px;color:var(--muted);line-height:1.35}
+.overall .lbl b{display:block;color:var(--ink);font-size:15px}
+.cats{display:flex;flex-direction:column;gap:7px}
+.cat{display:grid;grid-template-columns:118px 1fr 74px;gap:10px;align-items:center;font-size:14px}
+.bar{height:10px;border-radius:999px;background:#e8ecf3;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);border-radius:999px}
+.cat .num{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.cat.ns .bar{background:repeating-linear-gradient(-45deg,#eef0f4 0 6px,#f8f9fb 6px 12px)}
+.cat.ns .num{font-weight:600;color:var(--faint);font-size:12px}
+.nsnote{font-size:12.5px;color:var(--muted);margin-top:6px}
+.tw h4{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.tw ul{margin:0 0 12px;padding-left:18px;font-size:14.5px}
+.tw li{margin-bottom:3px}
+.linkbtn{appearance:none;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;font-size:14px;border-radius:8px;padding:7px 14px;cursor:pointer}
+.linkbtn:hover{background:var(--bg-tint)}
+.price{font-size:13.5px;color:#333b48;margin-top:10px}
+
+/* scorecard */
+details.sc{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:#fff}
+details.sc summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.sc summary::-webkit-details-marker{display:none}
+details.sc summary::after{content:"+";font-size:22px;color:var(--navy);font-weight:600}
+details.sc[open] summary::after{content:"\2212"}
+.scbody{padding:0 20px 20px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:#fff}
+.grid td.sv{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;width:110px;border:2px solid #fff;border-radius:4px}
+.grid tr.grp td{background:var(--bg-soft);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.wt{font-size:12px;color:var(--muted);white-space:nowrap}
+.dots{letter-spacing:1px;color:var(--navy)}
+.legend{display:flex;gap:0;margin-top:12px;font-size:12px;max-width:560px}
+.legend div{flex:1;padding:5px 6px;text-align:center}
+
+/* write-ups */
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.pick button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer;color:#333b48}
+.pick button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.wu{display:none}
+.wu.on{display:block}
+.wuhead{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-bottom:24px;align-items:start}
+.wuhead img{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.wuhead h3{font-size:26px;font-weight:800;color:var(--navy-ink);margin-bottom:4px}
+.summary{font-size:17px;color:#2f3642;margin:10px 0 14px}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.hl div{background:var(--bg-soft);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.hl b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:32px}
+.finding h4{font-size:17px;font-weight:700;color:var(--navy);margin:18px 0 6px;display:flex;align-items:center;gap:10px}
+.finding h4:first-child{margin-top:0}
+.finding h4 .sc{font-size:13px;background:var(--bg-tint);color:var(--navy);border-radius:6px;padding:1px 8px}
+.finding ul{margin:0;padding-left:18px}
+.finding li{margin-bottom:6px;font-size:15px}
+.quote{border:1.5px dashed #c99a3a;background:#fffbf2;border-radius:10px;padding:14px 16px;margin:20px 0 0}
+.quote p{font-size:16px;font-style:normal;color:#6b5a35;margin:6px 0 4px}
+.quote small{font-size:12.5px;color:#8a6d2f}
+.spec{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.spec h4{font-size:15px;padding:12px 14px;margin:0;background:var(--bg-soft);border-bottom:1px solid var(--line)}
+.spec table td{font-size:14px;padding:8px 14px}
+.spec table td:first-child{color:var(--muted);width:42%}
+.spec table tr:last-child td{border-bottom:0}
+.ladder{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ladder h4{font-size:15px;margin-bottom:10px}
+.rung{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:14px;margin-bottom:8px}
+
+/* how tested */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-bottom:34px}
+.toplist{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:0;margin:10px 0 0;list-style:none}
+.toplist li{font-size:15px;padding:8px 10px;background:var(--bg-tint);border-radius:8px;font-weight:600;color:var(--navy-ink)}
+.catrank{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.catrank div{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
+.catrank div span{color:var(--muted);font-size:13.5px;text-align:right}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0 30px}
+.scen article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.scen img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.scen div{padding:12px 14px}
+.scen h4{font-size:16px;margin-bottom:4px}
+.scen p{font-size:14px;color:#333b48;margin:0}
+.req{columns:2;column-gap:28px;padding-left:18px;margin:8px 0 26px}
+.req li{margin-bottom:6px;break-inside:avoid;font-size:15px}
+.evals{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 26px}
+.evals span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#fff}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.dl a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:14.5px}
+.dl a:hover{border-color:var(--navy)}
+.dl a small{display:block;color:var(--muted);font-size:12.5px}
+h3.sub{font-size:19px;font-weight:700;color:var(--navy-ink);margin:0 0 4px}
+
+/* market */
+.warnbox{display:flex;gap:12px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:15px}
+.warnbox b{display:block;font-size:16px;margin-bottom:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filters span{font-size:14px;color:var(--muted);margin-right:4px}
+.filters button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;color:#333b48}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mt{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.mt table{min-width:780px}
+.mt th{position:sticky;top:0;background:var(--bg-soft)}
+.mt td{font-size:14px}
+.mt td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt tr.tested td{background:#f3f6fc}
+.mt .yes{color:var(--ink)}
+.mt .no{color:var(--faint)}
+.mt .prod b{font-weight:600}
+.mt .prod small{display:block;color:var(--muted);font-size:12.5px}
+.foot-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* overview */
+.ov{max-width:1040px}
+.ov p{font-size:16.5px;color:#2a303b;line-height:1.6}
+.ov h3.sub{font-size:21px;margin:0 0 8px}
+.ov .prose{max-width:44em}
+.ovtop{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:start;margin-bottom:36px}
+.ovtop .first{font-size:18px;color:#1f2530}
+.take{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:0 0 12px 12px;padding:16px 18px;background:#fff}
+.take h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.take dt{font-weight:700;font-size:15px;color:var(--navy-ink);margin-top:12px}
+.take dt:first-of-type{margin-top:0}
+.take dd{margin:2px 0 0;font-size:14.5px;color:#333b48;line-height:1.5}
+.take dl{margin:0}
+.ovsec{margin-bottom:38px}
+.uses{margin:10px 0 0;padding-left:20px;max-width:44em}
+.uses li{margin-bottom:7px;font-size:16px;color:#2a303b}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;display:flex;flex-direction:column}
+.tcard h4{font-size:18px;color:var(--navy-ink);margin-bottom:6px}
+.tcard p{font-size:15.5px;margin:0 0 8px}
+.tcard p b{color:var(--navy-ink)}
+.tcard .rev{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto 1fr;gap:4px 22px}
+.tcard .rev dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tcard .rev dd{margin:0;font-size:14.5px;color:#2a303b;font-variant-numeric:tabular-nums}
+.revfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.revfoot.none{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.revfoot .linkbtn{font-size:13.5px;padding:4px 12px;margin-left:auto;white-space:nowrap}
+.look{margin:12px 0 0}
+.look>div{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.look>div:last-child{border-bottom:1px solid var(--line)}
+.look dt{font-weight:700;font-size:16px;color:var(--navy-ink)}
+.look dd{margin:0;font-size:16px;color:#2a303b;line-height:1.6;max-width:40em}
+.fyi{background:var(--bg-tint);border-left:4px solid var(--navy);border-radius:0 12px 12px 0;padding:16px 20px;max-width:50em}
+.fyi .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:4px}
+.fyi h3{font-size:19px;color:var(--navy-ink);margin-bottom:6px}
+.fyi p{font-size:15.5px;margin:0}
+.ovsrc{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;max-width:50em}
+@media (max-width:900px){.ovtop,.tgrid{grid-template-columns:1fr}.ovtop{gap:22px}}
+@media (max-width:640px){.ovtop .first{font-size:17px}.look>div{grid-template-columns:1fr}.tcard .rev{grid-template-columns:1fr 1fr}.tcard .rev div:last-child{grid-column:1 / -1}}
+
+/* footer */
+footer{background:var(--navy-ink);color:#cfd6e6;font-size:13.5px;padding:28px 0}
+footer a{color:#fff}
+footer p{margin-bottom:8px;max-width:60em}
+
+/* responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .card{grid-template-columns:110px 1fr}
+  .card img{width:110px;height:110px}
+  .card .tw{grid-column:1 / -1}
+  .wuhead,.cols,.fg{grid-template-columns:1fr}
+  .scen{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .brand span{display:none}
+  .site nav{gap:14px;font-size:14px}
+  .card{grid-template-columns:1fr;padding:16px}
+  .card img{width:100%;height:180px}
+  .cat{grid-template-columns:104px 1fr 70px}
+  .quick .q-score{font-size:22px}
+  .req{columns:1}
+  .toplist{grid-template-columns:1fr}
+  .hl{grid-template-columns:1fr}
+  .tabs{flex-wrap:wrap;gap:0}
+  .tab{padding:10px 10px 8px;font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="sample" role="note">
+  <div class="wrap">
+    <div><strong>Sample page for internal discussion.</strong> Not an official DHS page. Content comes from published SAVER unmanned ground vehicle reports.</div>
+    <button class="switch" id="notesToggle" aria-pressed="false" type="button"><span class="knob" aria-hidden="true"></span>Show revamp plan notes</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#" onclick="return false"><b>SAVER</b><span>System Assessment and Validation for Emergency Responders</span></a>
+    <nav aria-label="Site"><a href="#" onclick="return false">Technologies</a><a href="#" onclick="return false">How we test</a><a href="#" onclick="return false">About</a></nav>
+  </div>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+
+<main>
+  <div class="wrap">
+    <div class="crumbs"><a href="#" onclick="return false">Technologies</a> / <a href="#" onclick="return false">Robotics</a> / Unmanned ground vehicles</div>
+
+    <div class="pnote"><b>Plan part 1, web content instead of PDF reports.</b> Everything on this page lives on the page itself. Today the same findings sit in four PDFs on the <a href="https://www.dhs.gov/science-and-technology/saver/unmanned-ground-vehicles" target="_blank" rel="noopener">current SAVER UGV page</a>.</div>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Hands-on assessment</div>
+        <h1>Unmanned ground vehicles for emergency response</h1>
+        <p class="dek">Seven responders drove three robots through a victim search, a hazmat spill and a rubble pile. Here is how each one performed, and where each one fell short.</p>
+        <ul class="facts">
+          <li>Tested August 18 to 21, 2025</li>
+          <li>Edison, New Jersey</li>
+          <li>Published July 2026</li>
+          <li>FEMA AEL 03OE-07-ROBT</li>
+        </ul>
+        <div class="pnote"><b>Overall score beside category scores.</b> Readers see the bottom line first, then click through to the details.</div>
+        <div class="quick" aria-label="Overall scores at a glance">
+          <button type="button" data-goto="packbot"><span class="q-name">Teledyne FLIR PackBot 525</span><span class="q-score">4.0 <small>/ 5</small></span></button>
+          <button type="button" data-goto="spot"><span class="q-name">Boston Dynamics Spot</span><span class="q-score">3.7 <small>/ 5</small></span></button>
+          <button type="button" data-goto="vision60"><span class="q-name">Ghost Robotics Vision 60</span><span class="q-score">3.0 <small>/ 5</small></span></button>
+        </div>
+      </div>
+      <div>
+        <div class="pnote"><b>Lead video.</b> The existing assessment video, played in place instead of on a separate media page.</div>
+        <div class="video">
+          <video controls preload="none" poster="assets/evaluator.jpg" playsinline>
+            <source src="https://www.dhs.gov/medialibrary-assets/assets/videos/13ac0165-1f22-4977-b5f4-7813f7f3bb66/26_0602_st_multifunctional_unmanned_ground_vehicles_for_emergency_response_assessment_report.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="vcap">Watch the 9 minute assessment summary. Also on the <a href="https://www.dhs.gov/medialibrary/assets/video/67982" target="_blank" rel="noopener">DHS Media Library</a>.</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tabbar">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Project sections">
+        <button class="tab" role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true">Overview</button>
+        <button class="tab" role="tab" id="t-products" aria-controls="p-products" aria-selected="false" tabindex="-1">What we tested</button>
+        <button class="tab" role="tab" id="t-ratings" aria-controls="p-ratings" aria-selected="false" tabindex="-1">Assessment scores</button>
+        <button class="tab" role="tab" id="t-method" aria-controls="p-method" aria-selected="false" tabindex="-1">How we tested</button>
+        <button class="tab" role="tab" id="t-market" aria-controls="p-market" aria-selected="false" tabindex="-1">Other products<span class="count">22</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- OVERVIEW (templated: filled from the overview object in the script) -->
+    <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <h2>Overview</h2>
+      <div class="pnote"><b>Standard overview template.</b> Written like a consumer buying guide: short paragraphs, plain reasons and real numbers. Every project page uses the same sections in the same order: a lead, a quick take, who this is for, types, what to look for, grant rules, security, standards, what to look forward to, and how we researched it. Future projects write this straight onto the page, with no separate market survey report. This page was condensed from sections 1 and 2 of the existing UGV market survey.</div>
+      <div id="ov" class="ov"></div>
+    </section>
+
+    <!-- WHAT WE TESTED -->
+    <section class="panel" id="p-products" role="tabpanel" aria-labelledby="t-products" hidden>
+      <h2>What we tested</h2>
+      <p class="lede">What each robot is, what evaluators found when they used it, and what to weigh before buying.</p>
+      <div class="pick" role="group" aria-label="Choose a product" id="pick"></div>
+      <div id="writeups"></div>
+    </section>
+
+    <!-- ASSESSMENT SCORES -->
+    <section class="panel" id="p-ratings" role="tabpanel" aria-labelledby="t-ratings" hidden>
+      <h2>Assessment scores</h2>
+      <p class="lede">Responders scored each robot on 20 criteria that a responder focus group chose and weighted. Scores run from 1 to 5. Products are listed by overall score. Each has real tradeoffs, so compare the criteria that matter for your missions.</p>
+
+      <div class="scale" aria-label="What the scores mean">
+        <div style="background:var(--s1)"><b>1</b>Met none of their expectations</div>
+        <div style="background:var(--s2)"><b>2</b>Met some</div>
+        <div style="background:var(--s3);color:#0e1a38"><b>3</b>Met most</div>
+        <div style="background:var(--s4);color:#fff"><b>4</b>Met all</div>
+        <div style="background:var(--s5);color:#fff"><b>5</b>Exceeded all</div>
+      </div>
+
+      <div class="pnote"><b>Evidence labels from the research method.</b> Every fact on the page carries one of three labels, so readers can tell what SAVER saw from what a vendor says.</div>
+      <div class="keyrow" aria-label="Evidence labels">
+        <div class="k"><span class="ev t">Tested</span> SAVER evaluators observed it</div>
+        <div class="k"><span class="ev c">Corroborated</span> An independent source backs it</div>
+        <div class="k"><span class="ev cl">Claimed</span> The manufacturer says so</div>
+      </div>
+
+      <div class="cards" id="cards"></div>
+
+      <details class="sc" id="scorecard">
+        <summary>See all 20 criteria, side by side</summary>
+        <div class="scbody">
+          <p style="font-size:14px;color:var(--muted)">Darker blue means a higher score, matching the SAVER scorecard. Weight shows how much the focus group said each criterion matters, from 1 (minor) to 5 (would not buy without it). <span class="ev t">Tested</span></p>
+          <table class="grid" id="gridTable">
+            <thead><tr><th>Criterion</th><th>Weight</th><th style="text-align:center">PackBot 525</th><th style="text-align:center">Spot</th><th style="text-align:center">Vision 60</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- HOW WE TESTED -->
+    <section class="panel" id="p-method" role="tabpanel" aria-labelledby="t-method" hidden>
+      <h2>How we tested</h2>
+      <div class="pnote"><b>Short focus-group lead-in.</b> The technology background lives on the Overview tab, so this tab stays focused on the test. Future focus groups would run online over about a week.</div>
+
+      <div class="fg">
+        <div>
+          <h3 class="sub">What responders told us matters</h3>
+          <p>In December 2024, nine responders who use ground robots (five from law enforcement and four from the fire service, across nine states) met at NUSTL in New York City. They chose the criteria, the test scenarios and the kind of robots worth testing.</p>
+          <p style="margin-bottom:4px">They named seven criteria as must-haves, meaning they would not buy a robot that falls short on any of them:</p>
+          <ul class="toplist">
+            <li>Arm reach</li><li>Arm strength</li><li>Autonomous functions</li><li>Command and control link</li><li>Latency (control and video lag)</li><li>Maneuverability</li><li>Operating range</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">How the five SAVER categories applied</h3>
+          <div class="catrank">
+            <div><b>Capability</b><span>Most important. 15 criteria.</span></div>
+            <div><b>Usability</b><span>Second. 3 criteria tested.</span></div>
+            <div><b>Deployability</b><span>Third. 2 criteria.</span></div>
+            <div><b>Affordability</b><span>No testable criteria. Prices shown instead.</span></div>
+            <div><b>Maintainability</b><span>No testable criteria. Listed as specifications.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">Which robots qualified</h3>
+      <p style="margin:0">From the market survey and the focus group's picks, the test team set these requirements, then chose three robots.</p>
+      <ul class="req">
+        <li>Medium size, legged or tracked</li>
+        <li>Two people or fewer to deploy</li>
+        <li>Complies with Section 889 of the FY2019 National Defense Authorization Act (no banned telecom or video equipment)</li>
+        <li>Climbs stairs, including switchback stairs</li>
+        <li>Has a manipulator arm for doors and objects</li>
+        <li>Accepts sensors such as thermal and chemical, biological, radiological and nuclear detectors</li>
+        <li>Rechargeable, swappable battery packs</li>
+      </ul>
+
+      <h3 class="sub">The test</h3>
+      <p>Four days at the U.S. Environmental Protection Agency Region 2 Laboratory in Edison, New Jersey. Each evaluator had a vendor-led practice session, a timed setup, three scenarios, then a scored debrief. Evaluators could review and adjust their scores at the end.</p>
+      <div class="scen">
+        <article><img src="assets/spot-door.jpg" alt="A legged robot reaching toward a door inside an office building" loading="lazy"><div><h4>Victim search in an office building</h4><p>Climb a switchback staircase, weave through cubicles, open a door by its knob, read signs and talk with a mock victim.</p></div></article>
+        <article><img src="assets/packbot.jpg" alt="A tracked robot with its arm extended in a staged room" loading="lazy"><div><h4>Hazmat spill in a warehouse</h4><p>Find a simulated chemical spill out of sight of the operator, read hazard labels in light and dark, and lift odd objects over a barrier.</p></div></article>
+        <article><img src="assets/vision60.jpg" alt="A legged robot with a manipulator arm in front of seated evaluators" loading="lazy"><div><h4>Building collapse search</h4><p>Cross a rubble pile, find a warm manikin with an infrared camera, carry a 10 pound bag, and hold the link at 250 and 500 feet.</p></div></article>
+      </div>
+
+      <h3 class="sub">Who evaluated</h3>
+      <div class="evals">
+        <span>Law enforcement, California</span><span>Law enforcement, Nevada</span><span>Military, New Jersey</span><span>Fire service, New York</span><span>DHS component, Texas</span><span>Fire service, Washington</span>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:-14px">Seven evaluators took part. The published report lists six backgrounds.</p>
+
+      <h3 class="sub">Original reports</h3>
+      <div class="dl">
+        <a href="https://www.dhs.gov/sites/default/files/2026-07/26_0715_st_mugvasr.pdf" target="_blank" rel="noopener">Assessment Report<small>PDF, July 2026</small></a>
+        <a href="https://www.dhs.gov/sites/default/files/2025-05/25_0507_st_ugvfgr_0.pdf" target="_blank" rel="noopener">Focus Group Report<small>PDF, May 2025</small></a>
+        <a href="https://www.dhs.gov/sites/default/files/2025-05/25_0520_st_mugvmsr.pdf" target="_blank" rel="noopener">Market Survey Report<small>PDF, May 2025</small></a>
+      </div>
+    </section>
+
+    <!-- MARKET -->
+    <section class="panel" id="p-market" role="tabpanel" aria-labelledby="t-market" hidden>
+      <h2>Other products on the market</h2>
+      <div class="pnote"><b>Optional short market table.</b> Kept because responders use market research to justify purchases. In future projects this table is the market research itself, kept on the page instead of in a separate report. Labeled vendor-claimed and untested.</div>
+      <div class="warnbox" role="note">
+        <span class="ev cl" style="align-self:flex-start;margin-top:2px">Claimed</span>
+        <div><b>Vendor-claimed and untested</b>These figures come from manufacturers and vendor websites, gathered for the May 2025 market survey. SAVER has not verified them. Only the three rows marked Tested were assessed hands-on.</div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by drive type" id="filters">
+        <span>Drive type:</span>
+        <button type="button" aria-pressed="true" data-f="all">All</button>
+        <button type="button" aria-pressed="false" data-f="Tracked">Tracked</button>
+        <button type="button" aria-pressed="false" data-f="Wheeled">Wheeled</button>
+        <button type="button" aria-pressed="false" data-f="Legged">Legged</button>
+        <button type="button" aria-pressed="false" data-f="Throwable">Throwable</button>
+      </div>
+      <div class="mt">
+        <table id="marketTable">
+          <thead><tr><th>Product</th><th>Drive</th><th>Weight (lb)</th><th>Battery (hr)</th><th>Arm or payload handling</th><th>Hazmat sensors</th><th>Autonomy</th><th>List price</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="foot-note">List prices are base prices from the market survey. They differ from the as-tested prices under What we tested, which include the sensors used in the assessment. Weights can also differ by configuration.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:#fff">About this sample.</b> Built for discussion with DHS Office of Public Affairs, DHS Web Communications and NUSTL staff. All scores, findings and specifications come from the published SAVER <a href="https://www.dhs.gov/sites/default/files/2026-07/26_0715_st_mugvasr.pdf" target="_blank" rel="noopener">assessment</a>, <a href="https://www.dhs.gov/sites/default/files/2025-05/25_0507_st_ugvfgr_0.pdf" target="_blank" rel="noopener">focus group</a> and <a href="https://www.dhs.gov/sites/default/files/2025-05/25_0520_st_mugvmsr.pdf" target="_blank" rel="noopener">market survey</a> reports. Evaluator findings are summarized from the report. Quote boxes are placeholders. Photos are still frames from the <a href="https://www.dhs.gov/medialibrary/assets/video/67982" target="_blank" rel="noopener">DHS assessment video</a>.</p>
+    <p>Reference to any commercial product does not imply endorsement or recommendation by the U.S. government. SAVER is managed by the DHS Science and Technology Directorate's National Urban Security Technology Laboratory.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS = 'Not scored';
+  var products = [
+    {
+      id:'packbot', name:'PackBot 525', maker:'Teledyne FLIR', img:'assets/p-packbot.jpg', hero:'assets/packbot-floor.jpg',
+      heroAlt:'Tracked PackBot robot driving across a warehouse floor',
+      overall:4.0, cap:4.0, use:3.9, dep:3.9, price:'$296,400', base:'$183,500',
+      type:'Tracked robot, about 75 lb',
+      summary:'A tracked robot with a very capable arm and the sharpest camera of the three. Evaluators found it easy to learn. Its main gaps were autonomous functions and some control lag.',
+      strengths:['Precise, highly rated arm (4.7)','Sharpest camera image (4.7)','Fast and easy to adjust speed (4.6)','Long battery life, hot-swappable'],
+      tradeoffs:['Few autonomous functions (2.9)','Some control and video lag (3.1)','Two-way audio failed while moving'],
+      best:'Arm articulation, camera visual acuity, speed', worst:'Autonomous functions, latency',
+      findings:{
+        cap:[
+          'Evaluators handled fine tasks such as opening zippers and drawers and stacking cups. The gripper pivot and pressure indicator helped.',
+          'Two evaluators thought the arm camera and joint layout could limit work in tight spaces. The robot tended to tip forward with the arm fully extended.',
+          'The pan-tilt-zoom camera exceeded expectations for zoom, low-light adjustment and clarity. Some wanted a rear or wider-angle camera.',
+          'It tipped over on the rubble pile but righted itself with its arm. Top speed of about 8 mph was easy to adjust.',
+          'Preset arm "poses" helped some evaluators. Two did not count them as true autonomy and scored this low.',
+          'Two-way audio with the mock victim was clear when the robot stood still but not while it moved.'
+        ],
+        use:[
+          'Intuitive and easy to learn, with a familiar gaming-style controller and touch-screen tablet.',
+          'One evaluator noted many menus. Others asked for better warning indicators and a larger screen.',
+          'Some evaluators saw lag in controls or in the camera feed.'
+        ],
+        dep:[
+          'Ready to run in a little over two minutes. One person can deploy it.',
+          'Battery swaps were quick but needed a hand tool. The carrying case is very large and may not be used in the field.'
+        ]
+      },
+      specs:[
+        ['Weight as tested','75 lb','cl'],['Battery life','Up to 8 hr with four batteries','cl'],['Arm lift','44 lb','cl'],
+        ['Radio range','About 0.6 mile (1 km), line of sight','cl'],['Radio','Persistent Systems MPU5','cl'],['Autonomy','Preset and configurable poses','cl'],
+        ['Setup time','A little over 2 minutes','t'],['Price','$183,500 base, $296,400 as tested','cl']
+      ],
+      ladder:{claim:'Battery lasts up to 8 hours with four batteries.', test:'Most evaluators said battery performance exceeded expectations. Two wanted swaps that did not need a tool.'}
+    },
+    {
+      id:'spot', name:'Spot', maker:'Boston Dynamics', img:'assets/p-spot.jpg', hero:'assets/spot.jpg',
+      heroAlt:'Legged Spot robot climbing an outdoor staircase',
+      overall:3.7, cap:3.7, use:3.6, dep:3.8, price:'$325,000', base:'$135,000',
+      type:'Four-legged robot, about 100 lb as tested',
+      summary:'A nimble four-legged robot that climbed stairs smoothly and was easy to pick up. Evaluators liked its controller and camera views. Short battery runtime and unreliable two-way audio held it back.',
+      strengths:['Smooth stair climbing and rough terrain','Highly rated controller (4.4)','Wide camera view (4.1)','Works with any compatible Android tablet'],
+      tradeoffs:['Weakest two-way audio (2.3)','Shortest battery life, not hot-swappable (2.9)','Arm camera blocked when holding objects'],
+      best:'Speed, controller, camera field of view', worst:'Two-way communications, battery',
+      findings:{
+        cap:[
+          'The arm was flexible and precise, and preset motions sped up control. Fine control was hard on delicate tasks, and the gripper was not intuitive.',
+          'The arm camera view was blocked when the arm held an object. Lifting a 10 pound bag made the robot unstable.',
+          'Cameras gave clear, stable, color-accurate images. Several evaluators saw pixelation in low light.',
+          'Maneuverability was its highest rated criterion. It handled stairs, rubble and tight spaces. At about 3 mph, some wanted a faster sprint mode.',
+          'Obstacle avoidance and stair climbing worked well. Autonomous door opening in low light was unreliable, and self-righting results were mixed.',
+          'The control and video link held up to about 500 feet.',
+          'Two-way audio was inconsistent and sometimes worked one way only. The tablet microphone placement was awkward.'
+        ],
+        use:[
+          'Most evaluators learned it quickly and operated it confidently after a short lesson.',
+          'Some important controls were buried in submenus. The screen was too dim in direct sunlight.',
+          'Four evaluators noticed intermittent lag, more so near concrete structures.'
+        ],
+        dep:[
+          'Quick to power on and set up. A few evaluators had to repeat tablet pairing.',
+          'Compact and well balanced. One person can deploy it, but evaluators preferred two for safety.'
+        ]
+      },
+      specs:[
+        ['Weight as tested','100 lb','cl'],['Battery life','Up to 90 minutes per charge','cl'],['Arm lift','15 lb','cl'],
+        ['Radio range','About 0.9 mile (1.5 km), line of sight','cl'],['Radio','Persistent Systems MPU5 or Wi-Fi','cl'],['Autonomy','Preset and configurable functions','cl'],
+        ['Battery runtime in use','Often fell short of 90 minutes','t'],['Price','$135,000 base, $325,000 as tested','cl']
+      ],
+      ladder:{claim:'Battery runs up to 90 minutes per charge.', test:'Every evaluator said runtime often fell short of 90 minutes during the scenarios.'}
+    },
+    {
+      id:'vision60', name:'Vision 60', maker:'Ghost Robotics', img:'assets/p-vision60.jpg', hero:'assets/vision60-close.jpg',
+      heroAlt:'Close view of the Vision 60 legged robot and its camera',
+      overall:3.0, cap:3.0, use:2.4, dep:3.5, price:'$293,000 to $306,000', base:'$150,000',
+      type:'Four-legged robot, about 130 lb',
+      summary:'A rugged four-legged robot with the cleanest radio performance and the clearest two-way audio. Evaluators struggled with its software, arm control and autonomous modes.',
+      strengths:['No radio interference with other robots (4.0)','Good operating range (3.9)','Loud, clear two-way audio (3.9)','Quick to power up'],
+      tradeoffs:['Hard-to-use interface (2.0)','Underdeveloped autonomy (1.5)','Arm blocked the camera view (2.4)','Noticeable lag (2.4)'],
+      best:'Radio interoperability, operating range, two-way communications', worst:'User interface, autonomous functions, camera field of view, latency',
+      findings:{
+        cap:[
+          'The only robot that met all expectations for working near other robots without radio interference. One evaluator praised its compatibility with many radios.',
+          'Two-way audio was clear and loud, indoors and out.',
+          'Arm control needed too much mode switching, and self-balancing threw off gripper position. The arm could not reach the ground while standing, and in one case the robot pushed itself over opening a door.',
+          'At its rated 10 pound arm limit, some evaluators saw motors overheat and weak grip.',
+          'Camera image quality was excellent, but the arm blocked the view at times. Arm and gripper cameras sometimes needed a full system reset.',
+          'It reached places tracked robots could not, but tipped on stairs and uneven ground. Top speed of about 7 mph impressed evaluators, though it drifted at high speed.',
+          'Sentry mode worked. Other autonomous modes, including stair climbing, were inconsistent.'
+        ],
+        use:[
+          'Evaluators expected a steep learning curve. Routine actions took many steps across tabs and menus.',
+          'The display was small and split, which cut visibility. One evaluator said the software problems would keep them from choosing it for field use.',
+          'Most saw lag, especially when driving and using the arm at once. Once, the robot kept moving after the video froze.'
+        ],
+        dep:[
+          'Booted quickly with no major setup problems.',
+          'Evaluators suggested a leg lock or quick release to make it easier to carry when powered off.'
+        ]
+      },
+      specs:[
+        ['Weight as tested','130 lb','cl'],['Battery life','About 3 hours, hot-swappable','cl'],['Arm lift','10 lb','cl'],
+        ['Radio range','About 0.6 mile (1 km), line of sight','cl'],['Radio','Silvus StreamCaster 4200','cl'],['Autonomy','Patrol','cl'],
+        ['Radio interference near other robots','None observed','t'],['Price','$150,000 base, $293,000 to $306,000 as tested','cl']
+      ],
+      ladder:{claim:'Battery is hot-swappable with about 3 hours of runtime.', test:'Evaluators rated the runtime well, but said the tool-required removal slowed rapid response.'}
+    }
+  ];
+
+  var criteria = [
+    ['Capability'],
+    ['Arm reach',5,3.7,3.3,2.7],['Arm strength',5,4.0,3.3,2.6],['Autonomous functions',5,2.9,3.9,1.5],
+    ['Command and control link',5,4.0,3.9,3.1],['Maneuverability',5,3.9,4.0,2.9],['Operating range',5,4.3,4.0,3.9],
+    ['Arm articulation',4,4.7,3.9,2.9],['Camera field of view',4,3.6,4.1,2.4],['Camera image clarity',4,4.7,3.7,3.6],
+    ['Modularity',4,4.0,4.0,3.0],['Controller',3,4.4,4.4,2.9],['Radio interoperability',3,3.6,3.7,4.0],
+    ['Speed',3,4.6,4.4,3.7],['Two-way audio',3,4.0,2.3,3.9],['Battery',2,4.3,2.9,3.3],
+    ['Usability'],
+    ['Latency (lag)',5,3.1,3.4,2.4],['Ease of use',4,4.4,4.0,2.9],['User interface',4,4.3,3.6,2.0],
+    ['Deployability'],
+    ['Setup',4,4.0,3.9,3.6],['Portability',3,3.7,3.7,3.4]
+  ];
+
+  var market = [
+    ['Dr Robot','Jaguar V4 with Arm','Tracked','90','3',1,0,1,'$29,750'],
+    ['ICOR Technology','CALIBER T5','Tracked','150','2 to 4',1,1,0,'$125,000'],
+    ['ICOR Technology','Mini-CALIBER','Tracked','150','3 to 5',1,1,0,'$50,000'],
+    ['The Machine Lab','MMP-15 Tactical','Tracked','15','2',1,0,0,'$2,950'],
+    ['Peraton Remotec','Andros SR1','Tracked','64','3 to 4',1,0,0,'$79,000 to $125,000'],
+    ['QinetiQ','Dragon Runner 20','Tracked','20 to 25','3 to 4',1,1,0,'$125,000'],
+    ['QinetiQ','SPUR','Tracked','26.4','3',1,1,0,'$140,000 to $170,000'],
+    ['RC Rover','REV9-18 UGV','Tracked','52','2 to 4',1,1,1,'$6,900'],
+    ['Roboteam','MTGR','Tracked','16 to 19','2 to 4',1,1,0,'$150,000'],
+    ['SuperDroid Robots','LT2/LT2-F "Bloodhound"','Tracked','45','8',0,1,0,'$40,800'],
+    ['SuperDroid Robots','LT2-F "Bulldog"','Tracked','85','8',1,1,0,'$58,600'],
+    ['SuperDroid Robots','HD2-S "Doberman"','Tracked','100','8',0,1,0,'$43,000'],
+    ['SuperDroid Robots','HD2-S "Mastiff"','Tracked','110 to 150','8',1,1,0,'$63,900'],
+    ['Teledyne FLIR','PackBot 525','Tracked','58','4 to 8',1,1,0,'$200,000','packbot'],
+    ['Teledyne FLIR','SUGV 325','Tracked','17.9','4 to 8',1,1,0,'$80,000 to $140,000'],
+    ['Transcend Robotics','Vantage MIL UGV','Tracked','40','3',0,1,0,'$120,000'],
+    ['Dr Robot','Jaguar 4x4 Wheel with Arm','Wheeled','73','3',1,0,0,'$18,750'],
+    ['Inert Products','R-Bot','Wheeled','143','2.5',1,-1,0,'$45,000'],
+    ['Boston Dynamics','Spot','Legged','87.5','1.5',1,1,1,'$250,000','spot'],
+    ['Ghost Robotics','Vision 60','Legged','112','3',1,1,1,'$150,000','vision60'],
+    ['ReconRobotics','Throwbot 2','Throwable','1.3','Under 2',0,0,0,'$15,901'],
+    ['Teledyne FLIR','FirstLook','Throwable','6.6','6 to 8',1,1,0,'$62,000 to $120,000']
+  ];
+
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  function shade(v){ if(v>=4.5) return ['var(--s5)','#fff']; if(v>=3.5) return ['var(--s4)','#fff']; if(v>=2.5) return ['var(--s3)','#0e1a38']; if(v>=1.5) return ['var(--s2)','#0e1a38']; return ['var(--s1)','#0e1a38']; }
+  function f1(v){return v.toFixed(1);}
+  function catRow(label,v){
+    if(v===null) return '<div class="cat ns"><span>'+label+'</span><span class="bar" aria-hidden="true"></span><span class="num">'+NS+'</span></div>';
+    return '<div class="cat"><span>'+label+'</span><span class="bar" role="img" aria-label="'+label+' '+f1(v)+' out of 5"><i style="width:'+(v/5*100)+'%"></i></span><span class="num">'+f1(v)+'</span></div>';
+  }
+
+  // rating cards
+  var cards = document.getElementById('cards');
+  cards.innerHTML = products.map(function(p){
+    return '<article class="card" id="card-'+p.id+'">'+
+      '<img src="'+p.img+'" alt="'+esc(p.maker+' '+p.name)+'" loading="lazy">'+
+      '<div><h3>'+p.name+'</h3><div class="maker">'+p.maker+' &middot; '+p.type+'</div>'+
+        '<div class="overall"><div class="ring" style="--v:'+(p.overall/5*100)+'"><span>'+f1(p.overall)+'</span></div>'+
+        '<div class="lbl"><b>Overall score</b>out of 5, weighted by what responders said matters <span class="ev t">Tested</span></div></div>'+
+        '<div class="cats">'+catRow('Capability',p.cap)+catRow('Usability',p.use)+catRow('Deployability',p.dep)+catRow('Affordability',null)+catRow('Maintainability',null)+'</div>'+
+        '<div class="price">Price as tested: <b>'+p.price+'</b> <span class="ev cl">Claimed</span></div>'+
+      '</div>'+
+      '<div class="tw"><h4>Strengths</h4><ul>'+p.strengths.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>'+
+        '<h4>Tradeoffs</h4><ul>'+p.tradeoffs.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>'+
+        '<button class="linkbtn" type="button" data-goto="'+p.id+'">Read the full assessment results</button></div>'+
+    '</article>';
+  }).join('') + '<p class="nsnote">Affordability and maintainability were not scored. The focus group found nothing in those categories that could be tested hands-on, so this page shows price and specifications instead.</p>';
+
+  // criteria grid
+  var tb = document.querySelector('#gridTable tbody');
+  tb.innerHTML = criteria.map(function(r){
+    if(r.length===1) return '<tr class="grp"><td colspan="5">'+r[0]+'</td></tr>';
+    var cells = r.slice(2).map(function(v){var s=shade(v);return '<td class="sv" style="background:'+s[0]+';color:'+s[1]+'">'+f1(v)+'</td>';}).join('');
+    return '<tr><td>'+r[0]+'</td><td class="wt"><span class="dots" aria-hidden="true">'+'&#9679;'.repeat(r[1])+'</span><span style="color:#c5cad3" aria-hidden="true">'+'&#9679;'.repeat(5-r[1])+'</span> <span class="sr">'+r[1]+'</span></td>'+cells+'</tr>';
+  }).join('');
+
+  // write-ups
+  var pick = document.getElementById('pick');
+  pick.innerHTML = products.map(function(p,i){return '<button type="button" aria-pressed="'+(i===0)+'" data-p="'+p.id+'">'+p.maker+' '+p.name+'</button>';}).join('');
+  var wu = document.getElementById('writeups');
+  wu.innerHTML = products.map(function(p,i){
+    function list(a){return '<ul>'+a.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul>';}
+    return '<article class="wu'+(i===0?' on':'')+'" id="wu-'+p.id+'">'+
+      '<div class="wuhead"><img src="'+p.hero+'" alt="'+esc(p.heroAlt)+'" loading="lazy">'+
+        '<div><div class="eyebrow">'+p.maker+'</div><h3>'+p.name+'</h3>'+
+        '<div class="overall" style="margin-top:12px"><div class="ring" style="--v:'+(p.overall/5*100)+'"><span>'+f1(p.overall)+'</span></div><div class="lbl"><b>Overall score</b>Capability '+f1(p.cap)+' &middot; Usability '+f1(p.use)+' &middot; Deployability '+f1(p.dep)+'</div></div>'+
+        '<p class="summary">'+esc(p.summary)+'</p>'+
+        '<div class="hl"><div><b>Highest rated</b>'+p.best+'</div><div><b>Lowest rated</b>'+p.worst+'</div></div></div></div>'+
+      '<div class="cols"><div class="finding">'+
+        '<h4>Capability <span class="sc">'+f1(p.cap)+'</span> <span class="ev t">Tested</span></h4>'+list(p.findings.cap)+
+        '<h4>Usability <span class="sc">'+f1(p.use)+'</span> <span class="ev t">Tested</span></h4>'+list(p.findings.use)+
+        '<h4>Deployability <span class="sc">'+f1(p.dep)+'</span> <span class="ev t">Tested</span></h4>'+list(p.findings.dep)+
+        '<div class="quote"><span class="ev ph">Placeholder</span><p>Evaluator quote goes here, in the responder\'s own words.</p><small>The published report paraphrases evaluator comments. Future assessments would record short direct quotes for this spot.</small></div>'+
+      '</div><aside>'+
+        '<div class="spec"><h4>Specifications</h4><table>'+p.specs.map(function(s){return '<tr><td>'+s[0]+'</td><td>'+esc(s[1])+' <span class="ev '+(s[2]==='t'?'t">Tested':'cl">Claimed')+'</span></td></tr>';}).join('')+'</table></div>'+
+        '<div class="ladder"><h4>Claimed versus tested: battery</h4>'+
+          '<div class="rung"><span class="ev cl">Claimed</span><span>'+esc(p.ladder.claim)+'</span></div>'+
+          '<div class="rung"><span class="ev t">Tested</span><span>'+esc(p.ladder.test)+'</span></div></div>'+
+      '</aside></div>'+
+    '</article>';
+  }).join('');
+  function showProduct(id){
+    pick.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.p===id));});
+    wu.querySelectorAll('.wu').forEach(function(a){a.classList.toggle('on', a.id==='wu-'+id);});
+  }
+  pick.addEventListener('click',function(e){var b=e.target.closest('button');if(b) showProduct(b.dataset.p);});
+
+  // market table
+  var mt = document.querySelector('#marketTable tbody');
+  function yn(v){return v===1?'<span class="yes">Yes</span>':v===-1?'<span class="no">Unknown</span>':'<span class="no">No</span>';}
+  mt.innerHTML = market.map(function(m){
+    var t = m[9];
+    return '<tr data-d="'+m[2]+'"'+(t?' class="tested"':'')+'><td class="prod"><b>'+esc(m[1])+'</b><small>'+esc(m[0])+'</small>'+(t?' <button class="ev t" style="border:0;cursor:pointer;margin-top:4px" type="button" data-goto="'+t+'">Tested &rarr;</button>':'')+'</td><td>'+m[2]+'</td><td class="n">'+m[3]+'</td><td class="n">'+m[4]+'</td><td>'+yn(m[5])+'</td><td>'+yn(m[6])+'</td><td>'+yn(m[7])+'</td><td class="n">'+m[8]+'</td></tr>';
+  }).join('');
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    mt.querySelectorAll('tr').forEach(function(r){r.hidden = !(b.dataset.f==='all' || r.dataset.d===b.dataset.f);});
+  });
+
+
+  // overview (one object per project; same sections on every page)
+  var overview = {
+    lead: [
+      'When a building has collapsed, a chemical is leaking or officers need to see into a room before they go in, someone has to take the first look. An unmanned ground vehicle (UGV) is a remotely driven robot that can take that look, so a responder does not have to. It carries cameras and sensors, often has an arm, and sends live video and readings back to the operator or incident command.',
+      'These robots range from 1.3 lb models built to be thrown into a space to 150 lb machines with arms that open doors and lift objects. Most are driven by hand with some automatic help. The right one depends on where you work, what you need it to do and how many people you have to carry it.'
+    ],
+    take: {
+      look: 'A drive type that matches your terrain. A weight your team can carry, since one responder can manage about 45 lb alone. A radio link that holds up indoors and underground.',
+      watch: 'Small controller screens that limit what the operator sees. Radio links that drop. Mode switches that can only be reached on the robot itself.',
+      payNote: 'Sensors and arms add to that. The three robots we tested cost $293,000 to $325,000 as configured.'
+    },
+    who: 'This page is for fire, hazmat, law enforcement and search and rescue teams deciding whether a ground robot fits their work, and which kind. It covers robots a small team can carry and put to work quickly: about 150 lb or less and sold commercially in the United States. We did not look at heavier vehicles.',
+    usesIntro: 'Teams most often use them to:',
+    uses: [
+      ['Check a hazmat scene.','Find the leak or spill, read labels and sample the air before anyone goes in.'],
+      ['See inside.','Send live and thermal video from a building or across a scene to the incident commander.'],
+      ['Search for survivors.','Look under debris with cameras and thermal imaging, then guide rescue teams to the spot.'],
+      ['Clear the way for entry.','Look into rooms and open doors ahead of officers.'],
+      ['Carry and support.','Bring tools or supplies into a hazard area, or find hot spots at a fire.']
+    ],
+    typesIntro: 'How a robot moves decides where it can go. Start here, because drive type narrows the field faster than any other choice.',
+    types: [
+      ['Tracked','Tracked','Runs on belts instead of wheels, which gives it strong grip and a stable base.','Rugged, uneven ground and driving over obstacles.','Stairs are harder on tracked robots than on legged ones.'],
+      ['Wheeled','Wheeled','Rolls on durable tires and is quick and agile.','Streets, indoor spaces and other flat or semi-rough ground.','Rugged terrain is better left to tracks or legs.'],
+      ['Legged','Legged','Walks on legs, the way an animal does. Four-legged models are called quadrupeds.','Stairs, rubble piles and cluttered spaces that stop other robots.','Shorter claimed battery life than most tracked models we reviewed.'],
+      ['Throwable','Throwable','Small enough to throw into a space, and built to land and keep working.','A fast first look before anyone commits to going in.','Small size limits how much it can carry.'],
+      ['Hybrid',null,'Combines two drive types, such as tracks and wheels, so the operator can use whichever suits the ground.','Scenes where the terrain changes along the way.',null]
+    ],
+    lookIntro: 'No robot does everything well. These are the choices that matter most, and what each one costs you.',
+    look: [
+      ['Remote, autonomous or both','Most robots are driven by hand, with automatic help such as obstacle detection. If a robot offers both modes, ask whether you can switch from the controller. If the switch is on the robot itself, you may not be able to reach it once it is inside a hazard area.'],
+      ['Weight','Weight decides how many people it takes to deploy. A responder can comfortably carry about 45 to 85 lb, so one person can carry and deploy a 45 lb robot. The robots we reviewed run from 1.3 to 150 lb.'],
+      ['Size and arm','Compact robots fit through collapsed buildings and cluttered rooms. Larger ones carry more and run longer, but cannot go everywhere. An arm lets the robot open doors, move debris and handle objects from a distance, at the cost of added size and weight.'],
+      ['Sensors','Start with the hazards you face, then pick sensors to match. Thermal cameras see heat through smoke and darkness. Gas, chemical and radiation detectors warn you before anyone enters. LiDAR, a laser scanner, maps the space and helps the robot avoid obstacles. Some sensors are built in and others are add-ons, so ask what the base price includes.'],
+      ['Radio link','A robot is only useful while it stays connected, and walls, tunnels and basements weaken radio signals. Some robots get around this with a tether (a cable that carries power and data) or a mesh network (several radios that pass the signal along). Look for a controller that shows signal strength as you drive.'],
+      ['Controller','Handheld controllers are compact and easy to use under stress, but their small screens limit what the operator can see. Tablets add touch controls, maps and sensor readouts. Laptops give the biggest view and suit planning and review at a command post.'],
+      ['Weather and water','Robots work in rain, snow, heat and dust. Ask for the ingress protection (IP) rating, a standard score for how well a device keeps out dust and water.'],
+      ['Payload and add-ons','Payload capacity is the most weight the robot can carry. Modular robots let you add sensors, tools or a longer arm later, as your needs change.'],
+      ['Fit with your equipment','Check that the robot works with your radios and command systems, and with those of the agencies you respond with.']
+    ],
+    fyi: ['Good to know','Buying with federal grant money?','Federal grant funds cannot be used to buy telecommunications or video surveillance equipment made by Huawei, ZTE, Hytera, Hikvision or Dahua, or by their subsidiaries and affiliates. The rule also covers systems that rely on that equipment as a substantial or essential part. It comes from Section 889 of the FY2019 National Defense Authorization Act and has applied to grant recipients since August 13, 2020. Covered equipment is not an allowable cost, and an agency may have to repay it. See FEMA Policy 405-143-1 for details.'],
+    secureIntro: 'A robot is a computer on a radio link, so protect it like one.',
+    secure: [
+      ['Encrypt the link.','Encryption scrambles the signal so outsiders cannot watch the video or send the robot commands.'],
+      ['Keep software current.','Install security updates for both the robot and its controller.'],
+      ['Dedicate the control laptop.','Use it to run the robot and nothing else.'],
+      ['Trust but verify.','Sensors can miss things, malfunction or send corrupted data. Confirm a critical reading before acting on it.']
+    ],
+    standards: 'Standards give you a common way to compare vendor claims. ASTM International, a standards group, has 24 published test methods for response robots. They cover movement over obstacles and terrain, communications and operator skill, so ask vendors which ones their robot has been tested against. Other robot safety standards exist, but they were written for industrial, professional and personal care robots.',
+    comingIntro: 'Robot makers are working on four things that matter to responders:',
+    coming: [
+      ['Smarter on-board software.','Artificial intelligence that reads sensor data as it comes in, spots hazards and helps steer, which lightens the load on the operator.'],
+      ['Tougher, lighter materials.','Better resistance to heat, flame, impact and chemicals without added weight.'],
+      ['Simpler controls.','Voice commands, gesture control and augmented reality displays for use under stress or in poor visibility.'],
+      ['Longer run time.','Higher-capacity batteries and smarter power management, for more time on one charge.']
+    ],
+    research: 'Between January and June 2024, SAVER reviewed vendor websites, industry publications and responses to a government request for information posted on SAM.gov, the federal contracting site. The DHS Science and Technology Directorate\'s Technology Scouting group also contributed.',
+    criteria: 'Each one is sold commercially to U.S. response agencies, weighs about 150 lb or less, can be driven remotely or runs on its own, sends live video and sensor data, and can either handle payloads or detect hazardous materials.',
+    testedCount: 'Three',
+    source: 'Condensed from sections 1 and 2 of the existing <a href="https://www.dhs.gov/sites/default/files/2025-05/25_0520_st_mugvmsr.pdf" target="_blank" rel="noopener">UGV Market Survey Report</a> (May 2025). Future pages will not need a separate report.'
+  };
+  (function(){
+    function nums(str){return (String(str).match(/[\d,]+(?:\.\d+)?/g)||[]).map(function(x){return parseFloat(x.replace(/,/g,''));});}
+    function range(rows,idx){var all=[],under=false;rows.forEach(function(m){if(/^under/i.test(m[idx]))under=true;all=all.concat(nums(m[idx]));});return {lo:Math.min.apply(null,all),hi:Math.max.apply(null,all),under:under};}
+    function money(n){return '$'+n.toLocaleString('en-US');}
+    function span(r,f,unit){var lo=f?f(r.lo):r.lo, hi=f?f(r.hi):r.hi;return (r.lo===r.hi?lo:(r.under?'Under ':'')+lo+' to '+hi)+(unit||'');}
+    function boldList(items,cls){return '<ul class="'+cls+'">'+items.map(function(u){return '<li><b>'+esc(u[0])+'</b> '+esc(u[1])+'</li>';}).join('')+'</ul>';}
+    var o=overview, h='', makers={}; market.forEach(function(m){makers[m[0]]=1;});
+    var nMakers=Object.keys(makers).length, allPrice=range(market,8);
+
+    h+='<div class="ovtop"><div>'+o.lead.map(function(p,i){return '<p'+(i===0?' class="first"':'')+'>'+esc(p)+'</p>';}).join('')+'</div>'+
+       '<aside class="take" aria-label="Quick take"><h3>Quick take</h3><dl>'+
+       '<dt>What to look for</dt><dd>'+esc(o.take.look)+'</dd>'+
+       '<dt>What to watch for</dt><dd>'+esc(o.take.watch)+'</dd>'+
+       '<dt>What you will pay</dt><dd>List prices run from '+money(allPrice.lo)+' to '+money(allPrice.hi)+' <span class="ev cl">Claimed</span>. '+esc(o.take.payNote)+' <span class="ev t">Tested</span></dd>'+
+       '</dl></aside></div>';
+
+    h+='<section class="ovsec"><h3 class="sub">Who this is for</h3><p class="prose">'+esc(o.who)+'</p><p class="prose" style="margin-bottom:0">'+esc(o.usesIntro)+'</p>'+boldList(o.uses,'uses')+'</section>';
+
+    h+='<section class="ovsec"><h3 class="sub">Types of ground robots</h3><p class="prose">'+esc(o.typesIntro)+'</p><div class="tgrid">'+o.types.map(function(t){
+      var rows=t[1]?market.filter(function(m){return m[2]===t[1];}):[];
+      var rev = rows.length
+        ? '<dl class="rev"><div><dt>Weight</dt><dd>'+span(range(rows,3),null,' lb')+'</dd></div><div><dt>Battery</dt><dd>'+span(range(rows,4),null,' hours')+'</dd></div><div><dt>List price</dt><dd>'+span(range(rows,8),money)+'</dd></div></dl><div class="revfoot"><span class="ev cl">Claimed</span><span>'+rows.length+' products reviewed</span><button class="linkbtn" type="button" data-market="'+t[1]+'">See all '+rows.length+'</button></div>'
+        : '<div class="revfoot none"><span>None of the products we reviewed fall under this type.</span></div>';
+      return '<article class="tcard"><h4>'+esc(t[0])+'</h4><p>'+esc(t[2])+'</p><p><b>Best for:</b> '+esc(t[3])+'</p>'+(t[4]?'<p><b>Tradeoff:</b> '+esc(t[4])+'</p>':'')+rev+'</article>';
+    }).join('')+'</div></section>';
+
+    h+='<section class="ovsec"><h3 class="sub">What to look for</h3><p class="prose">'+esc(o.lookIntro)+'</p><dl class="look">'+o.look.map(function(w){return '<div><dt>'+esc(w[0])+'</dt><dd>'+esc(w[1])+'</dd></div>';}).join('')+'</dl></section>';
+
+    h+='<section class="ovsec"><div class="fyi"><span class="tag">'+esc(o.fyi[0])+'</span><h3>'+esc(o.fyi[1])+'</h3><p>'+esc(o.fyi[2])+'</p></div></section>';
+
+    h+='<section class="ovsec"><h3 class="sub">Keeping it secure</h3><p class="prose" style="margin-bottom:0">'+esc(o.secureIntro)+'</p>'+boldList(o.secure,'uses')+'</section>';
+
+    h+='<section class="ovsec"><h3 class="sub">Standards to ask about</h3><p class="prose">'+esc(o.standards)+'</p></section>';
+
+    h+='<section class="ovsec"><h3 class="sub">What to look forward to</h3><p class="prose" style="margin-bottom:0">'+esc(o.comingIntro)+'</p>'+boldList(o.coming,'uses')+'</section>';
+
+    h+='<section class="ovsec"><h3 class="sub">How we researched this</h3><p class="prose">'+esc(o.research)+' We found '+market.length+' products from '+nMakers+' manufacturers. '+esc(o.criteria)+'</p>'+
+       '<p class="prose">Figures that come from vendors are labeled <span class="ev cl">Claimed</span> and have not been verified. '+o.testedCount+' of the '+market.length+' products went on to hands-on testing.</p><p style="margin:0"><button class="linkbtn" type="button" data-market="all">See all '+market.length+' products</button></p></section>';
+
+    h+='<p class="ovsrc">'+(o.source?o.source+' ':'Based on SAVER market research. ')+'This is background on the technology, not test results.</p>';
+    document.getElementById('ov').innerHTML=h;
+  })();
+
+  // tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var on = t===tab; t.setAttribute('aria-selected',String(on)); t.tabIndex = on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){selectTab(t);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();selectTab(tabs[(i+1)%tabs.length],true);}
+      if(e.key==='ArrowLeft'){e.preventDefault();selectTab(tabs[(i-1+tabs.length)%tabs.length],true);}
+    });
+  });
+  function scrollToTabs(){
+    var bar=document.querySelector('.tabbar'); var y=bar.getBoundingClientRect().top+window.pageYOffset;
+    window.scrollTo({top:y,behavior:'smooth'});
+  }
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('[data-goto]'); if(!g) return;
+    selectTab(document.getElementById('t-products')); showProduct(g.dataset.goto); scrollToTabs();
+  });
+
+  document.addEventListener('click',function(e){
+    var m=e.target.closest('[data-market]'); if(!m) return;
+    selectTab(document.getElementById('t-market'));
+    var fb=document.querySelector('#filters button[data-f="'+m.dataset.market+'"]'); if(fb) fb.click();
+    scrollToTabs();
+  });
+
+  // plan notes toggle
+  var nt=document.getElementById('notesToggle');
+  nt.addEventListener('click',function(){var on=nt.getAttribute('aria-pressed')!=='true';nt.setAttribute('aria-pressed',String(on));document.body.classList.toggle('notes',on);});
+})();
+</script>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+</body>
+</html>

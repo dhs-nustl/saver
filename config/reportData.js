@@ -185,12 +185,77 @@ function marketTable(publicPath, filterColumn, products) {
   return { columns: shown, rows: out, filterColumn: filterCol, filterValues, count: out.length };
 }
 
+// Market summary for the Overview tab: counts and ranges worked out from the
+// market CSV, so the overview never disagrees with the table. Columns are matched
+// by how their name starts ("Weight (lb)", "Battery life (hr)", "MSRP" or "List price").
+// `filterColumn` groups the rows into types (e.g. "Propulsion system").
+function marketSummary(publicPath, filterColumn) {
+  const table = readCsv(publicPath);
+  if (!table) return null;
+  const { columns, rows } = table;
+  const starts = (...names) => columns.find((c) => names.some((n) => c.toLowerCase().startsWith(n)));
+  const makerCol = findColumn(columns, "manufacturer", "maker", "vendor", "company");
+  const testedCol = findColumn(columns, "tested", "assessed");
+  const typeCol = filterColumn ? findColumn(columns, filterColumn) : null;
+  const weightCol = starts("weight");
+  const batteryCol = starts("battery", "runtime", "run time");
+  const priceCol = starts("msrp", "list price", "price");
+
+  const isTested = (r) => {
+    const v = testedCol ? String(r[testedCol] || "").trim().toLowerCase() : "";
+    return v !== "" && !["no", "n", "false", "0"].includes(v);
+  };
+  const nums = (v) => (String(v || "").match(/[\d,]*\.?\d+/g) || []).map((x) => parseFloat(x.replace(/,/g, ""))).filter((n) => !Number.isNaN(n));
+  const money = (n) => `$${n.toLocaleString("en-US")}`;
+  // "15 to 150 lb"; "Under 2 to 8 hours" when any value reads "Under …"
+  function span(list, col, fmt = String, unit = "") {
+    if (!col) return "";
+    let all = [];
+    let under = false;
+    list.forEach((r) => {
+      if (/^\s*(under|<)/i.test(r[col] || "")) under = true;
+      all = all.concat(nums(r[col]));
+    });
+    if (!all.length) return "";
+    const lo = Math.min(...all);
+    const hi = Math.max(...all);
+    return (lo === hi ? fmt(lo) : `${under ? "Under " : ""}${fmt(lo)} to ${fmt(hi)}`) + unit;
+  }
+  function summarise(list) {
+    return {
+      count: list.length,
+      weight: span(list, weightCol, String, " lb"),
+      battery: span(list, batteryCol, String, " hours"),
+      price: span(list, priceCol, money),
+    };
+  }
+
+  const types = {};
+  if (typeCol) {
+    for (const r of rows) {
+      const t = r[typeCol];
+      if (t) (types[t] = types[t] || []).push(r);
+    }
+    for (const t of Object.keys(types)) types[t] = summarise(types[t]);
+  }
+  const all = summarise(rows);
+  return {
+    ...all,
+    makers: makerCol ? new Set(rows.map((r) => r[makerCol]).filter(Boolean)).size : 0,
+    tested: rows.filter(isTested).length,
+    priceLow: priceCol ? all.price.split(" to ")[0] : "",
+    priceHigh: priceCol ? all.price.split(" to ").pop() : "",
+    types,
+  };
+}
+
 module.exports = {
   reportSlug,
   readCsv,
   scorecard,
   specsFor,
   marketTable,
+  marketSummary,
   scoreLevel,
   formatScore,
 };

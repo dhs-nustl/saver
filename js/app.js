@@ -24,9 +24,19 @@ ready(() => {
 
   // Score buttons, "Read the full assessment results" and "Tested →" open a product write-up
   document.addEventListener("click", (e) => {
+    // Overview "See all" buttons open the market table, filtered to one type ("" = all)
+    const show = e.target.closest("[data-market-show]");
+    if (show) {
+      e.preventDefault();
+      showPane("market");
+      const btn = document.querySelector(`[data-market-filter="${CSS.escape(show.dataset.marketShow)}"]`);
+      if (btn) btn.click();
+      tabBar.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     const goto = e.target.closest("[data-report-goto]");
     if (!goto) {
-      // In-page links to a tab or sub-page, e.g. "Next: Introduction" or [see the scores](#scores)
+      // In-page links to a tab, e.g. [see the scores](#scores)
       const link = e.target.closest('a[href^="#"]');
       const id = link && link.getAttribute("href").slice(1);
       if (id && document.querySelector(`[data-bs-target="#${CSS.escape(id)}"]`)) {
@@ -46,8 +56,8 @@ ready(() => {
   // Keep the open section in the URL (#scores, #market, …) so it can be linked to
   document.addEventListener("shown.bs.tab", (e) => {
     const id = e.target.getAttribute("data-bs-target");
-    // Top-level tabs and overview pages go in the URL; product pills do not
-    if (tabBar.contains(e.target) || e.target.closest(".report-subnav")) history.replaceState(null, "", id);
+    // Top-level tabs go in the URL; product pills do not
+    if (tabBar.contains(e.target)) history.replaceState(null, "", id);
   });
   if (location.hash) showPane(location.hash.slice(1));
 

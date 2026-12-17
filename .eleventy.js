@@ -47,6 +47,7 @@ module.exports = function (config) {
   config.addFilter("scorecard", reportData.scorecard);
   config.addFilter("specsFor", reportData.specsFor);
   config.addFilter("marketTable", reportData.marketTable);
+  config.addFilter("marketSummary", reportData.marketSummary);
   config.addFilter("scoreLevel", reportData.scoreLevel);
   config.addFilter("formatScore", reportData.formatScore);
   config.addFilter("percentOf5", (v) => Math.max(0, Math.min(100, (parseFloat(v) || 0) * 20)));
