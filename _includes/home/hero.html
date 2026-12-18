@@ -22,14 +22,14 @@ the hero's own fields override the report's title, summary and image.
         <h1 class="display-5 fw-bold mb-3">{{ hero_heading | escape }}</h1>
         {% if hero_text != blank %}<p class="lead mb-4">{{ hero_text | escape }}</p>{% endif %}
         {% if hero_url != blank %}
-          <a class="btn btn-accent" href="{{ hero_url | url }}">{{ hero.button_text | default: "Read the report" | escape }} <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-accent" href="{{ hero_url }}">{{ hero.button_text | default: "Read the report" | escape }} <span aria-hidden="true">&rarr;</span></a>
         {% endif %}
       </div>
       {% if hero_image != blank %}
         {%- comment -%} Report card images are stored as "uploads/x.jpg", hero images as "/uploads/x.jpg" {%- endcomment -%}
         {%- assign hero_src = hero_image | prepend: "/" | replace: "//", "/" -%}
         <div class="col-lg-6">
-          <img class="home-photo" src="{{ hero_src | url }}" alt="{{ hero_alt | escape }}">
+          <img class="home-photo" src="{{ hero_src }}" alt="{{ hero_alt | escape }}">
         </div>
       {% endif %}
     </div>

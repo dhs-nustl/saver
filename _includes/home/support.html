@@ -12,13 +12,13 @@ Content comes from home.support in _data/home.yaml.
         {% assign spots = support.groups.size | orbit %}
         <ul class="home-orbit list-unstyled mx-auto" aria-label="Who SAVER supports">
           <li class="home-orbit-center{% if support.center_image != blank %} has-logo{% endif %}" aria-hidden="true">
-            {% if support.center_image != blank %}<img src="{{ support.center_image | url }}" alt="">{% else %}<span>SAVER</span>{% endif %}
+            {% if support.center_image != blank %}<img src="{{ support.center_image }}" alt="">{% else %}<span>SAVER</span>{% endif %}
           </li>
           {% for g in support.groups %}
             {% assign spot = spots[forloop.index0] %}
             <li class="home-orbit-item{% if g.image != blank %} has-logo{% endif %}" style="left: {{ spot.x }}%; top: {{ spot.y }}%;">
               {% if g.image != blank %}
-                <img src="{{ g.image | url }}" alt="{{ g.name | escape }}" loading="lazy">
+                <img src="{{ g.image }}" alt="{{ g.name | escape }}" loading="lazy">
               {% else %}
                 <span>{{ g.name | escape }}</span>
               {% endif %}
@@ -30,7 +30,7 @@ Content comes from home.support in _data/home.yaml.
         <h2 class="home-heading">{{ support.heading | escape }}</h2>
         <div class="text-body-secondary">{{ support.body | markdown }}</div>
         {% if support.button_text != blank %}
-          <a class="btn btn-accent mt-2" href="{{ support.button_url | url }}">{{ support.button_text | escape }} <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-accent mt-2" href="{{ support.button_url }}">{{ support.button_text | escape }} <span aria-hidden="true">&rarr;</span></a>
         {% endif %}
       </div>
     </div>

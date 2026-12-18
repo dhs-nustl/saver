@@ -72,7 +72,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
         {% endif %}
 
         {% if file %}
-          <a class="btn btn-warning" href="{{ file | url }}" download>Download the report (PDF)</a>
+          <a class="btn btn-warning" href="{{ file }}" download>Download the report (PDF)</a>
         {% endif %}
       </div>
 
@@ -81,8 +81,8 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
         <div class="col-lg-6">
           <div class="ratio ratio-16x9 rounded-3 overflow-hidden bg-dark">
             {% if video_ext == "mp4" or video_ext == "webm" or video_ext == "mov" %}
-              <video controls preload="none" playsinline{% if video_poster %} poster="{{ video_poster | url }}"{% endif %}>
-                <source src="{{ video_url | url }}" type="video/{% if video_ext == 'mov' %}mp4{% else %}{{ video_ext }}{% endif %}">
+              <video controls preload="none" playsinline{% if video_poster %} poster="{{ video_poster }}"{% endif %}>
+                <source src="{{ video_url }}" type="video/{% if video_ext == 'mov' %}mp4{% else %}{{ video_ext }}{% endif %}">
               </video>
             {% else %}
               <iframe src="{{ video_url }}" title="{{ video_caption | default: title | escape }}" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe>
@@ -297,7 +297,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
               <div class="row g-4 mb-4 align-items-start">
                 {% if p.image %}
                   <div class="col-lg-6">
-                    <img class="report-photo" src="{{ p.image | url }}" alt="{{ p.image_alt | default: p.name | escape }}" loading="lazy">
+                    <img class="report-photo" src="{{ p.image }}" alt="{{ p.image_alt | default: p.name | escape }}" loading="lazy">
                   </div>
                 {% endif %}
                 <div class="{% if p.image %}col-lg-6{% else %}col-lg-9{% endif %}">
@@ -398,7 +398,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
             <div class="card report-card">
               <div class="card-body row g-4">
                 {% if p.image %}
-                  <div class="col-md-3 col-lg-2"><img class="report-thumb" src="{{ p.image | url }}" alt="{{ p.image_alt | default: p.name | escape }}" loading="lazy"></div>
+                  <div class="col-md-3 col-lg-2"><img class="report-thumb" src="{{ p.image }}" alt="{{ p.image_alt | default: p.name | escape }}" loading="lazy"></div>
                 {% endif %}
                 <div class="col-md-9 {% if p.image %}col-lg-5{% else %}col-lg-6{% endif %}">
                   <h3 class="h5 fw-bold mb-0">{{ p.name }}</h3>
@@ -480,7 +480,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
                   </tbody>
                 </table>
               </div>
-              <p class="small mb-0"><a href="{{ scores_csv | url }}" download>Download these scores (CSV)</a></p>
+              <p class="small mb-0"><a href="{{ scores_csv }}" download>Download these scores (CSV)</a></p>
             </div>
           </details>
         {% endif %}
@@ -498,7 +498,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
             {% for d in documents %}
               {%- assign href = d.file | default: d.url -%}
               <div class="col">
-                <a class="report-doc" href="{{ href | url }}"{% if d.file %} download{% else %} rel="noopener"{% endif %}>
+                <a class="report-doc" href="{{ href }}"{% if d.file %} download{% else %} rel="noopener"{% endif %}>
                   {{ d.title }}{% if d.note %}<small>{{ d.note }}</small>{% endif %}
                 </a>
               </div>
@@ -564,7 +564,7 @@ CSV formats are documented in README.md ("Report pages"); the parsing lives in c
           </table>
         </div>
         {% if market_footnote %}<p class="small text-body-secondary mt-2 mb-1">{{ market_footnote }}</p>{% endif %}
-        <p class="small mt-2"><a href="{{ market_csv | url }}" download>Download this table (CSV)</a></p>
+        <p class="small mt-2"><a href="{{ market_csv }}" download>Download this table (CSV)</a></p>
       </section>
     {% endif %}
 

@@ -36,7 +36,7 @@ Content comes from _data/library.yaml ("SAVER Library" in the CMS); counts from 
           <li>
             <div class="library-row">
               {% if cat.url != "" %}
-                <a class="library-link fw-semibold" href="{{ cat.url | url }}">{{ cat.name }}<span class="library-count">{{ cat.count }}</span></a>
+                <a class="library-link fw-semibold" href="{{ cat.url }}">{{ cat.name }}<span class="library-count">{{ cat.count }}</span></a>
               {% else %}
                 <button type="button" class="library-link fw-semibold" data-library-cat="{{ cat.keys | escape }}" data-library-label="{{ cat.name | escape }}">
                   {{ cat.name }}<span class="library-count">{{ cat.count }}</span>
@@ -52,7 +52,7 @@ Content comes from _data/library.yaml ("SAVER Library" in the CMS); counts from 
                 {% for child in cat.children %}
                   <li>
                     {% if child.url != "" %}
-                      <a class="library-link" href="{{ child.url | url }}">{{ child.name }}<span class="library-count">{{ child.count }}</span></a>
+                      <a class="library-link" href="{{ child.url }}">{{ child.name }}<span class="library-count">{{ child.count }}</span></a>
                     {% else %}
                       <button type="button" class="library-link" data-library-cat="{{ child.keys | escape }}" data-library-label="{{ child.name | escape }}">
                         {{ child.name }}<span class="library-count">{{ child.count }}</span>
