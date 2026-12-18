@@ -126,7 +126,7 @@ go live when published.
 | Other pages | Stand-alone pages (policies, …), URL, layout, side navigation | `pages/*.md` |
 | Site settings | Title, contact, main and footer navigation, DAP, GA, Search.gov | `_data/site.yaml` |
 
-Images and PDFs uploaded in the CMS are stored in `_img/uploads/` and served from `/uploads/`.
+Images and PDFs uploaded in the CMS are stored in `_img/uploads/` and served from `/uploads/`. Full-size source files (camera originals, logos as supplied) live in `_img/originals/`; they are not published. Resize or crop a copy into `_img/uploads/` to use it on the site.
 
 ### Config
 

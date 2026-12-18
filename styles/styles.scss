@@ -785,6 +785,9 @@ button.ev-tested { cursor: pointer; }
     font-size: 1.5rem;
     letter-spacing: .08em;
   }
+
+  &.has-logo { width: 36%; }
+  img { display: block; width: 100%; height: auto; }
 }
 
 .home-orbit-item {

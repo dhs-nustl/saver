@@ -379,6 +379,7 @@ collections:
               - {label: Body, name: body, widget: markdown, required: false, buttons: [bold, italic, link, bulleted-list], editor_components: []}
               - {label: Button text, name: button_text, widget: string, required: false}
               - {label: Button link, name: button_url, widget: string, required: false}
+              - {label: Center logo, name: center_image, widget: image, required: false, media_folder: /_img/uploads, public_folder: /uploads, choose_url: false, hint: "Shown in the middle of the ring. Leave empty to show the word SAVER."}
               - label: Groups or partners
                 name: groups
                 widget: list

@@ -11,7 +11,9 @@ Content comes from home.support in _data/home.yaml.
       <div class="col-lg-6">
         {% assign spots = support.groups.size | orbit %}
         <ul class="home-orbit list-unstyled mx-auto" aria-label="Who SAVER supports">
-          <li class="home-orbit-center" aria-hidden="true"><span>SAVER</span></li>
+          <li class="home-orbit-center{% if support.center_image != blank %} has-logo{% endif %}" aria-hidden="true">
+            {% if support.center_image != blank %}<img src="{{ support.center_image | url }}" alt="">{% else %}<span>SAVER</span>{% endif %}
+          </li>
           {% for g in support.groups %}
             {% assign spot = spots[forloop.index0] %}
             <li class="home-orbit-item{% if g.image != blank %} has-logo{% endif %}" style="left: {{ spot.x }}%; top: {{ spot.y }}%;">

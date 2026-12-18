@@ -28,6 +28,8 @@ support:
     SAVER supports the nation's entire first responder community, including law enforcement, fire service, emergency medical services (EMS), emergency management and hazardous materials (HazMat) teams. By putting the evaluations directly in the hands of active responders, we make sure our findings address real-world, operational needs.
   button_text: Our partners
   button_url: /about/
+  # Center of the ring. Leave empty to show the word "SAVER" instead.
+  center_image: /uploads/saver-logo.png
   # Shown in a ring around the SAVER mark. A logo shows instead of the name; the name is its alt text.
   # Only show an agency's logo with that agency's permission.
   groups:
@@ -35,8 +37,8 @@ support:
       image: /uploads/logo-fdny.png
     - name: Chicago Police Department
       image: /uploads/logo-chicago-police.png
-    - name: U.S. Customs and Border Protection
-      image: /uploads/logo-cbp.png
+    - name: U.S. Department of Homeland Security
+      image: /uploads/logo-dhs.png
     - name: City of Miami Fire-Rescue
       image: /uploads/logo-miami-fire-rescue.png
     - name: Washington State Patrol
